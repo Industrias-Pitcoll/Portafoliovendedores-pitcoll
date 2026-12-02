@@ -65,6 +65,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .chat-user{background:linear-gradient(135deg,#0f2438,#1b3a55);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
 .chat-bot{background:#fff;border:1px solid #e6eaee;border-left:3px solid #b8860b;border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .chat-bot.escribiendo{color:#7a8a99;font-style:italic}
+.sin-verificar{color:#1a5fb4;border-bottom:1px dotted #1a5fb4}
 @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #chat-form{display:flex;border-top:1px solid #e1e7ec;background:#fff;padding:10px;gap:8px}
 #chat-input{flex:1;border:1px solid #dfe5ea;border-radius:22px;padding:10px 14px;font-size:14px;outline:none;transition:border .2s}
@@ -425,7 +426,8 @@ const splash=document.getElementById('splash'),entrar=document.getElementById('s
 const hist=document.getElementById('chat-hist');
 let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false;
 
-function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
+function pintar(el,t){el.textContent='';t.split(/(\[\[[\s\S]*?\]\])/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else el.appendChild(document.createTextNode(p));});}
+function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
 function saludo(){cmsgs.innerHTML='';add('Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.','chat-bot');}
 async function asegurarSesion(){if(sid)return sid;try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);}catch(e){}return sid;}
 async function cargarHistorial(id){if(!id)return;try{const r=await fetch(BASE+'/history?id='+encodeURIComponent(id));const j=await r.json();const ms=j.messages||[];if(!ms.length){saludo();return;}cmsgs.innerHTML='';ms.forEach(m=>add(m.text,m.role==='user'?'chat-user':'chat-bot'));}catch(e){saludo();}}
@@ -440,7 +442,7 @@ cform.addEventListener('submit',async e=>{
  add(q,'chat-user');cinp.value='';
  const es=add('Consultando...','chat-bot escribiendo');
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,sessionId:sid})});const j=await r.json();
-  es.classList.remove('escribiendo');es.textContent=j.answer||'No pude responder. Intente de nuevo.';}
+  es.classList.remove('escribiendo');pintar(es,j.answer||'No pude responder. Intente de nuevo.');}
   catch(err){es.classList.remove('escribiendo');es.textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
 });
 document.getElementById('chat-nueva').addEventListener('click',async()=>{
@@ -468,4 +470,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 });
 </script></body></html>
 
-<!-- build 2026-12-02T18:54:26.4433069-05:00 -->
+<!-- build 2026-12-02T18:56:34.3407198-05:00 -->
