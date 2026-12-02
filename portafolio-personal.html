@@ -71,6 +71,19 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 #chat-input:focus{border-color:#b8860b}
 #chat-form button{background:linear-gradient(135deg,#b8860b,#d9a520);color:#fff;border:none;border-radius:22px;padding:0 20px;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
 #chat-form button:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(184,134,11,.4)}
+#chat-head .ava{background:#fff;padding:2px;overflow:hidden}
+#chat-head .ava img{width:100%;height:100%;border-radius:50%;display:block}
+#chat-acciones{display:flex;gap:5px;margin-left:auto}
+#chat-acciones button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;padding:4px 9px;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:background .2s}
+#chat-acciones button:hover{background:rgba(184,134,11,.65)}
+#chat-head .cerrar{margin-left:0;width:22px;height:22px;font-size:14px}
+#chat-hist{display:none;flex:1;overflow-y:auto;padding:12px;background:#fafbfc}
+#chat-hist.activo{display:block}
+#chat-hist .ses{width:100%;text-align:left;background:#fff;border:1px solid #e1e7ec;border-left:3px solid #b8860b;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#chat-hist .ses:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(15,36,56,.12)}
+#chat-hist .ses strong{display:block;color:#0f2438;font-size:12px}
+#chat-hist .ses span{display:block;color:#6b7a88;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat-hist .vacio{color:#7a8a99;font-size:12px;text-align:center;padding:24px 8px}
 </style></head><body>
 <header><h1>PITCOLL — PORTAFOLIO PRIVADO</h1><p>Maquinas actuales</p></header>
 <div class='aviso'>
@@ -399,25 +412,59 @@ logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abie
 </div>
 </div>
 <div id='chat-panel'>
-<div id='chat-head'><div class='ava'>🤖</div><div class='txt'>Asesor PITCOLL<small>Disponibilidad · funcionamiento · usos · rendimiento</small></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
-<div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento.</div></div>
+<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL'></div><div class='txt'>Asesor PITCOLL<small>Disponibilidad · funcionamiento · usos · rendimiento</small></div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
+<div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.</div></div>
+<div id='chat-hist'></div>
 <form id='chat-form'><input id='chat-input' placeholder='Escriba su pregunta...' autocomplete='off'><button type='submit'>Enviar</button></form>
 </div>
 <script>
-const API='https://pitcoll-asesor-ia.onrender.com/ask';
+const BASE='https://pitcoll-asesor-ia.onrender.com';
+const API=BASE+'/ask', SID_KEY='pitcoll_asesor_sid';
 const cbtn=document.getElementById('chat-btn'),cpanel=document.getElementById('chat-panel'),cmsgs=document.getElementById('chat-msgs'),cform=document.getElementById('chat-form'),cinp=document.getElementById('chat-input');
 const splash=document.getElementById('splash'),entrar=document.getElementById('splash-entrar'),cerrar=document.getElementById('chat-cerrar');
+const hist=document.getElementById('chat-hist');
+let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false;
+
+function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
+function saludo(){cmsgs.innerHTML='';add('Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.','chat-bot');}
+async function asegurarSesion(){if(sid)return sid;try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);}catch(e){}return sid;}
+async function cargarHistorial(id){if(!id)return;try{const r=await fetch(BASE+'/history?id='+encodeURIComponent(id));const j=await r.json();const ms=j.messages||[];if(!ms.length){saludo();return;}cmsgs.innerHTML='';ms.forEach(m=>add(m.text,m.role==='user'?'chat-user':'chat-bot'));}catch(e){saludo();}}
+function cerrarHist(){hist.classList.remove('activo');cmsgs.style.display='';cform.style.display='';}
 cbtn.addEventListener('click',()=>{splash.classList.add('visible');});
-entrar.addEventListener('click',()=>{splash.classList.remove('visible');cpanel.classList.add('abierto');setTimeout(()=>cinp.focus(),350);});
+entrar.addEventListener('click',async()=>{splash.classList.remove('visible');cpanel.classList.add('abierto');cerrarHist();await asegurarSesion();if(sid&&!historialCargado){await cargarHistorial(sid);historialCargado=true;}setTimeout(()=>cinp.focus(),350);});
 cerrar.addEventListener('click',()=>{cpanel.classList.remove('abierto');});
 splash.addEventListener('click',e=>{if(e.target===splash)splash.classList.remove('visible');});
 cform.addEventListener('submit',async e=>{
  e.preventDefault();const q=cinp.value.trim();if(!q)return;
- const add=(t,c)=>{const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;};
- add(q,'chat-user');cinp.value='';add('Consultando...','chat-bot');
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const j=await r.json();
- const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent=j.answer||'No pude responder. Intente de nuevo.';}
- catch(err){const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
+ cerrarHist();await asegurarSesion();
+ add(q,'chat-user');cinp.value='';
+ const es=add('Consultando...','chat-bot escribiendo');
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,sessionId:sid})});const j=await r.json();
+  es.classList.remove('escribiendo');es.textContent=j.answer||'No pude responder. Intente de nuevo.';}
+  catch(err){es.classList.remove('escribiendo');es.textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
+});
+document.getElementById('chat-nueva').addEventListener('click',async()=>{
+ try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);else localStorage.removeItem(SID_KEY);}catch(e){sid='';localStorage.removeItem(SID_KEY);}
+ historialCargado=true;saludo();cerrarHist();cinp.focus();
+});
+document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
+ const activo=hist.classList.toggle('activo');
+ cmsgs.style.display=activo?'none':'';cform.style.display=activo?'none':'';
+ if(!activo)return;
+ hist.innerHTML='<div class="vacio">Cargando chats archivados...</div>';
+ try{const r=await fetch(BASE+'/sessions');const j=await r.json();const list=j.sesiones||[];
+  if(!list.length){hist.innerHTML='<div class="vacio">Aún no hay chats archivados.</div>';return;}
+  hist.innerHTML='';
+  list.forEach(s=>{
+   const b=document.createElement('button');b.className='ses';
+   const strong=document.createElement('strong'),span=document.createElement('span');
+   strong.textContent=new Date(s.updated).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})+' · '+s.msgs+' mensajes';
+   span.textContent=s.ultimo||'Sesión sin mensajes';
+   b.appendChild(strong);b.appendChild(span);
+   b.addEventListener('click',async()=>{sid=s.id;localStorage.setItem(SID_KEY,s.id);await cargarHistorial(s.id);historialCargado=true;cerrarHist();cinp.focus();});
+   hist.appendChild(b);
+  });
+ }catch(e){hist.innerHTML='<div class="vacio">No se pudo cargar el historial. Intente de nuevo.</div>';}
 });
 </script></body></html>
 <!-- build 2026-12-02T15:34:25.7919480-05:00 -->
