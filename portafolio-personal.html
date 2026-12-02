@@ -25,8 +25,30 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .envio{font-size:13px;color:#5b6b78;background:#f7f9fa;padding:10px;border-radius:6px}.sinficha{font-size:13px;color:#7a8a99;font-style:italic}
 .foot{border-top:1px solid #e1e7ec;margin-top:14px;padding-top:10px;font-size:12px;color:#5b6b78}
 .oculta{display:none!important}
+.aviso{background:#0f2438;color:#fff;border-bottom:3px solid var(--oro)}
+.aviso-inner{padding:14px 5%}
+.aviso-tit{font-size:11px;letter-spacing:2px;color:#f0c75e;text-transform:uppercase;margin-bottom:5px}
+.aviso-txt{font-size:14px;line-height:1.5;color:#e6eef5}
+.aviso-txt a{color:#f0c75e}
+.log-btn{margin-top:9px;padding:6px 12px;border:1px solid #f0c75e;background:transparent;color:#f0c75e;border-radius:6px;cursor:pointer;font-size:12px}
+.logbox{display:none;padding:10px 5% 14px;background:#f7f9fa;color:#5b6b78;font-size:13px;border-top:1px solid #e1e7ec}
+.logbox.abierto{display:block}
+.logbox ul{margin:0;padding-left:18px}
+.logbox li{margin-bottom:5px}
 </style></head><body>
 <header><h1>PITCOLL — PORTAFOLIO PRIVADO</h1><p>Maquinas actuales</p></header>
+<div class='aviso'>
+<div class='aviso-inner'>
+<div class='aviso-tit'>ULTIMA ACTUALIZACION · 02 DIC 2026</div>
+<div class='aviso-txt'>Se agrego <b>REF PITCOLL-33 — Bajo meson congelador Turbo Air TUF-28SD 1 puerta</b>, $2.600.000 negociable (precio minimo $2.400.000). <a href='#PITCOLL-33'>Ver ficha</a></div>
+<button class='log-btn' id='log-btn'>Ver registro de cambios</button>
+</div>
+<div class='logbox' id='logbox'>
+<ul>
+<li>02 DIC 2026 — Alta: REF PITCOLL-33, Bajo meson congelador Turbo Air TUF-28SD 1 puerta.</li>
+</ul>
+</div>
+</div>
 <div class='barra'><input id='buscar' placeholder='Buscar maquina o categoria...'><div id='chips'><button class='chip' data-c='Coccion'>Coccion</button><button class='chip' data-c='Fritura'>Fritura</button><button class='chip' data-c='Hornos'>Hornos</button><button class='chip' data-c='Mesas'>Mesas</button><button class='chip' data-c='Microondas'>Microondas</button><button class='chip' data-c='Panaderia'>Panaderia</button><button class='chip' data-c='Refrigeracion'>Refrigeracion</button></div></div>
 <main id='lista'><article class='ficha' data-cat='Refrigeracion' data-name='bajo meson refrigerado turbo air 2 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Bajo meson refrigerado Turbo Air 2 puertas</h2><div class='ref'>REF PITCOLL-01</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
@@ -283,6 +305,14 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='ficha'><h4>Caracteristicas verificadas</h4><ul><li>Imperial 100% americana, todo contramarcado</li><li>6 fogones de alto rendimiento + horno</li><li>Valvulas totalmente nuevas</li><li>Horno con escaladero, recogedor de grasa y bandeja nueva con manija</li><li>Se entrega full con garantia</li><li>Precio negociable</li></ul></div>
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-10.mp4'></video><div class='vname'>video-10.mp4</div></div></div></div>
 <div class='foot'>Contacto: 333 640 3814 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
+</article>
+<article class='ficha' id='PITCOLL-33' data-cat='Refrigeracion' data-name='bajo meson congelador turbo air tuf-28sd 1 puerta'>
+<div class='head'><div><div class='cat'>Refrigeracion</div><h2>Bajo meson congelador Turbo Air TUF-28SD 1 puerta</h2><div class='ref'>REF PITCOLL-33</div></div><div class='precio'>$2.600.000<small>negociable</small></div></div>
+<div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
+<div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261202-WA0098.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0095.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0086.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
+<div class='panel' id='ficha'><h4>Caracteristicas verificadas</h4><ul><li>Turbo Air, marca americana; placa: compresor coreano, componentes chinos y ensamblaje en China</li><li>Modelo TUF-28SD, 115 V, 60 Hz, 4,4 A, refrigerante R-134a</li><li>70 x 77 x 90 cm (ancho x fondo x alto)</li><li>Congelacion, 1 puerta, tapa plana de acero inoxidable</li><li>Revisado por tecnico con 35 años de experiencia, funcionando perfecto; con marcas normales de uso</li><li>Precio minimo: $2.400.000</li></ul></div>
+<div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
+<div class='foot'>Contacto: 333 640 3814 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article></main>
 <div id='lightbox'><span class='cerrar'>&times;</span><img id='lb-img' src='' alt=''></div>
 <script>
@@ -302,4 +332,6 @@ const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-i
 document.querySelectorAll('.galeria img').forEach(im=>im.addEventListener('click',()=>{lbImg.src=im.src;lbImg.alt=im.alt;lb.style.display='flex';}));
 lb.addEventListener('click',()=>{lb.style.display='none';lbImg.src='';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.style.display='none';lbImg.src='';}});
+const logBtn=document.getElementById('log-btn'),logBox=document.getElementById('logbox');
+logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abierto');logBtn.textContent=abierto?'Ocultar registro de cambios':'Ver registro de cambios';});
 </script></body></html>
