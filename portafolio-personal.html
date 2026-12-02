@@ -15,7 +15,11 @@ main{padding:0 5% 40px}article.ficha{background:#fff;border:1px solid #e1e7ec;bo
 .tabs{display:flex;gap:6px;margin:14px 0}.tab{padding:7px 14px;border:none;background:#eef2f5;border-radius:6px;cursor:pointer;font-size:13px}.tab.active{background:#0f2438;color:#fff}
 .panel{display:none}.panel.active{display:block}h4{font-size:15px;color:#0f2438;margin:8px 0}
 ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{color:#7a8a99}
-.galeria{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.galeria img{width:170px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #e1e7ec}
+.galeria{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.galeria img{width:170px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #e1e7ec;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease;position:relative;z-index:1}
+.galeria img:hover{transform:scale(1.35);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
+#lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#lightbox .cerrar{position:absolute;top:20px;right:28px;color:#fff;font-size:34px;cursor:pointer}
 .uso{font-size:14px;line-height:1.65;color:#33424f;margin:0 0 12px}
 .videos{display:flex;gap:14px;flex-wrap:wrap}.videos video{width:280px;max-width:100%;border-radius:8px;background:#000}.vname{font-size:11px;color:#7a8a99;margin-top:4px}
 .envio{font-size:13px;color:#5b6b78;background:#f7f9fa;padding:10px;border-radius:6px}.sinficha{font-size:13px;color:#7a8a99;font-style:italic}
@@ -280,6 +284,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-10.mp4'></video><div class='vname'>video-10.mp4</div></div></div></div>
 <div class='foot'>Contacto: 333 640 3814 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article></main>
+<div id='lightbox'><span class='cerrar'>&times;</span><img id='lb-img' src='' alt=''></div>
 <script>
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
  const f=b.closest('article');f.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));f.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
@@ -292,4 +297,9 @@ function filtrar(){const q=buscar.value.toLowerCase();document.querySelectorAll(
 buscar.addEventListener('input',filtrar);chips.forEach(c=>c.addEventListener('click',()=>{
  chips.forEach(x=>x.classList.remove('on'));const on=c===chips[0]&&c.classList.contains('on');
  c.classList.toggle('on');cat=c.classList.contains('on')?c.dataset.c:'';filtrar();}));
+// Zoom：clic en cualquier imagen abre a tamaño completo
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-img');
+document.querySelectorAll('.galeria img').forEach(im=>im.addEventListener('click',()=>{lbImg.src=im.src;lbImg.alt=im.alt;lb.style.display='flex';}));
+lb.addEventListener('click',()=>{lb.style.display='none';lbImg.src='';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.style.display='none';lbImg.src='';}});
 </script></body></html>
