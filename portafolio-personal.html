@@ -1,4 +1,4 @@
-<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+﻿<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Portafolio personal PITCOLL — fichas tecnicas</title>
 <style>
 :root{--oro:#b8860b;--azul:#0b5fa5}
@@ -407,16 +407,16 @@ logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abie
 const API='https://pitcoll-asesor-ia.onrender.com/ask';
 const cbtn=document.getElementById('chat-btn'),cpanel=document.getElementById('chat-panel'),cmsgs=document.getElementById('chat-msgs'),cform=document.getElementById('chat-form'),cinp=document.getElementById('chat-input');
 const splash=document.getElementById('splash'),entrar=document.getElementById('splash-entrar'),cerrar=document.getElementById('chat-cerrar');
-cbtn.addEventListener('click',()=>{{splash.classList.add('visible');}});
-entrar.addEventListener('click',()=>{{splash.classList.remove('visible');cpanel.classList.add('abierto');setTimeout(()=>cinp.focus(),350);}});
-cerrar.addEventListener('click',()=>{{cpanel.classList.remove('abierto');}});
-splash.addEventListener('click',e=>{{if(e.target===splash)splash.classList.remove('visible');}});
-cform.addEventListener('submit',async e=>{{
+cbtn.addEventListener('click',()=>{splash.classList.add('visible');});
+entrar.addEventListener('click',()=>{splash.classList.remove('visible');cpanel.classList.add('abierto');setTimeout(()=>cinp.focus(),350);});
+cerrar.addEventListener('click',()=>{cpanel.classList.remove('abierto');});
+splash.addEventListener('click',e=>{if(e.target===splash)splash.classList.remove('visible');});
+cform.addEventListener('submit',async e=>{
  e.preventDefault();const q=cinp.value.trim();if(!q)return;
- const add=(t,c)=>{{const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;}};
+ const add=(t,c)=>{const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;};
  add(q,'chat-user');cinp.value='';add('Consultando...','chat-bot');
- try{{const r=await fetch(API,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{message:q}})}});const j=await r.json();
- const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent=j.answer||'No pude responder. Intente de nuevo.';}}
- catch(err){{const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}}
-}});
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const j=await r.json();
+ const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent=j.answer||'No pude responder. Intente de nuevo.';}
+ catch(err){const nodes=cmsgs.querySelectorAll('.chat-bot');nodes[nodes.length-1].textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
+});
 </script></body></html>
