@@ -426,7 +426,7 @@ const splash=document.getElementById('splash'),entrar=document.getElementById('s
 const hist=document.getElementById('chat-hist');
 let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false;
 
-function pintar(el,t){el.textContent='';t.split(/(\[\[[\s\S]*?\]\])/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else el.appendChild(document.createTextNode(p));});}
+function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').split(/(\[\[[\s\S]*?\]\])/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else el.appendChild(document.createTextNode(p));});}
 function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
 function saludo(){cmsgs.innerHTML='';add('Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.','chat-bot');}
 async function asegurarSesion(){if(sid)return sid;try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);}catch(e){}return sid;}
@@ -470,4 +470,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 });
 </script></body></html>
 
-<!-- build 2026-12-02T18:56:40.4759632-05:00 -->
+<!-- build 2026-12-02T19:00:04.5845966-05:00 -->
