@@ -144,6 +144,19 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 @keyframes asesor-hover-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .prod-card .thumbs img{width:100%;height:46px;object-fit:cover;border:1px solid #666;border-radius:4px;cursor:pointer;transition:border .2s,transform .2s}
 .prod-card .thumbs img:hover{border-color:#fff;transform:scale(1.06)}
+main#lista{display:none}
+.vista{display:none}.vista.activa{display:block}
+.pie{border-top:3px solid #111;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);color:#ddd;padding:30px 5% 22px}
+.pie-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;max-width:1200px;margin:auto}
+.pie-logo img{width:190px;display:block;margin-bottom:8px}
+.pie-logo strong{font-size:12px;letter-spacing:2px;color:#eee}
+.social{display:flex;gap:8px;margin-top:14px}
+.social a{width:30px;height:30px;border:1px solid #555;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:10px;text-decoration:none;transition:background .2s,color .2s}
+.social a:hover{background:#eee;color:#111}
+.pie h4{font-size:13px;letter-spacing:2px;color:#fff;margin:0 0 12px}
+.pie p{font-size:12.5px;line-height:1.8;color:#bbb;margin:0}
+.pie-mapa{margin:24px auto 0;max-width:1200px}
+.pie-mapa iframe{width:100%;height:230px;border:0;border-radius:10px;filter:grayscale(1) invert(.9) contrast(.9)}
 article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 #ficha-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9800;align-items:center;justify-content:center;padding:20px}
 #ficha-modal.activo{display:flex}
@@ -179,12 +192,12 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='cats-lista' id='cats-lista'></div>
 </aside>
 <div class='contenido'>
-<section class='cat-section'>
+<section class='cat-section vista activa'>
 <h2>Categorías</h2>
 <p>Seleccione una línea de equipos para ver las máquinas disponibles.</p>
 <div class='cat-grid' id='cat-grid'></div>
 </section>
-<section class='prod-section'>
+<section class='prod-section vista'>
 <h2 id='prod-titulo'>Todas las máquinas</h2>
 <div class='prod-grid' id='prod-grid'></div>
 </section>
@@ -469,6 +482,24 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article></main>
 </div></div>
+<footer class='pie'>
+<div class='pie-inner'>
+<div class='pie-logo'>
+<img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'>
+<strong>GRUPO PITCOLL</strong>
+<div class='social'>
+<a href='https://www.instagram.com/pitcoll_/' target='_blank' rel='noopener' title='Instagram'>IG</a>
+<a href='https://www.facebook.com/' target='_blank' rel='noopener' title='Facebook'>FB</a>
+<a href='https://wa.me/573157585173' target='_blank' rel='noopener' title='WhatsApp'>WA</a>
+</div>
+</div>
+<div class='pie-contacto'>
+<h4>CONTACTO</h4>
+<p>WhatsApp y llamadas: 315 758 5173<br>Correo: pitcoll.industrias@gmail.com<br>Dirección: Cl. 28 Sur #4104, Santa Rita, Bogotá, Colombia<br>Envío coordinado a todo el país. Visitas con cita previa.</p>
+</div>
+</div>
+<div class='pie-mapa'><iframe title='Ubicación PITCOLL' src='https://www.google.com/maps?q=Cl.%2028%20Sur%20%234104%20Santa%20Rita%20Bogot%C3%A1&output=embed' loading='lazy'></iframe></div>
+</footer>
 <div id='ficha-modal'><div class='modal-box'><button class='modal-cerrar' title='Cerrar'>&times;</button><div id='modal-contenido'></div></div></div>
 <div id='lightbox'><span class='cerrar'>&times;</span><img id='lb-img' src='' alt=''></div>
 <script>
@@ -572,6 +603,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const catGrid=document.getElementById('cat-grid'),prodGrid=document.getElementById('prod-grid'),catsLista=document.getElementById('cats-lista'),buscarMaq=document.getElementById('buscar-maq'),prodTitulo=document.getElementById('prod-titulo');
  const menuBtns=[document.getElementById('menu-categorias'),document.getElementById('menu-maquinas')];
  function activar(b){menuBtns.forEach(x=>x.classList.toggle('activo',x===b));}
+ function mostrarVista(cual){document.querySelector('.cat-section').classList.toggle('activa',cual==='cats');document.querySelector('.prod-section').classList.toggle('activa',cual==='maq');}
  cats.forEach(c=>{
   const d=datos.find(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
   const im=document.createElement('img');im.src=d.img;im.alt=c;
@@ -581,10 +613,10 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   st.textContent=nombres[c]||c;sm.textContent=datos.filter(x=>x.cat===c).length+' máquinas';
   fl.className='flecha';fl.textContent='→';tx.appendChild(st);tx.appendChild(sm);info.appendChild(tx);info.appendChild(fl);
   card.appendChild(im);card.appendChild(et);card.appendChild(info);
-  card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+  card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
   catGrid.appendChild(card);
   const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+datos.filter(x=>x.cat===c).length+')';
-  mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+  mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
   catsLista.appendChild(mb);
  });
  function verProductos(q='',cat=''){
@@ -621,9 +653,9 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   });
  }
  verProductos();
- buscarMaq.addEventListener('input',()=>{verProductos(buscarMaq.value.trim().toLowerCase());activar(menuBtns[1]);});
- menuBtns[0].addEventListener('click',()=>{activar(menuBtns[0]);document.querySelector('.cat-section').scrollIntoView({behavior:'smooth'});});
- menuBtns[1].addEventListener('click',()=>{activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+ buscarMaq.addEventListener('input',()=>{verProductos(buscarMaq.value.trim().toLowerCase());activar(menuBtns[1]);mostrarVista('maq');});
+ menuBtns[0].addEventListener('click',()=>{activar(menuBtns[0]);mostrarVista('cats');});
+ menuBtns[1].addEventListener('click',()=>{activar(menuBtns[1]);verProductos('','');mostrarVista('maq');});
  document.getElementById('menu-asesor').addEventListener('click',()=>document.getElementById('chat-btn').click());
  const modal=document.getElementById('ficha-modal');
  modal.querySelector('.modal-cerrar').addEventListener('click',()=>modal.classList.remove('activo'));
@@ -632,4 +664,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 })();
 </script></body></html>
 
-<!-- build 2026-12-03T13:21:25.8588450-05:00 -->
+<!-- build 2026-12-03T13:24:39.4453025-05:00 -->
