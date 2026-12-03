@@ -66,6 +66,12 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .chat-bot{background:#fff;border:1px solid #e6eaee;border-left:3px solid #b8860b;border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .chat-bot.escribiendo{color:#7a8a99;font-style:italic}
 .sin-verificar{color:#1a5fb4;border-bottom:1px dotted #1a5fb4}
+.maq-link{color:#8a6208;border-bottom:1px solid #b8860b;cursor:pointer;font-weight:600}
+#maq-preview{position:fixed;display:none;z-index:9600;width:230px;background:#fff;border:1px solid #b8860b;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.3);padding:6px;pointer-events:none}
+#maq-preview img{width:100%;height:150px;object-fit:contain;background:#f4f6f8;border-radius:6px;display:block}
+#maq-preview span{display:block;font-size:11px;color:#0f2438;padding:5px 3px 1px;line-height:1.3}
+#chat-leyenda{font-size:10.5px;color:#6b7a88;background:#f2f5f8;border-top:1px solid #e1e7ec;padding:6px 12px;line-height:1.4}
+#chat-leyenda b{color:#1a5fb4}
 @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #chat-form{display:flex;border-top:1px solid #e1e7ec;background:#fff;padding:10px;gap:8px}
 #chat-input{flex:1;border:1px solid #dfe5ea;border-radius:22px;padding:10px 14px;font-size:14px;outline:none;transition:border .2s}
@@ -102,7 +108,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 </div>
 </div>
 <div class='barra'><input id='buscar' placeholder='Buscar maquina o categoria...'><button id='chat-btn' class='asesor-btn' title='Abrir asesor IA'><span class='ico'>✨</span> Asesor PITCOLL</button><div id='chips'><button class='chip' data-c='Coccion'>Coccion</button><button class='chip' data-c='Fritura'>Fritura</button><button class='chip' data-c='Hornos'>Hornos</button><button class='chip' data-c='Mesas'>Mesas</button><button class='chip' data-c='Microondas'>Microondas</button><button class='chip' data-c='Panaderia'>Panaderia</button><button class='chip' data-c='Refrigeracion'>Refrigeracion</button></div></div>
-<main id='lista'><article class='ficha' data-cat='Refrigeracion' data-name='bajo meson refrigerado turbo air 2 puertas'>
+<main id='lista'><article class='ficha' id='PITCOLL-01' data-cat='Refrigeracion' data-name='bajo meson refrigerado turbo air 2 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Bajo meson refrigerado Turbo Air 2 puertas</h2><div class='ref'>REF PITCOLL-01</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261109-WA0025.jpg' alt='Bajo meson refrigerado Turbo Air 2 puertas'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -110,7 +116,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Mesas' data-name='mesa de trabajo acero inoxidable 120x90x90'>
+<article class='ficha' id='PITCOLL-02' data-cat='Mesas' data-name='mesa de trabajo acero inoxidable 120x90x90'>
 <div class='head'><div><div class='cat'>Mesas</div><h2>Mesa de trabajo acero inoxidable 120x90x90</h2><div class='ref'>REF PITCOLL-02</div></div><div class='precio'>$900.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0115.jpg' alt='Mesa de trabajo acero inoxidable 120x90x90'></div><h4>¿Para qué sirve?</h4><p class='uso'>Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.</p><h4>Rubros donde se usa</h4><p class='uso'>Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -118,7 +124,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-14.mp4'></video><div class='vname'>video-14.mp4</div></div><div><video controls preload='none' src='videos/video-09.mp4'></video><div class='vname'>video-09.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Fritura' data-name='freidora de sobreponer karol'>
+<article class='ficha' id='PITCOLL-03' data-cat='Fritura' data-name='freidora de sobreponer karol'>
 <div class='head'><div><div class='cat'>Fritura</div><h2>Freidora de sobreponer Karol</h2><div class='ref'>REF PITCOLL-03</div></div><div class='precio'>$1.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0098.jpg' alt='Freidora de sobreponer Karol'></div><h4>¿Para qué sirve?</h4><p class='uso'>Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -126,7 +132,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Mesas' data-name='mesa de trabajo acero inoxidable 122x90x65'>
+<article class='ficha' id='PITCOLL-04' data-cat='Mesas' data-name='mesa de trabajo acero inoxidable 122x90x65'>
 <div class='head'><div><div class='cat'>Mesas</div><h2>Mesa de trabajo acero inoxidable 122x90x65</h2><div class='ref'>REF PITCOLL-04</div></div><div class='precio'>$700.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0109.jpg' alt='Mesa de trabajo acero inoxidable 122x90x65'></div><h4>¿Para qué sirve?</h4><p class='uso'>Superficie de trabajo en acero inoxidable para preparar, armar y cortar alimentos con higiene y durabilidad.</p><h4>Rubros donde se usa</h4><p class='uso'>Cocinas industriales, restaurantes, panaderias, pastelerias, carnicerias y talleres de alimentos.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -134,7 +140,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='nevera exhibidora de vidrio 1 puerta'>
+<article class='ficha' id='PITCOLL-05' data-cat='Refrigeracion' data-name='nevera exhibidora de vidrio 1 puerta'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Nevera exhibidora de vidrio 1 puerta</h2><div class='ref'>REF PITCOLL-05</div></div><div class='precio'>$1.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0104.jpg' alt='Nevera exhibidora de vidrio 1 puerta'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -142,7 +148,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-08.mp4'></video><div class='vname'>video-08.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Hornos' data-name='horno combinado lainox icon'>
+<article class='ficha' id='PITCOLL-06' data-cat='Hornos' data-name='horno combinado lainox icon'>
 <div class='head'><div><div class='cat'>Hornos</div><h2>Horno combinado Lainox ICON</h2><div class='ref'>REF PITCOLL-06</div></div><div class='precio'>$19.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0105.jpg' alt='Horno combinado Lainox ICON'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.</p><h4>Rubros donde se usa</h4><p class='uso'>Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -150,7 +156,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Hornos' data-name='horno convector unox lisa'>
+<article class='ficha' id='PITCOLL-07' data-cat='Hornos' data-name='horno convector unox lisa'>
 <div class='head'><div><div class='cat'>Hornos</div><h2>Horno convector UNOX Lisa</h2><div class='ref'>REF PITCOLL-07</div></div><div class='precio'>$2.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0133.jpg' alt='Horno convector UNOX Lisa'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.</p><h4>Rubros donde se usa</h4><p class='uso'>Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -158,7 +164,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='congelador bajo meson tornado'>
+<article class='ficha' id='PITCOLL-08' data-cat='Refrigeracion' data-name='congelador bajo meson tornado'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Congelador bajo meson Tornado</h2><div class='ref'>REF PITCOLL-08</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0110.jpg' alt='Congelador bajo meson Tornado'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -166,7 +172,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='barra de azafates turbo air 2 puertas'>
+<article class='ficha' id='PITCOLL-09' data-cat='Refrigeracion' data-name='barra de azafates turbo air 2 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Barra de azafates Turbo Air 2 puertas</h2><div class='ref'>REF PITCOLL-09</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0114.jpg' alt='Barra de azafates Turbo Air 2 puertas'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -174,7 +180,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='barra bajo meson 1 puerta'>
+<article class='ficha' id='PITCOLL-10' data-cat='Refrigeracion' data-name='barra bajo meson 1 puerta'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Barra bajo meson 1 puerta</h2><div class='ref'>REF PITCOLL-10</div></div><div class='precio'>$2.800.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0117.jpg' alt='Barra bajo meson 1 puerta'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -182,7 +188,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='refrigerador vertical 1 puerta lassele'>
+<article class='ficha' id='PITCOLL-11' data-cat='Refrigeracion' data-name='refrigerador vertical 1 puerta lassele'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Refrigerador vertical 1 puerta Lassele</h2><div class='ref'>REF PITCOLL-11</div></div><div class='precio'>$3.700.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0121.jpg' alt='Refrigerador vertical 1 puerta Lassele'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -190,7 +196,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='nevera vertical 2 puertas true'>
+<article class='ficha' id='PITCOLL-12' data-cat='Refrigeracion' data-name='nevera vertical 2 puertas true'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Nevera vertical 2 puertas True</h2><div class='ref'>REF PITCOLL-12</div></div><div class='precio'>$6.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0125.jpg' alt='Nevera vertical 2 puertas True'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -198,7 +204,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Panaderia' data-name='tajadora de pan maquipan'>
+<article class='ficha' id='PITCOLL-13' data-cat='Panaderia' data-name='tajadora de pan maquipan'>
 <div class='head'><div><div class='cat'>Panaderia</div><h2>Tajadora de pan Maquipan</h2><div class='ref'>REF PITCOLL-13</div></div><div class='precio'>$3.700.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0129.jpg' alt='Tajadora de pan Maquipan'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cortar y porcionar pan de forma uniforme con cuchillas afiladas para venta al detalle.</p><h4>Rubros donde se usa</h4><p class='uso'>Panaderias, pastelerias, supermercados y tiendas de pan.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -206,7 +212,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='estufa 4 puestos a gas'>
+<article class='ficha' id='PITCOLL-14' data-cat='Coccion' data-name='estufa 4 puestos a gas'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Estufa 4 puestos a gas</h2><div class='ref'>REF PITCOLL-14</div></div><div class='precio'>$2.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0148.jpg' alt='Estufa 4 puestos a gas'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -214,7 +220,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-16.mp4'></video><div class='vname'>video-16.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='nevera vertical 1 puerta parisienne'>
+<article class='ficha' id='PITCOLL-15' data-cat='Refrigeracion' data-name='nevera vertical 1 puerta parisienne'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Nevera vertical 1 puerta Parisienne</h2><div class='ref'>REF PITCOLL-15</div></div><div class='precio'>$3.700.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0164.jpg' alt='Nevera vertical 1 puerta Parisienne'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -222,7 +228,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-07.mp4'></video><div class='vname'>video-07.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Microondas' data-name='microondas industriales'>
+<article class='ficha' id='PITCOLL-16' data-cat='Microondas' data-name='microondas industriales'>
 <div class='head'><div><div class='cat'>Microondas</div><h2>Microondas industriales</h2><div class='ref'>REF PITCOLL-16</div></div><div class='precio'>$890.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0160.jpg' alt='Microondas industriales'></div><h4>¿Para qué sirve?</h4><p class='uso'>Calentar, descongelar y cocer rapidamente en cocinas de alto volumen.</p><h4>Rubros donde se usa</h4><p class='uso'>Cocinas industriales, comedores, restaurantes, cafeterias y negocios de comida rapida.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -230,7 +236,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-11.mp4'></video><div class='vname'>video-11.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='nevera exhibidora 3 puertas de vidrio'>
+<article class='ficha' id='PITCOLL-17' data-cat='Refrigeracion' data-name='nevera exhibidora 3 puertas de vidrio'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Nevera exhibidora 3 puertas de vidrio</h2><div class='ref'>REF PITCOLL-17</div></div><div class='precio'>$6.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0155.jpg' alt='Nevera exhibidora 3 puertas de vidrio'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -238,7 +244,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='estufa doble 2 fogones empotrados'>
+<article class='ficha' id='PITCOLL-18' data-cat='Coccion' data-name='estufa doble 2 fogones empotrados'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Estufa doble 2 fogones empotrados</h2><div class='ref'>REF PITCOLL-18</div></div><div class='precio'>$4.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0158.jpg' alt='Estufa doble 2 fogones empotrados'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -246,7 +252,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='barra bajo meson 2 puertas turbo air'>
+<article class='ficha' id='PITCOLL-19' data-cat='Refrigeracion' data-name='barra bajo meson 2 puertas turbo air'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Barra bajo meson 2 puertas Turbo Air</h2><div class='ref'>REF PITCOLL-19</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0149.jpg' alt='Barra bajo meson 2 puertas Turbo Air'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -254,7 +260,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Fritura' data-name='freidora vulcan americana'>
+<article class='ficha' id='PITCOLL-20' data-cat='Fritura' data-name='freidora vulcan americana'>
 <div class='head'><div><div class='cat'>Fritura</div><h2>Freidora Vulcan americana</h2><div class='ref'>REF PITCOLL-20</div></div><div class='precio'>$3.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0140.jpg' alt='Freidora Vulcan americana'></div><h4>¿Para qué sirve?</h4><p class='uso'>Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -262,7 +268,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Fritura' data-name='freidora frymaster americana 20 l'>
+<article class='ficha' id='PITCOLL-21' data-cat='Fritura' data-name='freidora frymaster americana 20 l'>
 <div class='head'><div><div class='cat'>Fritura</div><h2>Freidora Frymaster americana 20 L</h2><div class='ref'>REF PITCOLL-21</div></div><div class='precio'>$2.800.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0143.jpg' alt='Freidora Frymaster americana 20 L'></div><h4>¿Para qué sirve?</h4><p class='uso'>Freir alimentos a alta temperatura de forma continua y uniforme, con control de aceite y canastillas.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes de comida rapida, pollerias, cafeterias, bares, pizzerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -270,7 +276,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><div class='videos'><div><video controls preload='none' src='videos/video-01.mp4'></video><div class='vname'>video-01.mp4</div></div><div><video controls preload='none' src='videos/video-02.mp4'></video><div class='vname'>video-02.mp4</div></div><div><video controls preload='none' src='videos/video-19.mp4'></video><div class='vname'>video-19.mp4</div></div></div></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Hornos' data-name='horno combi unox cheftop'>
+<article class='ficha' id='PITCOLL-22' data-cat='Hornos' data-name='horno combi unox cheftop'>
 <div class='head'><div><div class='cat'>Hornos</div><h2>Horno combi UNOX ChefTop</h2><div class='ref'>REF PITCOLL-22</div></div><div class='precio'>$34.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0147.jpg' alt='Horno combi UNOX ChefTop'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.</p><h4>Rubros donde se usa</h4><p class='uso'>Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -278,7 +284,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='combo base refrigerada chef con plancha'>
+<article class='ficha' id='PITCOLL-23' data-cat='Coccion' data-name='combo base refrigerada chef con plancha'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Combo base refrigerada Chef con plancha</h2><div class='ref'>REF PITCOLL-23</div></div><div class='precio'>$10.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0154.jpg' alt='Combo base refrigerada Chef con plancha'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -286,7 +292,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='combo base chef con plancha apw wyott'>
+<article class='ficha' id='PITCOLL-24' data-cat='Coccion' data-name='combo base chef con plancha apw wyott'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Combo base Chef con plancha APW Wyott</h2><div class='ref'>REF PITCOLL-24</div></div><div class='precio'>$7.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261112-WA0036.jpg' alt='Combo base Chef con plancha APW Wyott'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -294,7 +300,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='barra de azafates turbo air 2 puertas'>
+<article class='ficha' id='PITCOLL-25' data-cat='Refrigeracion' data-name='barra de azafates turbo air 2 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Barra de azafates Turbo Air 2 puertas</h2><div class='ref'>REF PITCOLL-25</div></div><div class='precio'>$4.700.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0169.jpg' alt='Barra de azafates Turbo Air 2 puertas'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -302,7 +308,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='estufa 6 puestos pallomaro con horno'>
+<article class='ficha' id='PITCOLL-26' data-cat='Coccion' data-name='estufa 6 puestos pallomaro con horno'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Estufa 6 puestos Pallomaro con horno</h2><div class='ref'>REF PITCOLL-26</div></div><div class='precio'>$2.900.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0163.jpg' alt='Estufa 6 puestos Pallomaro con horno'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -310,7 +316,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='barra de azafates 3 puertas'>
+<article class='ficha' id='PITCOLL-27' data-cat='Refrigeracion' data-name='barra de azafates 3 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Barra de azafates 3 puertas</h2><div class='ref'>REF PITCOLL-27</div></div><div class='precio'>$5.200.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0172.jpg' alt='Barra de azafates 3 puertas'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -318,7 +324,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Hornos' data-name='horno pizzero 3 camaras morel forni'>
+<article class='ficha' id='PITCOLL-28' data-cat='Hornos' data-name='horno pizzero 3 camaras morel forni'>
 <div class='head'><div><div class='cat'>Hornos</div><h2>Horno pizzero 3 camaras Morel Forni</h2><div class='ref'>REF PITCOLL-28</div></div><div class='precio'>$9.000.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0177.jpg' alt='Horno pizzero 3 camaras Morel Forni'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar, hornear y gratinar con calor controlado (conveccion, vapor o combinado) en produccion continua.</p><h4>Rubros donde se usa</h4><p class='uso'>Panaderias, pastelerias, pizzerias, restaurantes, hoteles y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -326,7 +332,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='exhibidora de vidrio 1 puerta imbera'>
+<article class='ficha' id='PITCOLL-29' data-cat='Refrigeracion' data-name='exhibidora de vidrio 1 puerta imbera'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Exhibidora de vidrio 1 puerta Imbera</h2><div class='ref'>REF PITCOLL-29</div></div><div class='precio'>$1.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0173.jpg' alt='Exhibidora de vidrio 1 puerta Imbera'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -334,7 +340,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='exhibidora de vidrio 1 puerta negra'>
+<article class='ficha' id='PITCOLL-30' data-cat='Refrigeracion' data-name='exhibidora de vidrio 1 puerta negra'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Exhibidora de vidrio 1 puerta negra</h2><div class='ref'>REF PITCOLL-30</div></div><div class='precio'>$1.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261113-WA0176.jpg' alt='Exhibidora de vidrio 1 puerta negra'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -342,7 +348,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Refrigeracion' data-name='nevera vertical 2 puertas true 1200 l'>
+<article class='ficha' id='PITCOLL-31' data-cat='Refrigeracion' data-name='nevera vertical 2 puertas true 1200 l'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Nevera vertical 2 puertas True 1200 L</h2><div class='ref'>REF PITCOLL-31</div></div><div class='precio'>$6.200.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261123-WA0049.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0053.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0054.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0055.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0059.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0061.jpg' alt='Nevera vertical 2 puertas True 1200 L'><img src='img/nuevas/IMG-20261123-WA0064.jpg' alt='Nevera vertical 2 puertas True 1200 L'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada y exhibirlos de forma higienica.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -350,7 +356,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
-<article class='ficha' data-cat='Coccion' data-name='estufa imperial 6 fogones con horno'>
+<article class='ficha' id='PITCOLL-32' data-cat='Coccion' data-name='estufa imperial 6 fogones con horno'>
 <div class='head'><div><div class='cat'>Coccion</div><h2>Estufa Imperial 6 fogones con horno</h2><div class='ref'>REF PITCOLL-32</div></div><div class='precio'>$6.500.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
 <div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/imperial-estufa-front.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-2.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-3.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-4.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-5.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-6.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-8.jpg' alt='Estufa Imperial 6 fogones con horno'><img src='img/nuevas/imperial-estufa-10.jpg' alt='Estufa Imperial 6 fogones con horno'></div><h4>¿Para qué sirve?</h4><p class='uso'>Cocinar a gas o electricidad en parrillas, planchas y fogones de alto rendimiento para grandes volumenes.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, parrilladas, fondas, comedores industriales y cocinas profesionales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
@@ -416,8 +422,10 @@ logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abie
 <div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL'></div><div class='txt'>Asesor PITCOLL<small>Investigación · datos técnicos · comparativas · usos</small></div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
 <div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.</div></div>
 <div id='chat-hist'></div>
+<div id='chat-leyenda'><b>Azul</b>: información tomada de la web que no está 100% confirmada. El resto son datos del catálogo PITCOLL.</div>
 <form id='chat-form'><input id='chat-input' placeholder='Escriba su pregunta...' autocomplete='off'><button type='submit'>Enviar</button></form>
 </div>
+<div id='maq-preview'><img alt=''><span></span></div>
 <script>
 const BASE='https://pitcoll-asesor-ia.onrender.com';
 const API=BASE+'/ask', SID_KEY='pitcoll_asesor_sid';
@@ -426,7 +434,12 @@ const splash=document.getElementById('splash'),entrar=document.getElementById('s
 const hist=document.getElementById('chat-hist');
 let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false;
 
-function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').split(/(\[\[[\s\S]*?\]\])/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else el.appendChild(document.createTextNode(p));});}
+const MAQ={};document.querySelectorAll("article.ficha[id]").forEach(a=>{const im=a.querySelector('img');MAQ[a.id]={nombre:a.querySelector('h2')?.textContent||a.id,img:im?new URL(im.getAttribute('src'),location.href).href:''};});
+const pv=document.getElementById('maq-preview'),pvImg=pv.querySelector('img'),pvTxt=pv.querySelector('span');
+function mostrarPV(key,el){const m=MAQ[key];if(!m)return;if(m.img)pvImg.src=m.img;pvTxt.textContent=m.nombre;pv.style.display='block';const r=el.getBoundingClientRect();let x=r.left,y=r.top-166;if(y<8)y=r.bottom+8;if(x+240>innerWidth)x=innerWidth-245;pv.style.left=Math.max(8,x)+'px';pv.style.top=Math.max(8,y)+'px';}
+function ocultarPV(){pv.style.display='none';}
+function linkMaquina(txt){const m=txt.match(/REF\s*PITCOLL-(\d+)/i);const key=m?'PITCOLL-'+m[1]:'';const nombre=txt.split('|')[0].trim();const a=document.createElement('a');a.className='maq-link';a.textContent=nombre;a.href='#'+key;a.title='Ver ficha: '+nombre;if(key){a.addEventListener('mouseenter',()=>mostrarPV(key,a));a.addEventListener('mouseleave',ocultarPV);a.addEventListener('click',ocultarPV);}return a;}
+function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').split(/(\[\[[\s\S]*?\]\]|\{\{[\s\S]*?\}\})/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else if(/^\{\{[\s\S]*\}\}$/.test(p)){el.appendChild(linkMaquina(p.slice(2,-2)));}else el.appendChild(document.createTextNode(p));});}
 function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
 function saludo(){cmsgs.innerHTML='';add('Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.','chat-bot');}
 async function asegurarSesion(){if(sid)return sid;try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);}catch(e){}return sid;}
@@ -470,4 +483,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 });
 </script></body></html>
 
-<!-- build 2026-12-02T19:00:12.5163523-05:00 -->
+<!-- build 2026-12-02T19:05:36.2774264-05:00 -->
