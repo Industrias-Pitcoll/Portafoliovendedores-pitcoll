@@ -89,7 +89,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 #chat-form button{background:linear-gradient(135deg,#111,#333);color:#fff;border:none;border-radius:22px;padding:0 20px;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
 #chat-form button:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 #chat-head .ava{padding:2px;overflow:hidden}
-#chat-head .ava img{width:100%;height:100%;border-radius:50%;display:block;object-fit:contain}
+#chat-head .ava img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
 #chat-acciones{display:flex;gap:5px;margin-left:auto}
 #chat-acciones button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:4px 9px;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:background .2s}
 #chat-acciones button:hover{background:rgba(255,255,255,.35);color:#111}
@@ -429,7 +429,7 @@ logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abie
 </div>
 </div>
 <div id='chat-panel'>
-<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL'></div><div class='txt'>Asesor PITCOLL<small>Investigación · datos técnicos · comparativas · usos</small></div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
+<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo-icon' alt='PITCOLL'></div><div class='txt'>Asesor PITCOLL<small>Investigación · datos técnicos · comparativas · usos</small></div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
 <div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.</div></div>
 <div id='chat-hist'></div>
 <div id='chat-leyenda'><b>Azul</b>: información tomada de la web que no está 100% confirmada. El resto son datos del catálogo PITCOLL.</div>
@@ -494,4 +494,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 });
 </script></body></html>
 
-<!-- build 2026-12-02T20:31:36.0207893-05:00 -->
+<!-- build 2026-12-02T20:35:38.6687963-05:00 -->
