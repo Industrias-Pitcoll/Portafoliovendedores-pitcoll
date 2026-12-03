@@ -80,8 +80,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 #maq-preview{position:fixed;display:none;z-index:9600;width:230px;background:#fff;border:1px solid #222;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:6px;pointer-events:none}
 #maq-preview img{width:100%;height:150px;object-fit:contain;background:#f4f4f4;border-radius:6px;display:block}
 #maq-preview span{display:block;font-size:11px;color:#111;padding:5px 3px 1px;line-height:1.3}
-#chat-leyenda{font-size:10.5px;color:#555;background:#f1f1f1;border-top:1px solid #ddd;padding:6px 12px;line-height:1.4}
-#chat-leyenda b{color:var(--azul)}
+#leyenda-tip{position:fixed;display:none;z-index:9700;max-width:250px;background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none}
 @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #chat-form{display:flex;border-top:1px solid #ddd;background:#fff;padding:10px;gap:8px}
 #chat-input{flex:1;border:1px solid #d5d5d5;border-radius:22px;padding:10px 14px;font-size:14px;outline:none;transition:border .2s;background:#fafafa;color:#111}
@@ -90,10 +89,17 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 #chat-form button:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 #chat-head .ava{padding:2px;overflow:hidden}
 #chat-head .ava img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
-#chat-acciones{display:flex;gap:5px;margin-left:auto}
+#chat-head .txt{flex:1;min-width:0}
+#chat-acciones{display:flex;gap:5px;max-width:0;overflow:hidden;opacity:0;transform:translateX(14px);transition:max-width .35s ease,opacity .3s ease,transform .35s ease}
+#chat-acciones.abierto{max-width:180px;opacity:1;transform:translateX(0);margin-right:5px}
 #chat-acciones button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:4px 9px;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:background .2s}
 #chat-acciones button:hover{background:rgba(255,255,255,.35);color:#111}
+#chat-menu{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:14px;width:30px;height:26px;cursor:pointer;font-size:15px;line-height:1;padding:0}
+#chat-menu:hover{background:rgba(255,255,255,.3);color:#111}
 #chat-head .cerrar{margin-left:0;width:22px;height:22px;font-size:14px}
+#chat-hist .ses{position:relative;padding-right:34px}
+#chat-hist .borrar{position:absolute;right:8px;top:10px;border:1px solid #888;background:#fff;color:#111;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:13px;line-height:1}
+#chat-hist .borrar:hover{background:#111;color:#fff}
 #chat-hist{display:none;flex:1;overflow-y:auto;padding:12px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px);background-color:#fafafa}
 #chat-hist.activo{display:block}
 #chat-hist .ses{width:100%;text-align:left;background:#fff;border:1px solid #d8d8d8;border-left:3px solid #111;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
@@ -137,9 +143,9 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .prod-card .mas{margin-top:auto;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:9px 10px;font-size:11.5px;cursor:pointer;transition:background .2s,color .2s}
 .prod-card .mas:hover{background:#fff;color:#111}
 .prod-card{position:relative}
-.prod-card .asesor-hover{position:absolute;left:0;right:0;top:136px;height:34px;display:none;z-index:5;border:none;background:#111;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;cursor:pointer;animation:asesor-hover-in .3s ease both}
-.prod-card:hover .asesor-hover{display:block}
-@keyframes asesor-hover-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.prod-card .asesor-hover{display:none;width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:8px;font-size:11px;font-weight:700;cursor:pointer;margin-top:7px}
+.prod-card:hover .asesor-hover{display:block;animation:asesor-hover-in .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes asesor-hover-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 main#lista{display:none}
 .vista{display:none}.vista.activa{display:block}
 .pie{border-top:3px solid #111;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);color:#ddd;padding:30px 5% 22px}
@@ -484,9 +490,8 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'>
 <strong>GRUPO PITCOLL</strong>
 <div class='social'>
-<a href='https://www.instagram.com/pitcoll_/' target='_blank' rel='noopener' title='Instagram'>IG</a>
-<a href='https://www.facebook.com/' target='_blank' rel='noopener' title='Facebook'>FB</a>
-<a href='https://wa.me/573157585173' target='_blank' rel='noopener' title='WhatsApp'>WA</a>
+<a href='https://www.instagram.com/pitcoll_/' target='_blank' rel='noopener' title='Instagram'><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.8'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='1' fill='currentColor' stroke='none'/></svg></a>
+<a href='https://wa.me/573157585173' target='_blank' rel='noopener' title='WhatsApp'><svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><path d='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 1.6c-.4 1.5.6 3 2.6 4.1 1.7 1 3 1.2 3.6 1.3.6.1 1.1.1 1.5-.1.5-.2 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z'/></svg></a>
 </div>
 </div>
 <div class='pie-contacto'>
@@ -526,13 +531,13 @@ logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abie
 </div>
 </div>
 <div id='chat-panel'>
-<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo-icon' alt='PITCOLL'></div><div class='txt'>Asesor PITCOLL<small>Investigación · datos técnicos · comparativas · usos</small></div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
+<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo-icon' alt='PITCOLL'></div><div class='txt'>PITCOLL IA</div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button id='chat-menu' class='menu-ico' title='Sesiones'>≡</button><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
 <div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.</div></div>
 <div id='chat-hist'></div>
-<div id='chat-leyenda'><b>Azul</b>: información tomada de la web que no está 100% confirmada. El resto son datos del catálogo PITCOLL.</div>
 <form id='chat-form'><input id='chat-input' placeholder='Escriba su pregunta...' autocomplete='off'><button type='submit'>Enviar</button></form>
 </div>
 <div id='maq-preview'><img alt=''><span></span></div>
+<div id='leyenda-tip'>Información tomada de la web que no está 100% confirmada</div>
 <script>
 const BASE='https://pitcoll-asesor-ia.onrender.com';
 const API=BASE+'/ask', SID_KEY='pitcoll_asesor_sid';
@@ -545,6 +550,9 @@ const MAQ={};document.querySelectorAll("article.ficha[id]").forEach(a=>{const im
 const pv=document.getElementById('maq-preview'),pvImg=pv.querySelector('img'),pvTxt=pv.querySelector('span');
 function mostrarPV(key,el){const m=MAQ[key];if(!m)return;if(m.img)pvImg.src=m.img;pvTxt.textContent=m.nombre;pv.style.display='block';const r=el.getBoundingClientRect();let x=r.left,y=r.top-166;if(y<8)y=r.bottom+8;if(x+240>innerWidth)x=innerWidth-245;pv.style.left=Math.max(8,x)+'px';pv.style.top=Math.max(8,y)+'px';}
 function ocultarPV(){pv.style.display='none';}
+const tip=document.getElementById('leyenda-tip');
+cmsgs.addEventListener('mouseover',e=>{const el=e.target.closest('.sin-verificar');if(!el)return;const r=el.getBoundingClientRect();tip.style.display='block';let x=r.left,y=r.bottom+8;if(x+260>innerWidth)x=innerWidth-265;if(y+60>innerHeight)y=r.top-62;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';});
+cmsgs.addEventListener('mouseout',e=>{if(e.target.closest('.sin-verificar'))tip.style.display='none';});
 function linkMaquina(txt){const m=txt.match(/REF\s*PITCOLL-(\d+)/i);const key=m?'PITCOLL-'+m[1]:'';const nombre=txt.split('|')[0].trim();const a=document.createElement('a');a.className='maq-link';a.textContent=nombre;a.href='#'+key;a.title='Ver ficha: '+nombre;if(key){a.addEventListener('mouseenter',()=>mostrarPV(key,a));a.addEventListener('mouseleave',ocultarPV);a.addEventListener('click',ocultarPV);}return a;}
 function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').split(/(\[\[[\s\S]*?\]\]|\{\{[\s\S]*?\}\})/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else if(/^\{\{[\s\S]*\}\}$/.test(p)){el.appendChild(linkMaquina(p.slice(2,-2)));}else el.appendChild(document.createTextNode(p));});}
 function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
@@ -566,9 +574,11 @@ cform.addEventListener('submit',async e=>{
   es.classList.remove('escribiendo');pintar(es,j.answer||'No pude responder. Intente de nuevo.');}
   catch(err){es.classList.remove('escribiendo');es.textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
 });
+document.getElementById('chat-menu').addEventListener('click',()=>document.getElementById('chat-acciones').classList.toggle('abierto'));
 document.getElementById('chat-nueva').addEventListener('click',async()=>{
+ if(sid){try{await fetch(BASE+'/title',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid})});}catch(e){}}
  try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);else localStorage.removeItem(SID_KEY);}catch(e){sid='';localStorage.removeItem(SID_KEY);}
- historialCargado=true;saludo();cerrarHist();cinp.focus();
+ historialCargado=true;saludo();cerrarHist();document.getElementById('chat-acciones').classList.remove('abierto');cinp.focus();
 });
 document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const activo=hist.classList.toggle('activo');
@@ -581,10 +591,13 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   list.forEach(s=>{
    const b=document.createElement('button');b.className='ses';
    const strong=document.createElement('strong'),span=document.createElement('span');
-   strong.textContent=new Date(s.updated).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})+' · '+s.msgs+' mensajes';
-   span.textContent=s.ultimo||'Sesión sin mensajes';
+   strong.textContent=s.titulo||'Sesión sin título';
+   span.textContent=new Date(s.updated).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})+' · '+s.msgs+' mensajes';
    b.appendChild(strong);b.appendChild(span);
    b.addEventListener('click',async()=>{sid=s.id;localStorage.setItem(SID_KEY,s.id);await cargarHistorial(s.id);historialCargado=true;cerrarHist();cinp.focus();});
+   const del=document.createElement('button');del.className='borrar';del.title='Borrar sesion';del.textContent='×';
+   del.addEventListener('click',async e=>{e.stopPropagation();try{await fetch(BASE+'/session?id='+encodeURIComponent(s.id),{method:'DELETE'});}catch(err){}const btn=document.getElementById('chat-hist-btn');btn.click();setTimeout(()=>btn.click(),250);});
+   b.appendChild(del);
    hist.appendChild(b);
   });
  }catch(e){hist.innerHTML='<div class="vacio">No se pudo cargar el historial. Intente de nuevo.</div>';}
@@ -642,8 +655,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
     document.getElementById('chat-btn').click();
     setTimeout(()=>{const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
    });
-   card.appendChild(ah);
-   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
+   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);cuerpo.appendChild(ah);
    card.appendChild(im);card.appendChild(cuerpo);prodGrid.appendChild(card);
   });
  }
@@ -659,4 +671,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 })();
 </script></body></html>
 
-<!-- build 2026-12-03T13:26:24.6195719-05:00 -->
+<!-- build 2026-12-03T13:35:00.6946479-05:00 -->
