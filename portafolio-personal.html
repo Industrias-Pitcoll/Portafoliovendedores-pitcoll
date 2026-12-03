@@ -101,6 +101,42 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 #chat-hist .ses strong{display:block;color:#111;font-size:12px}
 #chat-hist .ses span{display:block;color:#666;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chat-hist .vacio{color:#777;font-size:12px;text-align:center;padding:24px 8px}
+/* Vista de catalogo para vendedores */
+.barra{display:none}
+.app{display:flex;align-items:flex-start}
+.sidebar{position:sticky;top:0;flex:0 0 236px;width:236px;height:100vh;overflow-y:auto;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px);color:#fff;padding:18px 14px;border-right:1px solid #333}
+.sidebar .brand{font-size:12px;letter-spacing:3px;color:#e6e6e6;margin-bottom:16px;border-bottom:1px solid #333;padding-bottom:12px}
+.sidebar input{width:100%;min-width:0;padding:9px 11px;border:1px solid #444;background:#111;color:#fff;border-radius:8px;font-size:13px}
+.sidebar .menu{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.sidebar .menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border:1px solid #333;background:#151515;color:#ddd;border-radius:8px;cursor:pointer;font-size:13px;text-align:left;transition:background .2s,color .2s}
+.sidebar .menu button:hover,.sidebar .menu button.activo{background:#f5f5f5;color:#111;border-color:#f5f5f5}
+.sidebar .menu button span{font-size:15px;width:16px;text-align:center}
+.sidebar .cats-lista{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.sidebar .cats-lista button{background:none;border:none;color:#aaa;padding:6px 8px;text-align:left;font-size:12px;cursor:pointer;border-radius:6px}
+.sidebar .cats-lista button:hover{background:#1d1d1d;color:#fff}
+.contenido{flex:1;min-width:0;padding:0 4% 40px}
+.contenido main{padding:10px 0 40px}
+.cat-section h2,.prod-section h2{font-size:21px;margin:22px 0 4px;color:#111}
+.cat-section p{color:#666;font-size:13px;margin:0}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px;margin:18px 0 28px}
+.cat-card{position:relative;background:#fff;border:1px solid #d8d8d8;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.cat-card img{width:100%;height:150px;object-fit:cover;display:block}
+.cat-card .etq{position:absolute;left:0;bottom:58px;background:#111;color:#fff;font-size:11px;padding:5px 11px;font-weight:700}
+.cat-card .info{padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat-card .info strong{font-size:13px;color:#111}.cat-card .info small{display:block;color:#666;font-size:11px;margin-top:3px}
+.cat-card .info .flecha{width:26px;height:26px;flex:0 0 26px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#111}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px;margin:18px 0 28px}
+.prod-card{background:#fff;border:1px solid #d8d8d8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.prod-card img{width:100%;height:170px;object-fit:contain;background:#fafafa}
+.prod-card .cuerpo{padding:12px;flex:1;display:flex;flex-direction:column}
+.prod-card .cat-p{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#777;font-weight:700}
+.prod-card h3{font-size:14px;margin:5px 0 6px;line-height:1.35;color:#111}
+.prod-card .prec{font-size:17px;font-weight:bold;color:#111;margin-bottom:10px}
+.prod-card .mas{margin-top:auto;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:9px 10px;font-size:11.5px;cursor:pointer;transition:background .2s,color .2s}
+.prod-card .mas:hover{background:#fff;color:#111}
+article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
+@media(max-width:850px){.app{display:block}.sidebar{position:static;width:100%;height:auto}.contenido{padding:0 5% 30px}}
 </style></head><body>
 <header><h1>PITCOLL — PORTAFOLIO PRIVADO</h1><p>Maquinas actuales</p></header>
 <div class='aviso'>
@@ -118,6 +154,27 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 </div>
 </div>
 <div class='barra'><input id='buscar' placeholder='Buscar maquina o categoria...'><button id='chat-btn' class='asesor-btn' title='Abrir asesor IA'><span class='ico'>✨</span> Asesor PITCOLL</button><div id='chips'><button class='chip' data-c='Coccion'>Coccion</button><button class='chip' data-c='Fritura'>Fritura</button><button class='chip' data-c='Hornos'>Hornos</button><button class='chip' data-c='Mesas'>Mesas</button><button class='chip' data-c='Microondas'>Microondas</button><button class='chip' data-c='Panaderia'>Panaderia</button><button class='chip' data-c='Refrigeracion'>Refrigeracion</button></div></div>
+<div class='app'>
+<aside class='sidebar'>
+<div class='brand'>PITCOLL · VENDEDORES</div>
+<input id='buscar-maq' placeholder='Buscar máquina...' aria-label='Buscar máquina'>
+<div class='menu'>
+<button id='menu-categorias' class='activo'><span>▦</span> Categorías</button>
+<button id='menu-maquinas'><span>▤</span> Máquinas</button>
+<button id='menu-asesor'><span>◆</span> Asesor IA</button>
+</div>
+<div class='cats-lista' id='cats-lista'></div>
+</aside>
+<div class='contenido'>
+<section class='cat-section'>
+<h2>Equipos industriales para su negocio</h2>
+<p>Seleccione una línea de equipos para ver las máquinas disponibles.</p>
+<div class='cat-grid' id='cat-grid'></div>
+</section>
+<section class='prod-section'>
+<h2 id='prod-titulo'>Todas las máquinas</h2>
+<div class='prod-grid' id='prod-grid'></div>
+</section>
 <main id='lista'><article class='ficha' id='PITCOLL-01' data-cat='Refrigeracion' data-name='bajo meson refrigerado turbo air 2 puertas'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Bajo meson refrigerado Turbo Air 2 puertas</h2><div class='ref'>REF PITCOLL-01</div></div><div class='precio'>$4.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
@@ -398,6 +455,7 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article></main>
+</div></div>
 <div id='lightbox'><span class='cerrar'>&times;</span><img id='lb-img' src='' alt=''></div>
 <script>
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
@@ -492,6 +550,57 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   });
  }catch(e){hist.innerHTML='<div class="vacio">No se pudo cargar el historial. Intente de nuevo.</div>';}
 });
+</script>
+<script>
+(function(){
+ const arts=[...document.querySelectorAll('article.ficha')];
+ const datos=arts.map(a=>({a,id:a.id,nombre:a.querySelector('h2').textContent.trim(),cat:a.dataset.cat,precio:(a.querySelector('.precio')?.childNodes[0]?.textContent||'').trim(),img:a.querySelector('img')?.getAttribute('src')||''}));
+ const nombres={Coccion:'Cocción',Fritura:'Fritura',Hornos:'Hornos',Mesas:'Mesas',Microondas:'Microondas',Panaderia:'Panadería y pastelería',Refrigeracion:'Refrigeración'};
+ const cats=[...new Set(datos.map(d=>d.cat))];
+ const catGrid=document.getElementById('cat-grid'),prodGrid=document.getElementById('prod-grid'),catsLista=document.getElementById('cats-lista'),buscarMaq=document.getElementById('buscar-maq'),prodTitulo=document.getElementById('prod-titulo');
+ const menuBtns=[document.getElementById('menu-categorias'),document.getElementById('menu-maquinas')];
+ function activar(b){menuBtns.forEach(x=>x.classList.toggle('activo',x===b));}
+ cats.forEach(c=>{
+  const d=datos.find(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
+  const im=document.createElement('img');im.src=d.img;im.alt=c;
+  const et=document.createElement('div');et.className='etq';et.textContent=nombres[c]||c;
+  const info=document.createElement('div');info.className='info';
+  const tx=document.createElement('div'),st=document.createElement('strong'),sm=document.createElement('small'),fl=document.createElement('div');
+  st.textContent=nombres[c]||c;sm.textContent=datos.filter(x=>x.cat===c).length+' máquinas';
+  fl.className='flecha';fl.textContent='→';tx.appendChild(st);tx.appendChild(sm);info.appendChild(tx);info.appendChild(fl);
+  card.appendChild(im);card.appendChild(et);card.appendChild(info);
+  card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+  catGrid.appendChild(card);
+  const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+datos.filter(x=>x.cat===c).length+')';
+  mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+  catsLista.appendChild(mb);
+ });
+ function verProductos(q='',cat=''){
+  prodTitulo.textContent=cat?('Máquinas · '+(nombres[cat]||cat)):'Todas las máquinas';
+  prodGrid.innerHTML='';
+  datos.filter(d=>(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
+   const card=document.createElement('div');card.className='prod-card';
+   const im=document.createElement('img');im.src=d.img;im.alt=d.nombre;
+   const cuerpo=document.createElement('div');cuerpo.className='cuerpo';
+   const cp=document.createElement('div');cp.className='cat-p';cp.textContent=nombres[d.cat]||d.cat;
+   const h=document.createElement('h3');h.textContent=d.nombre;
+   const pr=document.createElement('div');pr.className='prec';pr.textContent=d.precio+' negociable';
+   const btn=document.createElement('button');btn.className='mas';btn.textContent='Más información sobre la máquina';
+   btn.addEventListener('click',()=>{
+    arts.forEach(x=>x.classList.remove('destacado'));d.a.classList.add('destacado');
+    const t=d.a.querySelector('.tab');if(t)t.click();
+    d.a.scrollIntoView({behavior:'smooth',block:'center'});
+   });
+   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
+   card.appendChild(im);card.appendChild(cuerpo);prodGrid.appendChild(card);
+  });
+ }
+ verProductos();
+ buscarMaq.addEventListener('input',()=>{verProductos(buscarMaq.value.trim().toLowerCase());activar(menuBtns[1]);});
+ menuBtns[0].addEventListener('click',()=>{activar(menuBtns[0]);document.querySelector('.cat-section').scrollIntoView({behavior:'smooth'});});
+ menuBtns[1].addEventListener('click',()=>{activar(menuBtns[1]);document.querySelector('.prod-section').scrollIntoView({behavior:'smooth'});});
+ document.getElementById('menu-asesor').addEventListener('click',()=>document.getElementById('chat-btn').click());
+})();
 </script></body></html>
 
-<!-- build 2026-12-02T20:35:44.8584108-05:00 -->
+<!-- build 2026-12-03T12:21:37.8187379-05:00 -->
