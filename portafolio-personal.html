@@ -587,7 +587,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   datos.filter(d=>(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
    const card=document.createElement('div');card.className='prod-card';
    const im=document.createElement('img');im.src=d.img;im.alt=d.nombre;
-   if(d.imgs.length>1){const th=document.createElement('div');th.className='thumbs';d.imgs.forEach(src=>{const t=document.createElement('img');t.src=src;t.alt=d.nombre;t.addEventListener('click',()=>{im.src=src;});th.appendChild(t);});card.appendChild(th);}
+   if(d.imgs.length){const th=document.createElement('div');th.className='thumbs';d.imgs.forEach(src=>{const t=document.createElement('img');t.src=src;t.alt=d.nombre;t.addEventListener('click',()=>{im.src=src;});th.appendChild(t);});card.appendChild(th);}
    const cuerpo=document.createElement('div');cuerpo.className='cuerpo';
    const cp=document.createElement('div');cp.className='cat-p';cp.textContent=nombres[d.cat]||d.cat;
    const h=document.createElement('h3');h.textContent=d.nombre;
@@ -610,4 +610,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 })();
 </script></body></html>
 
-<!-- build 2026-12-03T12:32:04.7595440-05:00 -->
+<!-- build 2026-12-03T12:33:50.5744671-05:00 -->
