@@ -1,112 +1,115 @@
 <!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Portafolio personal PITCOLL — fichas tecnicas</title>
 <style>
-:root{--oro:#b8860b;--azul:#0b5fa5}
-*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#1f2933}
-header{background:#0f2438;color:#fff;padding:24px 5%}header h1{margin:0;font-size:30px;letter-spacing:2px}header p{color:#c7d2dc;margin:6px 0 0}
-.leyenda{background:#fff3cd;border-bottom:1px solid #e0c453;padding:10px 5%;font-size:14px}
-.azul{color:var(--azul);font-weight:bold}.pill{background:var(--azul);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;vertical-align:middle}
-.barra{padding:18px 5%;display:flex;gap:10px;flex-wrap:wrap;align-items:center}input{flex:1;min-width:220px;padding:10px;border:1px solid #ccd5dd;border-radius:8px;font-size:15px}
-.chip{padding:8px 12px;border:1px solid #ccd5dd;background:#fff;border-radius:20px;cursor:pointer;font-size:13px}.chip.on{background:var(--oro);color:#fff;border-color:var(--oro)}
-main{padding:0 5% 40px}article.ficha{background:#fff;border:1px solid #e1e7ec;border-radius:12px;margin-bottom:22px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:2px solid var(--oro);padding-bottom:12px}
-.cat{font-size:12px;color:#7a8a99;text-transform:uppercase;letter-spacing:1px}h2{margin:4px 0;font-size:22px;color:#0f2438}.ref{font-size:12px;color:#8a97a3}
-.precio{font-size:24px;font-weight:bold;color:var(--oro);white-space:nowrap}.precio small{display:block;font-size:11px;color:#7a8a99;font-weight:normal;text-align:right}
-.tabs{display:flex;gap:6px;margin:14px 0}.tab{padding:7px 14px;border:none;background:#eef2f5;border-radius:6px;cursor:pointer;font-size:13px}.tab.active{background:#0f2438;color:#fff}
-.panel{display:none}.panel.active{display:block}h4{font-size:15px;color:#0f2438;margin:8px 0}
-ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{color:#7a8a99}
-.galeria{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.galeria img{width:170px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #e1e7ec;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease;position:relative;z-index:1}
+:root{--negro:#0a0a0a;--grafito:#1c1c1c;--gris:#6b6b6b;--gris-claro:#d8d8d8;--blanco:#fff;--azul:#1a5fb4}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#151515;background-color:#efefef;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px),repeating-linear-gradient(135deg,rgba(0,0,0,.018) 0 2px,transparent 2px 6px);background-size:6px 6px,auto}
+header{color:#fff;padding:24px 5%;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px),linear-gradient(135deg,#101010,#262626);border-bottom:3px solid #3a3a3a}
+header h1{margin:0;font-size:30px;letter-spacing:2px}header p{color:#b5b5b5;margin:6px 0 0}
+.leyenda{background:#f7f7f7;border-bottom:1px solid #d8d8d8;padding:10px 5%;font-size:14px;color:#333}
+.azul{color:var(--azul);font-weight:bold}.pill{background:#1c1c1c;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;vertical-align:middle}
+.barra{padding:18px 5%;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:220px;padding:10px;border:1px solid #cfcfcf;border-radius:8px;font-size:15px;background:#fff;color:#151515}
+.chip{padding:8px 12px;border:1px solid #cfcfcf;background:#fff;border-radius:20px;cursor:pointer;font-size:13px;color:#222}.chip.on{background:#111;color:#fff;border-color:#111}
+main{padding:0 5% 40px}
+article.ficha{background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px);border:1px solid #d8d8d8;border-radius:12px;margin-bottom:22px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:2px solid #222;padding-bottom:12px}
+.cat{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:1px}h2{margin:4px 0;font-size:22px;color:#111}.ref{font-size:12px;color:#777}
+.precio{font-size:24px;font-weight:bold;color:#111;white-space:nowrap}.precio small{display:block;font-size:11px;color:#777;font-weight:normal;text-align:right}
+.tabs{display:flex;gap:6px;margin:14px 0}.tab{padding:7px 14px;border:none;background:#eee;border-radius:6px;cursor:pointer;font-size:13px;color:#333}.tab.active{background:#111;color:#fff}
+.panel{display:none}.panel.active{display:block}h4{font-size:15px;color:#111;margin:8px 0}
+ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{color:#777}
+.galeria{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.galeria img{width:170px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #d8d8d8;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease;position:relative;z-index:1}
 .galeria img:hover{transform:scale(1.35);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
 #lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #lightbox .cerrar{position:absolute;top:20px;right:28px;color:#fff;font-size:34px;cursor:pointer}
-.uso{font-size:14px;line-height:1.65;color:#33424f;margin:0 0 12px}
-.videos{display:flex;gap:14px;flex-wrap:wrap}.videos video{width:280px;max-width:100%;border-radius:8px;background:#000}.vname{font-size:11px;color:#7a8a99;margin-top:4px}
-.envio{font-size:13px;color:#5b6b78;background:#f7f9fa;padding:10px;border-radius:6px}.sinficha{font-size:13px;color:#7a8a99;font-style:italic}
-.foot{border-top:1px solid #e1e7ec;margin-top:14px;padding-top:10px;font-size:12px;color:#5b6b78}
+.uso{font-size:14px;line-height:1.65;color:#333;margin:0 0 12px}
+.videos{display:flex;gap:14px;flex-wrap:wrap}.videos video{width:280px;max-width:100%;border-radius:8px;background:#000}.vname{font-size:11px;color:#777;margin-top:4px}
+.envio{font-size:13px;color:#444;background:#f3f3f3;padding:10px;border-radius:6px}.sinficha{font-size:13px;color:#777;font-style:italic}
+.foot{border-top:1px solid #d8d8d8;margin-top:14px;padding-top:10px;font-size:12px;color:#555}
 .oculta{display:none!important}
-.aviso{background:#0f2438;color:#fff;border-bottom:3px solid var(--oro)}
+.aviso{background:#0c0c0c;color:#fff;border-bottom:3px solid #555;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px)}
 .aviso-inner{padding:14px 5%}
-.aviso-tit{font-size:11px;letter-spacing:2px;color:#f0c75e;text-transform:uppercase;margin-bottom:5px}
-.aviso-txt{font-size:14px;line-height:1.5;color:#e6eef5}
-.aviso-txt a{color:#f0c75e}
-.log-btn{margin-top:9px;padding:6px 12px;border:1px solid #f0c75e;background:transparent;color:#f0c75e;border-radius:6px;cursor:pointer;font-size:12px}
-.logbox{display:none;padding:10px 5% 14px;background:#f7f9fa;color:#5b6b78;font-size:13px;border-top:1px solid #e1e7ec}
+.aviso-tit{font-size:11px;letter-spacing:2px;color:#cfcfcf;text-transform:uppercase;margin-bottom:5px}
+.aviso-txt{font-size:14px;line-height:1.5;color:#e8e8e8}
+.aviso-txt a{color:#fff;text-decoration:underline}
+.log-btn{margin-top:9px;padding:6px 12px;border:1px solid #bbb;background:transparent;color:#eee;border-radius:6px;cursor:pointer;font-size:12px}
+.logbox{display:none;padding:10px 5% 14px;background:#f3f3f3;color:#444;font-size:13px;border-top:1px solid #d8d8d8}
 .logbox.abierto{display:block}
 .logbox ul{margin:0;padding-left:18px}
 .logbox li{margin-bottom:5px}
 /* Asesor IA — boton en barra de busqueda */
 .barra{align-items:center}
-.asesor-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid #b8860b;border-radius:22px;background:linear-gradient(135deg,#0f2438,#1b3a55);color:#fff;cursor:pointer;font-size:13px;font-weight:600;box-shadow:0 3px 10px rgba(15,36,56,.2);transition:transform .25s ease,box-shadow .25s ease,background .3s ease;animation:asesor-pulse 3s ease-in-out infinite;white-space:nowrap}
-.asesor-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 20px rgba(15,36,56,.35);background:linear-gradient(135deg,#b8860b,#d9a520)}
-.asesor-btn .ico{font-size:18px;animation:asesor-brillo 2s ease-in-out infinite}
-@keyframes asesor-pulse{0%,100%{box-shadow:0 3px 10px rgba(15,36,56,.2)}50%{box-shadow:0 4px 18px rgba(184,134,11,.45)}}
+.asesor-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid #111;border-radius:22px;background:linear-gradient(135deg,#111,#333);color:#fff;cursor:pointer;font-size:13px;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .25s ease,box-shadow .25s ease,background .3s ease,color .3s ease;animation:asesor-pulse 3s ease-in-out infinite;white-space:nowrap}
+.asesor-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.35);background:#fff;color:#111}
+.asesor-btn .ico{font-size:18px;filter:grayscale(1) brightness(1.8);animation:asesor-brillo 2s ease-in-out infinite}
+@keyframes asesor-pulse{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.25)}50%{box-shadow:0 4px 18px rgba(0,0,0,.45)}}
 @keyframes asesor-brillo{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-8deg)}}
-#splash{position:fixed;inset:0;background:rgba(8,20,32,.26);z-index:9500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .55s ease}
-#splash::before{content:'';position:absolute;inset:0;background:url('asesor-fondo.jpg') center/cover no-repeat;opacity:.42;transform:scale(1.04);animation:splash-zoom 6s ease-out both}
+#splash{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:9500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .55s ease}
+#splash::before{content:'';position:absolute;inset:0;background:url('asesor-fondo.jpg') center/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.4;transform:scale(1.04);animation:splash-zoom 6s ease-out both}
 @keyframes splash-zoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 #splash.visible{opacity:1;pointer-events:auto}
-#splash .tarjeta{position:relative;background:rgba(15,36,56,.55);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid rgba(184,134,11,.7);border-radius:20px;padding:34px 30px;text-align:center;color:#fff;max-width:420px;width:90%;box-shadow:0 24px 70px rgba(0,0,0,.45);transform:translateY(24px) scale(.92);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .55s}
+#splash .tarjeta{position:relative;background:rgba(12,12,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:34px 30px;text-align:center;color:#fff;max-width:420px;width:90%;box-shadow:0 24px 70px rgba(0,0,0,.55);transform:translateY(24px) scale(.92);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .55s}
 #splash.visible .tarjeta{transform:translateY(0) scale(1);opacity:1}
-#splash .logo{font-size:14px;letter-spacing:5px;color:#d9a520;text-transform:uppercase;margin-bottom:8px;animation:splash-fade .8s .2s both}
+#splash .logo{font-size:14px;letter-spacing:5px;color:#e0e0e0;text-transform:uppercase;margin-bottom:8px;animation:splash-fade .8s .2s both}
 #splash h2{font-size:30px;margin:0 0 6px;letter-spacing:1px;animation:splash-fade .8s .35s both}
-#splash h3{font-size:18px;color:#f0c24a;margin:0 0 14px;font-weight:500;animation:splash-fade .8s .5s both}
-#splash p{font-size:13.5px;color:#c7d2dc;line-height:1.6;margin:0 0 22px;animation:splash-fade .8s .65s both}
-#splash .boton{background:linear-gradient(135deg,#b8860b,#f0c24a);color:#0f2438;border:none;border-radius:30px;padding:13px 30px;font-weight:700;font-size:14px;cursor:pointer;animation:splash-fade .8s .8s both;transition:transform .2s,box-shadow .2s}
+#splash h3{font-size:18px;color:#fff;margin:0 0 14px;font-weight:500;animation:splash-fade .8s .5s both}
+#splash p{font-size:13.5px;color:#c7c7c7;line-height:1.6;margin:0 0 22px;animation:splash-fade .8s .65s both}
+#splash .boton{background:#fff;color:#111;border:none;border-radius:30px;padding:13px 30px;font-weight:700;font-size:14px;cursor:pointer;animation:splash-fade .8s .8s both;transition:transform .2s,box-shadow .2s}
 #splash .boton{display:none}
-#splash .estado{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e8c76a;animation:splash-fade .8s .7s both}
-#splash .estado::after{content:'';display:block;width:0;height:2px;margin:9px auto 0;background:linear-gradient(90deg,#b8860b,#f0c24a);animation:cargar 1.2s .5s ease-in-out forwards}
+#splash .estado{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ddd;animation:splash-fade .8s .7s both}
+#splash .estado::after{content:'';display:block;width:0;height:2px;margin:9px auto 0;background:linear-gradient(90deg,#666,#fff);animation:cargar 1.2s .5s ease-in-out forwards}
 @keyframes cargar{from{width:0}to{width:130px}}
 @keyframes splash-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-#chat-panel{position:fixed;right:22px;bottom:22px;width:380px;max-width:calc(100vw - 32px);height:480px;max-height:72vh;background:#fff;border:1px solid #e1e7ec;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.28);z-index:9000;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.94);pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+#chat-panel{position:fixed;right:22px;bottom:22px;width:380px;max-width:calc(100vw - 32px);height:480px;max-height:72vh;background:#fbfbfb;border:1px solid #cfcfcf;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.35);z-index:9000;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.94);pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
 #chat-panel.abierto{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-#chat-head{background:linear-gradient(135deg,#0f2438,#1b3a55);color:#fff;padding:14px 16px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
-#chat-head .ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#f0c24a);display:flex;align-items:center;justify-content:center;font-size:18px;animation:asesor-brillo 2.5s ease-in-out infinite}
-#chat-head .txt small{display:block;font-size:11px;font-weight:400;color:#b9c7d4;margin-top:2px}
+#chat-head{color:#fff;padding:14px 16px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;background-color:#0d0d0d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),linear-gradient(135deg,#101010,#2a2a2a)}
+#chat-head .ava{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;animation:asesor-brillo 2.5s ease-in-out infinite}
+#chat-head .txt small{display:block;font-size:11px;font-weight:400;color:#b9b9b9;margin-top:2px}
 #chat-head .cerrar{margin-left:auto;background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;transition:background .2s}
 #chat-head .cerrar:hover{background:rgba(255,255,255,.3)}
-#chat-msgs{flex:1;overflow-y:auto;padding:14px;background:#fafbfc;font-size:13.5px;line-height:1.6}
+#chat-msgs{flex:1;overflow-y:auto;padding:14px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px);background-color:#fafafa;font-size:13.5px;line-height:1.6}
 .chat-msg{margin-bottom:12px;padding:10px 12px;border-radius:12px;max-width:88%;animation:msg-in .35s ease both;white-space:pre-wrap}
-.chat-user{background:linear-gradient(135deg,#0f2438,#1b3a55);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
-.chat-bot{background:#fff;border:1px solid #e6eaee;border-left:3px solid #b8860b;border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.chat-bot.escribiendo{color:#7a8a99;font-style:italic}
-.sin-verificar{color:#1a5fb4;border-bottom:1px dotted #1a5fb4}
-.maq-link{color:#8a6208;border-bottom:1px solid #b8860b;cursor:pointer;font-weight:600}
-#maq-preview{position:fixed;display:none;z-index:9600;width:230px;background:#fff;border:1px solid #b8860b;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.3);padding:6px;pointer-events:none}
-#maq-preview img{width:100%;height:150px;object-fit:contain;background:#f4f6f8;border-radius:6px;display:block}
-#maq-preview span{display:block;font-size:11px;color:#0f2438;padding:5px 3px 1px;line-height:1.3}
-#chat-leyenda{font-size:10.5px;color:#6b7a88;background:#f2f5f8;border-top:1px solid #e1e7ec;padding:6px 12px;line-height:1.4}
-#chat-leyenda b{color:#1a5fb4}
+.chat-user{background:linear-gradient(135deg,#111,#303030);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.chat-bot{background:#fff;border:1px solid #ddd;border-left:3px solid #111;border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.chat-bot.escribiendo{color:#777;font-style:italic}
+.sin-verificar{color:var(--azul);border-bottom:1px dotted var(--azul)}
+.maq-link{color:#111;border-bottom:1px solid #111;cursor:pointer;font-weight:600}
+#maq-preview{position:fixed;display:none;z-index:9600;width:230px;background:#fff;border:1px solid #222;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:6px;pointer-events:none}
+#maq-preview img{width:100%;height:150px;object-fit:contain;background:#f4f4f4;border-radius:6px;display:block}
+#maq-preview span{display:block;font-size:11px;color:#111;padding:5px 3px 1px;line-height:1.3}
+#chat-leyenda{font-size:10.5px;color:#555;background:#f1f1f1;border-top:1px solid #ddd;padding:6px 12px;line-height:1.4}
+#chat-leyenda b{color:var(--azul)}
 @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-#chat-form{display:flex;border-top:1px solid #e1e7ec;background:#fff;padding:10px;gap:8px}
-#chat-input{flex:1;border:1px solid #dfe5ea;border-radius:22px;padding:10px 14px;font-size:14px;outline:none;transition:border .2s}
-#chat-input:focus{border-color:#b8860b}
-#chat-form button{background:linear-gradient(135deg,#b8860b,#d9a520);color:#fff;border:none;border-radius:22px;padding:0 20px;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
-#chat-form button:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(184,134,11,.4)}
-#chat-head .ava{background:#fff;padding:2px;overflow:hidden}
+#chat-form{display:flex;border-top:1px solid #ddd;background:#fff;padding:10px;gap:8px}
+#chat-input{flex:1;border:1px solid #d5d5d5;border-radius:22px;padding:10px 14px;font-size:14px;outline:none;transition:border .2s;background:#fafafa;color:#111}
+#chat-input:focus{border-color:#111;background:#fff}
+#chat-form button{background:linear-gradient(135deg,#111,#333);color:#fff;border:none;border-radius:22px;padding:0 20px;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
+#chat-form button:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#chat-head .ava{padding:2px;overflow:hidden}
 #chat-head .ava img{width:100%;height:100%;border-radius:50%;display:block}
 #chat-acciones{display:flex;gap:5px;margin-left:auto}
-#chat-acciones button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;padding:4px 9px;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:background .2s}
-#chat-acciones button:hover{background:rgba(184,134,11,.65)}
+#chat-acciones button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:4px 9px;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:background .2s}
+#chat-acciones button:hover{background:rgba(255,255,255,.35);color:#111}
 #chat-head .cerrar{margin-left:0;width:22px;height:22px;font-size:14px}
-#chat-hist{display:none;flex:1;overflow-y:auto;padding:12px;background:#fafbfc}
+#chat-hist{display:none;flex:1;overflow-y:auto;padding:12px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px);background-color:#fafafa}
 #chat-hist.activo{display:block}
-#chat-hist .ses{width:100%;text-align:left;background:#fff;border:1px solid #e1e7ec;border-left:3px solid #b8860b;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
-#chat-hist .ses:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(15,36,56,.12)}
-#chat-hist .ses strong{display:block;color:#0f2438;font-size:12px}
-#chat-hist .ses span{display:block;color:#6b7a88;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#chat-hist .vacio{color:#7a8a99;font-size:12px;text-align:center;padding:24px 8px}
+#chat-hist .ses{width:100%;text-align:left;background:#fff;border:1px solid #d8d8d8;border-left:3px solid #111;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#chat-hist .ses:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.16)}
+#chat-hist .ses strong{display:block;color:#111;font-size:12px}
+#chat-hist .ses span{display:block;color:#666;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat-hist .vacio{color:#777;font-size:12px;text-align:center;padding:24px 8px}
 </style></head><body>
 <header><h1>PITCOLL — PORTAFOLIO PRIVADO</h1><p>Maquinas actuales</p></header>
 <div class='aviso'>
 <div class='aviso-inner'>
-<div class='aviso-tit'>ULTIMA ACTUALIZACION · 03 DIC 2026</div>
-<div class='aviso-txt'>Se actualizo <b><a href='#PITCOLL-33'>REF PITCOLL-33 — Bajo meson congelador Turbo Air TUF-28SD 1 puerta</a></b>: ficha tecnica ampliada con datos de placa y seleccion de las 3 mejores fotos. Precio $2.600.000 negociable (minimo $2.400.000).</div>
+<div class='aviso-tit'>ULTIMA ACTUALIZACION · 02 DIC 2026</div>
+<div class='aviso-txt'>Se agregaron <b><a href='#PITCOLL-34'>REF PITCOLL-34 — Batidora Weston</a></b> ($4.500.000) y <b><a href='#PITCOLL-35'>REF PITCOLL-35 — Congelador o Nevera 1 puerta Starkook</a></b> ($3.700.000), ambos negociables.</div>
 <button class='log-btn' id='log-btn'>Ver registro de cambios</button>
 </div>
 <div class='logbox' id='logbox'>
 <ul>
-<li>03 DIC 2026 — Actualizacion: REF PITCOLL-33, ficha ampliada con datos de placa y nuevas fotos seleccionadas.</li>
 <li>02 DIC 2026 — Alta: REF PITCOLL-35, Congelador o Nevera 1 puerta Starkook, $3.700.000.</li>
 <li>02 DIC 2026 — Alta: REF PITCOLL-34, Batidora Weston, $4.500.000.</li>
 <li>02 DIC 2026 — Alta: REF PITCOLL-33, Bajo meson congelador Turbo Air TUF-28SD 1 puerta, $2.600.000.</li>
@@ -373,8 +376,8 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 <article class='ficha' id='PITCOLL-33' data-cat='Refrigeracion' data-name='bajo meson congelador turbo air tuf-28sd 1 puerta'>
 <div class='head'><div><div class='cat'>Refrigeracion</div><h2>Bajo meson congelador Turbo Air TUF-28SD 1 puerta</h2><div class='ref'>REF PITCOLL-33</div></div><div class='precio'>$2.600.000<small>negociable</small></div></div>
 <div class='tabs'><button class='tab active' data-t='desc'>Descripcion</button><button class='tab' data-t='ficha'>Ficha tecnica</button><button class='tab' data-t='video'>Video</button></div>
-<div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261202-WA0098.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0095.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0080.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
-<div class='panel' id='ficha'><h4>Caracteristicas verificadas</h4><ul><li>Turbo Air, Carson CA; marca americana</li><li>Modelo TUF-28SD, 115 V, 60 Hz, 4,4 A</li><li>Refrigerante R-134a, carga 9,2 oz segun placa</li><li>Presion de diseno: lado alto 312 PSIG, lado bajo 140 PSIG</li><li>Compresor fabricado en Corea, ensamblado en China</li><li>Certificaciones NSF y cETLus; normas UL 471 y CSA C22.2 No. 120</li><li>70 x 77 x 90 cm (ancho x fondo x alto)</li><li>Congelacion, 1 puerta batiente con manija negra integrada, tapa plana de acero inoxidable</li><li>Interior sin parrillas; termostato e interruptor visibles</li><li>Revisado por tecnico con 35 años de experiencia, funcionando perfecto; con marcas normales de uso</li><li>Precio minimo: $2.400.000</li></ul></div>
+<div class='panel active' id='desc'><div class='galeria'><img src='img/nuevas/IMG-20261202-WA0098.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0095.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'><img src='img/nuevas/IMG-20261202-WA0086.jpg' alt='Bajo meson congelador Turbo Air TUF-28SD 1 puerta'></div><h4>¿Para qué sirve?</h4><p class='uso'>Conservar, refrigerar o congelar alimentos y bebidas a temperatura controlada, con tapa plana de acero inoxidable que sirve como superficie de trabajo.</p><h4>Rubros donde se usa</h4><p class='uso'>Restaurantes, cafeterias, minimercados, tiendas de barrio, bares, panaderias, carnicerias y cocinas industriales.</p><p class='envio'>Envio coordinado a todo el país. Se entrega probado y funcionando, con recibo y garantia.</p></div>
+<div class='panel' id='ficha'><h4>Caracteristicas verificadas</h4><ul><li>Turbo Air, marca americana; placa: compresor coreano, componentes chinos y ensamblaje en China</li><li>Modelo TUF-28SD, 115 V, 60 Hz, 4,4 A, refrigerante R-134a</li><li>70 x 77 x 90 cm (ancho x fondo x alto)</li><li>Congelacion, 1 puerta, tapa plana de acero inoxidable</li><li>Revisado por tecnico con 35 años de experiencia, funcionando perfecto; con marcas normales de uso</li><li>Precio minimo: $2.400.000</li></ul></div>
 <div class='panel' id='video'><p class='sinficha'>Sin video disponible para este equipo. Solicitar demostracion en visita.</p></div>
 <div class='foot'>Contacto: 315 758 5173 · pitcoll.industrias@gmail.com · Catalogo: https://industrias-pitcoll.github.io/</div>
 </article>
@@ -490,4 +493,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 });
 </script></body></html>
 
-<!-- build 2026-12-02T19:49:09.3020949-05:00 -->
+<!-- build 2026-12-02T20:22:56.2288897-05:00 -->
