@@ -651,8 +651,8 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  });
  function verProductos(q='',cat='',destino=prodGrid,ids=null){
   prodTitulo.textContent=cat?('Máquinas · '+(nombres[cat]||cat)):'Todas las máquinas';
-  prodGrid.innerHTML='';
-  datos.filter(d=>(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
+  destino.innerHTML='';
+  datos.filter(d=>(!ids||ids.includes(d.id))&&(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
    const card=document.createElement('div');card.className='prod-card';
    const im=document.createElement('img');im.src=d.img;im.alt=d.nombre;
    const cuerpo=document.createElement('div');cuerpo.className='cuerpo';
@@ -712,4 +712,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </script></body></html>
 
 
-<!-- build 2026-12-03T20:39:19.9504899-05:00 -->
+<!-- build 2026-12-04T14:10:46.0191176-05:00 -->
