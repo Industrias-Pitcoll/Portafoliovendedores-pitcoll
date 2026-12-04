@@ -180,6 +180,8 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 #ficha-modal .modal-box{position:relative;background:#fff;border:1px solid #333;border-radius:14px;width:min(860px,96vw);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
 #ficha-modal .modal-cerrar{position:sticky;top:0;float:right;border:1px solid #111;background:#111;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:18px;z-index:2}
 @media(max-width:850px){.app{display:block}.sidebar{position:static;width:100%;height:auto}.contenido{padding:0 5% 30px}}
+@media(hover:none){.prod-card .asesor-hover{position:static;display:block;height:auto;width:100%;margin-top:7px;border-radius:20px;animation:none}}
+@media(max-width:600px){header{padding:18px 5%}header .head-logo{height:46px}.cat-grid,.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#chat-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:72vh}#chat-acciones.abierto{max-width:160px}.pie-inner{grid-template-columns:1fr}}
 </style></head><body>
 <header><img class='head-logo' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
 <div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
@@ -571,6 +573,7 @@ function ocultarPV(){pv.style.display='none';}
 const tip=document.getElementById('leyenda-tip');
 cmsgs.addEventListener('mouseover',e=>{const el=e.target.closest('.sin-verificar');if(!el)return;const r=el.getBoundingClientRect();tip.style.display='block';let x=r.left,y=r.bottom+8;if(x+260>innerWidth)x=innerWidth-265;if(y+60>innerHeight)y=r.top-62;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';});
 cmsgs.addEventListener('mouseout',e=>{if(e.target.closest('.sin-verificar'))tip.style.display='none';});
+cmsgs.addEventListener('click',e=>{const el=e.target.closest('.sin-verificar');if(!el)return;const r=el.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.max(8,r.left)+'px';tip.style.top=Math.max(8,r.bottom+8)+'px';setTimeout(()=>tip.style.display='none',2600);});
 function linkMaquina(txt){const m=txt.match(/REF\s*PITCOLL-(\d+)/i);const key=m?'PITCOLL-'+m[1]:'';const nombre=txt.split('|')[0].trim();const a=document.createElement('a');a.className='maq-link';a.textContent=nombre;a.href='#'+key;a.title='Ver ficha: '+nombre;if(key){a.addEventListener('mouseenter',()=>mostrarPV(key,a));a.addEventListener('mouseleave',ocultarPV);a.addEventListener('click',ocultarPV);}return a;}
 function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').split(/(\[\[[\s\S]*?\]\]|\{\{[\s\S]*?\}\})/).forEach(p=>{if(!p)return;if(/^\[\[[\s\S]*\]\]$/.test(p)){const s=document.createElement('span');s.className='sin-verificar';s.textContent=p.slice(2,-2);el.appendChild(s);}else if(/^\{\{[\s\S]*\}\}$/.test(p)){el.appendChild(linkMaquina(p.slice(2,-2)));}else el.appendChild(document.createTextNode(p));});}
 function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
@@ -709,4 +712,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </script></body></html>
 
 
-<!-- build 2026-12-03T20:29:23.9532168-05:00 -->
+<!-- build 2026-12-03T20:39:19.9504899-05:00 -->
