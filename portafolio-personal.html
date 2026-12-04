@@ -146,6 +146,21 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .prod-card .asesor-hover{display:none;width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:8px;font-size:11px;font-weight:700;cursor:pointer;margin-top:7px}
 .prod-card:hover .asesor-hover{display:block;animation:asesor-hover-in .35s cubic-bezier(.16,1,.3,1) both}
 @keyframes asesor-hover-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+header .head-logo{display:block;height:58px;width:auto;margin-bottom:6px}
+.logbox{display:none!important}
+#ultimas{position:relative;z-index:60;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px);padding:12px 5%;border-bottom:1px solid #333}
+#ultimas-btn{border:1px solid #ddd;background:#f5f5f5;color:#111;border-radius:20px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+#ultimas-btn:hover,#ultimas-btn.activo{background:#111;color:#fff;border-color:#111}
+#ultimas-preview{display:none;position:absolute;left:5%;top:100%;z-index:70;width:250px;background:#fff;border:1px solid #111;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden}
+#ultimas:hover #ultimas-preview{display:block;animation:ultimas-in .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes ultimas-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+#ultimas-preview .tarjeta{min-height:0}
+#ultimas-preview h4{font-size:11px;letter-spacing:1px;color:#666;text-transform:uppercase;margin:10px 12px 0}
+#ultimas-preview .nombre{font-size:14px;font-weight:700;color:#111;margin:4px 12px 2px}
+#ultimas-preview .precio2{font-size:16px;font-weight:bold;color:#111;margin:0 12px 12px}
+#ultimas-view{display:none}
+#ultimas-view.activa{display:block}
+#ultimas-view .nota{font-size:12px;color:#666;margin:6px 0 4px}
 main#lista{display:none}
 .vista{display:none}.vista.activa{display:block}
 .pie{border-top:3px solid #111;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);color:#ddd;padding:30px 5% 22px}
@@ -166,20 +181,14 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 #ficha-modal .modal-cerrar{position:sticky;top:0;float:right;border:1px solid #111;background:#111;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:18px;z-index:2}
 @media(max-width:850px){.app{display:block}.sidebar{position:static;width:100%;height:auto}.contenido{padding:0 5% 30px}}
 </style></head><body>
-<header><h1>PITCOLL — PORTAFOLIO PRIVADO</h1><p>Maquinas actuales</p></header>
-<div class='aviso'>
-<div class='aviso-inner'>
-<div class='aviso-tit'>ULTIMA ACTUALIZACION · 02 DIC 2026</div>
-<div class='aviso-txt'>Se agregaron <b><a href='#PITCOLL-34'>REF PITCOLL-34 — Batidora Weston</a></b> ($4.500.000) y <b><a href='#PITCOLL-35'>REF PITCOLL-35 — Congelador o Nevera 1 puerta Starkook</a></b> ($3.700.000), ambos negociables.</div>
-<button class='log-btn' id='log-btn'>Ver registro de cambios</button>
-</div>
+<header><img class='head-logo' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
+<div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
 <div class='logbox' id='logbox'>
 <ul>
 <li>02 DIC 2026 — Alta: REF PITCOLL-35, Congelador o Nevera 1 puerta Starkook, $3.700.000.</li>
 <li>02 DIC 2026 — Alta: REF PITCOLL-34, Batidora Weston, $4.500.000.</li>
 <li>02 DIC 2026 — Alta: REF PITCOLL-33, Bajo meson congelador Turbo Air TUF-28SD 1 puerta, $2.600.000.</li>
 </ul>
-</div>
 </div>
 <div class='barra'><input id='buscar' placeholder='Buscar maquina o categoria...'><button id='chat-btn' class='asesor-btn' title='Abrir asesor IA'><span class='ico'>✨</span> Asesor PITCOLL</button><div id='chips'><button class='chip' data-c='Coccion'>Coccion</button><button class='chip' data-c='Fritura'>Fritura</button><button class='chip' data-c='Hornos'>Hornos</button><button class='chip' data-c='Mesas'>Mesas</button><button class='chip' data-c='Microondas'>Microondas</button><button class='chip' data-c='Panaderia'>Panaderia</button><button class='chip' data-c='Refrigeracion'>Refrigeracion</button></div></div>
 <div class='app'>
@@ -194,6 +203,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='cats-lista' id='cats-lista'></div>
 </aside>
 <div class='contenido'>
+<section id='ultimas-view'><h2>Últimas máquinas</h2><p class='nota'>Actualizaciones recientes · disponibles durante 8 días</p><div class='prod-grid' id='ultimas-grid'></div></section>
 <section class='cat-section vista activa'>
 <h2>Categorías</h2>
 <p>Seleccione una línea de equipos para ver las máquinas disponibles.</p>
@@ -521,7 +531,7 @@ document.querySelectorAll('.galeria img').forEach(im=>im.addEventListener('click
 lb.addEventListener('click',()=>{lb.style.display='none';lbImg.src='';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.style.display='none';lbImg.src='';}});
 const logBtn=document.getElementById('log-btn'),logBox=document.getElementById('logbox');
-logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abierto');logBtn.textContent=abierto?'Ocultar registro de cambios':'Ver registro de cambios';});
+if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.toggle('abierto');logBtn.textContent=abierto?'Ocultar registro de cambios':'Ver registro de cambios';});
 </script>
 <div id='splash'>
 <div class='tarjeta'>
@@ -612,7 +622,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const catGrid=document.getElementById('cat-grid'),prodGrid=document.getElementById('prod-grid'),catsLista=document.getElementById('cats-lista'),buscarMaq=document.getElementById('buscar-maq'),prodTitulo=document.getElementById('prod-titulo');
  const menuBtns=[document.getElementById('menu-categorias'),document.getElementById('menu-maquinas')];
  function activar(b){menuBtns.forEach(x=>x.classList.toggle('activo',x===b));}
- function mostrarVista(cual){document.querySelector('.cat-section').classList.toggle('activa',cual==='cats');document.querySelector('.prod-section').classList.toggle('activa',cual==='maq');}
+ function mostrarVista(cual){document.querySelector('.cat-section').classList.toggle('activa',cual==='cats');document.querySelector('.prod-section').classList.toggle('activa',cual==='maq');document.getElementById('ultimas-view').classList.remove('activa');}
  cats.forEach(c=>{
   const d=datos.find(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
   const im=document.createElement('img');im.src=d.img;im.alt=c;
@@ -628,7 +638,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
   catsLista.appendChild(mb);
  });
- function verProductos(q='',cat=''){
+ function verProductos(q='',cat='',destino=prodGrid,ids=null){
   prodTitulo.textContent=cat?('Máquinas · '+(nombres[cat]||cat)):'Todas las máquinas';
   prodGrid.innerHTML='';
   datos.filter(d=>(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
@@ -656,10 +666,28 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
     setTimeout(()=>{const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
    });
    cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);cuerpo.appendChild(ah);
-   card.appendChild(im);card.appendChild(cuerpo);prodGrid.appendChild(card);
+   card.appendChild(im);card.appendChild(cuerpo);destino.appendChild(card);
   });
  }
  verProductos();
+ const ULT=['PITCOLL-33','PITCOLL-34','PITCOLL-35'];
+ const ug=document.getElementById('ultimas-grid');
+ verProductos('','',ug,ULT);
+ const newest=datos.find(d=>d.id==='PITCOLL-35')||datos[datos.length-1];
+ const prev=document.getElementById('ultimas-preview');
+ const pim=document.createElement('img');pim.src=newest.img;pim.alt=newest.nombre;pim.style.cssText='width:100%;height:160px;object-fit:contain;background:#0a0a0a;display:block';
+ const h4=document.createElement('h4');h4.textContent='Última máquina agregada';
+ const nm=document.createElement('div');nm.className='nombre';nm.textContent=newest.nombre;
+ const pc=document.createElement('div');pc.className='precio2';pc.textContent=newest.precio+' negociable';
+ prev.appendChild(pim);prev.appendChild(h4);prev.appendChild(nm);prev.appendChild(pc);
+ document.getElementById('ultimas-btn').addEventListener('click',()=>{
+  document.querySelector('.cat-section').classList.remove('activa');
+  document.querySelector('.prod-section').classList.remove('activa');
+  document.getElementById('ultimas-view').classList.add('activa');
+  menuBtns.forEach(x=>x.classList.remove('activo'));
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+
  buscarMaq.addEventListener('input',()=>{verProductos(buscarMaq.value.trim().toLowerCase());activar(menuBtns[1]);mostrarVista('maq');});
  menuBtns[0].addEventListener('click',()=>{activar(menuBtns[0]);mostrarVista('cats');});
  menuBtns[1].addEventListener('click',()=>{activar(menuBtns[1]);verProductos('','');mostrarVista('maq');});
@@ -671,4 +699,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 })();
 </script></body></html>
 
-<!-- build 2026-12-03T13:35:00.6946479-05:00 -->
+<!-- build 2026-12-03T19:43:38.4114349-05:00 -->
