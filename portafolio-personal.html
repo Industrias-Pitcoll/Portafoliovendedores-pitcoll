@@ -143,9 +143,9 @@ ul{margin:0 0 10px;padding-left:20px}li{font-size:14px;line-height:1.6}small{col
 .prod-card .mas{margin-top:auto;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:9px 10px;font-size:11.5px;cursor:pointer;transition:background .2s,color .2s}
 .prod-card .mas:hover{background:#fff;color:#111}
 .prod-card{position:relative}
-.prod-card .asesor-hover{display:none;width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:20px;padding:8px;font-size:11px;font-weight:700;cursor:pointer;margin-top:7px}
+.prod-card .asesor-hover{position:absolute;left:0;right:0;top:136px;height:34px;display:none;z-index:5;border:1px solid #111;background:#111;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
 .prod-card:hover .asesor-hover{display:block;animation:asesor-hover-in .35s cubic-bezier(.16,1,.3,1) both}
-@keyframes asesor-hover-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes asesor-hover-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 header .head-logo{display:block;height:58px;width:auto;margin-bottom:6px}
 .logbox{display:none!important}
 #ultimas{position:relative;z-index:60;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px);padding:12px 5%;border-bottom:1px solid #333}
@@ -554,7 +554,7 @@ const API=BASE+'/ask', SID_KEY='pitcoll_asesor_sid';
 const cbtn=document.getElementById('chat-btn'),cpanel=document.getElementById('chat-panel'),cmsgs=document.getElementById('chat-msgs'),cform=document.getElementById('chat-form'),cinp=document.getElementById('chat-input');
 const splash=document.getElementById('splash'),cerrar=document.getElementById('chat-cerrar');
 const hist=document.getElementById('chat-hist');
-let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false;
+let sid=localStorage.getItem(SID_KEY)||'', historialCargado=false, maquinaActual='';
 
 const MAQ={};document.querySelectorAll("article.ficha[id]").forEach(a=>{const im=a.querySelector('img');MAQ[a.id]={nombre:a.querySelector('h2')?.textContent||a.id,img:im?new URL(im.getAttribute('src'),location.href).href:''};});
 const pv=document.getElementById('maq-preview'),pvImg=pv.querySelector('img'),pvTxt=pv.querySelector('span');
@@ -568,7 +568,7 @@ function pintar(el,t){el.textContent='';t.replace(/\*\*/g,'').replace(/__/g,'').
 function add(t,c){const d=document.createElement('div');d.className='chat-msg '+c;pintar(d,t);cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight;return d;}
 function saludo(){cmsgs.innerHTML='';add('Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.','chat-bot');}
 async function asegurarSesion(){if(sid)return sid;try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);}catch(e){}return sid;}
-async function cargarHistorial(id){if(!id)return;try{const r=await fetch(BASE+'/history?id='+encodeURIComponent(id));const j=await r.json();const ms=j.messages||[];if(!ms.length){saludo();return;}cmsgs.innerHTML='';ms.forEach(m=>add(m.text,m.role==='user'?'chat-user':'chat-bot'));}catch(e){saludo();}}
+async function cargarHistorial(id){if(!id)return;try{const r=await fetch(BASE+'/history?id='+encodeURIComponent(id));const j=await r.json();maquinaActual=j.maquina||'';const ms=j.messages||[];if(!ms.length){saludo();return;}cmsgs.innerHTML='';ms.forEach(m=>add(m.text,m.role==='user'?'chat-user':'chat-bot'));}catch(e){saludo();}}
 function cerrarHist(){hist.classList.remove('activo');cmsgs.style.display='';cform.style.display='';}
 let tAuto=null;
 async function abrirChat(){clearTimeout(tAuto);splash.classList.remove('visible');cpanel.classList.add('abierto');cerrarHist();await asegurarSesion();if(sid&&!historialCargado){await cargarHistorial(sid);historialCargado=true;}setTimeout(()=>cinp.focus(),360);}
@@ -580,7 +580,7 @@ cform.addEventListener('submit',async e=>{
  cerrarHist();await asegurarSesion();
  add(q,'chat-user');cinp.value='';
  const es=add('Consultando...','chat-bot escribiendo');
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,sessionId:sid})});const j=await r.json();
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,sessionId:sid,maquina:maquinaActual})});const j=await r.json();
   es.classList.remove('escribiendo');pintar(es,j.answer||'No pude responder. Intente de nuevo.');}
   catch(err){es.classList.remove('escribiendo');es.textContent='No pude conectar con el asesor. Intente de nuevo en unos segundos.';}
 });
@@ -588,7 +588,7 @@ document.getElementById('chat-menu').addEventListener('click',()=>document.getEl
 document.getElementById('chat-nueva').addEventListener('click',async()=>{
  if(sid){try{await fetch(BASE+'/title',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid})});}catch(e){}}
  try{const r=await fetch(BASE+'/session',{method:'POST'});const j=await r.json();sid=j.sessionId||'';if(sid)localStorage.setItem(SID_KEY,sid);else localStorage.removeItem(SID_KEY);}catch(e){sid='';localStorage.removeItem(SID_KEY);}
- historialCargado=true;saludo();cerrarHist();document.getElementById('chat-acciones').classList.remove('abierto');cinp.focus();
+ maquinaActual='';historialCargado=true;saludo();cerrarHist();document.getElementById('chat-acciones').classList.remove('abierto');cinp.focus();
 });
 document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const activo=hist.classList.toggle('activo');
@@ -655,18 +655,19 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
     contenido.innerHTML='';contenido.appendChild(clon);modal.classList.add('activo');window.scrollTo(0,0);
     clon.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
      clon.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));clon.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-     b.classList.add('active');const p=clon.querySelector('[data-t="'+b.dataset.t+'"]');if(p)p.classList.add('active');
+     b.classList.add('active');const p=clon.querySelector('.panel#'+b.dataset.t);if(p)p.classList.add('active');
     }));
     clon.querySelectorAll('.galeria img').forEach(im=>im.addEventListener('click',()=>{const l=document.getElementById('lb-img');l.src=im.src;l.alt=im.alt;document.getElementById('lightbox').style.display='flex';}));
    });
    const ah=document.createElement('button');ah.className='asesor-hover';ah.textContent='Asesor IA';
    ah.addEventListener('click',()=>{
-    const pregunta='Quiero información sobre '+d.nombre+(d.ref?(' ('+d.ref+')'):'')+': disponibilidad, funcionamiento, precio y usos por negocio.';
+     maquinaActual=d.nombre+(d.ref?(' ('+d.ref+')'):'');
+     const pregunta='Quiero información sobre '+maquinaActual+': disponibilidad, funcionamiento, precio y usos por negocio.';
     document.getElementById('chat-btn').click();
-    setTimeout(()=>{const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
+     setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
    });
-   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);cuerpo.appendChild(ah);
-   card.appendChild(im);card.appendChild(cuerpo);destino.appendChild(card);
+   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
+   card.appendChild(im);card.appendChild(cuerpo);card.appendChild(ah);destino.appendChild(card);
   });
  }
  verProductos();
@@ -699,4 +700,5 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 })();
 </script></body></html>
 
-<!-- build 2026-12-03T19:46:06.5042746-05:00 -->
+
+<!-- build 2026-12-03T19:49:29.8745610-05:00 -->
