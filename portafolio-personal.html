@@ -703,7 +703,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  buscarMaq.addEventListener('input',()=>{verProductos(buscarMaq.value.trim().toLowerCase());activar(menuBtns[1]);mostrarVista('maq');});
  menuBtns[0].addEventListener('click',()=>{activar(menuBtns[0]);mostrarVista('cats');});
  menuBtns[1].addEventListener('click',()=>{activar(menuBtns[1]);verProductos('','');mostrarVista('maq');});
- document.getElementById('menu-asesor').addEventListener('click',()=>document.getElementById('chat-btn').click());
+ document.getElementById('menu-asesor').addEventListener('click',async()=>{maquinaActual='';if(sid){try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:''})});}catch(e){}}document.getElementById('chat-btn').click();});
  const modal=document.getElementById('ficha-modal');
  modal.querySelector('.modal-cerrar').addEventListener('click',()=>modal.classList.remove('activo'));
  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('activo');});
@@ -712,4 +712,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </script></body></html>
 
 
-<!-- build 2026-12-04T14:10:46.0191176-05:00 -->
+<!-- build 2026-12-04T14:15:25.3786288-05:00 -->
