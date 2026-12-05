@@ -112,7 +112,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 @media(max-width:850px){.app{display:block}.sidebar{position:static;width:100%;height:auto}.contenido{padding:0 5% 30px}}
 </style></head><body>
 <header><img class='head-logo' src='img/logo-empresa.png' alt='NOMBRE_EMPRESA'><p>portafolio para vendedores</p></header>
-<div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
+<div id='ultimas'><button id='ultimas-btn'>Últimas productos</button><div id='ultimas-preview'></div></div>
 <div class='logbox' id='logbox'>
 <ul>
 <li>02 DIC 2026 — Alta: REF EMP-35, Congelador o Nevera 1 puerta Starkook, $3.700.000.</li>
@@ -123,10 +123,10 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='app'>
 <aside class='sidebar'>
 <div class='brand'>EMPRESA · VENDEDORES</div>
-<input id='buscar-maq' placeholder='Buscar máquina...' aria-label='Buscar máquina'>
+<input id='buscar-maq' placeholder='Buscar producto...' aria-label='Buscar producto'>
 <div class='menu'>
 <button id='menu-categorias' class='activo'><span>▦</span> Categorías</button>
-<button id='menu-productos'><span>▤</span> Máquinas</button>
+<button id='menu-productos'><span>▤</span> Productos</button>
 
 </div>
 <div class='cats-lista' id='cats-lista'></div>
@@ -135,11 +135,11 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <section id='ultimas-view'><h2>Producto de ejemplo</h2><p class='nota'>Actualizaciones recientes · disponibles durante 8 días</p><div class='prod-grid' id='ultimas-grid'></div></section>
 <section class='cat-section vista activa'>
 <h2>Producto de ejemplo</h2>
-<p>Seleccione una línea de equipos para ver las máquinas disponibles.</p>
+<p>Seleccione una línea de equipos para ver las productos disponibles.</p>
 <div class='cat-grid' id='cat-grid'></div>
 </section>
 <section class='prod-section vista'>
-<h2 id='prod-titulo'>Todas las máquinas</h2>
+<h2 id='prod-titulo'>Todas las productos</h2>
 <div class='prod-grid' id='prod-grid'></div>
 </section>
 <main id='lista'><article class='ficha' id='EMP-01' data-cat='Refrigeracion' data-name='bajo meson refrigerado turbo air 2 puertas'>
@@ -486,7 +486,7 @@ if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.to
   const et=document.createElement('div');et.className='etq';et.textContent=nombres[c]||c;
   const info=document.createElement('div');info.className='info';
   const tx=document.createElement('div'),st=document.createElement('strong'),sm=document.createElement('small'),fl=document.createElement('div');
-  st.textContent=nombres[c]||c;sm.textContent=datos.filter(x=>x.cat===c).length+' máquinas';
+  st.textContent=nombres[c]||c;sm.textContent=datos.filter(x=>x.cat===c).length+' productos';
   fl.className='flecha';fl.textContent='→';tx.appendChild(st);tx.appendChild(sm);info.appendChild(tx);info.appendChild(fl);
   card.appendChild(im);card.appendChild(et);card.appendChild(info);
   card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
@@ -496,7 +496,7 @@ if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.to
   catsLista.appendChild(mb);
  });
  function verProductos(q='',cat='',destino=prodGrid,ids=null){
-  prodTitulo.textContent=cat?('Máquinas · '+(nombres[cat]||cat)):'Todas las máquinas';
+  prodTitulo.textContent=cat?('Productos · '+(nombres[cat]||cat)):'Todas las productos';
   destino.innerHTML='';
   datos.filter(d=>(!ids||ids.includes(d.id))&&(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
    const card=document.createElement('div');card.className='prod-card';
