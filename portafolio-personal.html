@@ -390,7 +390,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 .cv-totales{width:min(430px,100%);margin-left:auto;border:1px solid #111}.cv-totales h3{background:#111;color:#fff;font-size:12px;text-align:center;padding:9px;margin:0;letter-spacing:1px}
 .cv-totales .fila{display:grid;grid-template-columns:110px 1fr;border-top:1px solid #ddd;font-size:12px}.cv-totales .fila>*{padding:10px;border-right:1px solid #ddd}.cv-totales .fila>*:last-child{border-right:none}.cv-totales select{width:100%;max-width:220px;padding:5px;border:1px solid #bbb;margin-top:6px}
 #cv-copiar{width:min(430px,100%);margin:14px 0 0 auto;display:block;background:#111;color:#fff;border:none;padding:12px;font-weight:700;cursor:pointer;font-size:12px}
-.fac-enc{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:14px}.fac-enc h2{margin:0;font-size:19px}.fac-enc p{margin:4px 0 0;font-size:11px;color:#666}
+.fac-enc{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding:0 40px 14px 0}.fac-enc h2{margin:0;font-size:19px}.fac-enc p{margin:4px 0 0;font-size:11px;color:#666}
 .fac-datos{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:11.5px;line-height:1.6;margin:16px 0;color:#333}
 .fac-tot{width:min(420px,100%);margin:14px 0 0 auto;font-size:12px}.fac-tot>div{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0}.fac-tot .gran{font-size:15px;border-top:2px solid #111;border-bottom:2px solid #111}
 .fac-nota{font-size:10.5px;color:#666;margin-top:16px;border-top:1px solid #ddd;padding-top:10px}.fac-acc{display:flex;gap:10px;margin-top:16px}.fac-acc button{flex:1;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700;font-size:11px}.fac-acc button+button{background:#fff;color:#111}
@@ -1479,7 +1479,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const num=x=>Number(String(x).replace(/[^0-9]/g,''))||0;
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
  const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
- let items=load();
+ let items=load().map(x=>({...x,ref:String(x.ref||'').replace(/^REF\s*/,'')}));
  function totales(){let sub=0;items.forEach(i=>sub+=num(i.precio)*(parseInt(i.cant)||1));document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub);return sub;}
  function render(){const tb=document.getElementById('cv-items');tb.innerHTML='';
   if(!items.length){tb.innerHTML='<tr><td colspan="4" style="padding:24px">No hay productos en la cotización.</td></tr>';totales();return;}
@@ -1516,4 +1516,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T12:28:31.5559661-05:00 -->
+<!-- build 2026-12-06T12:35:11.1810276-05:00 -->
