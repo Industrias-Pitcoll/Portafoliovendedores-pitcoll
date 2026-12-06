@@ -1508,7 +1508,32 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);fac.classList.add('activo');});
  document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
  document.getElementById('fac-imprimir').addEventListener('click',()=>window.print());
- document.getElementById('fac-copiar').addEventListener('click',async()=>{const sub=totales(),city=document.getElementById('cv-ciudad').value;let txt='PITCOLL INDUSTRIAS - FACTURA DE COTIZACION\nCiudad: '+city+'\n\n';items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(num(i.precio))+' x '+i.cant+' = '+money(num(i.precio)*num(i.cant))+'\n');txt+='\nSubtotal: '+money(sub)+'\nTotal: '+money(sub)+'\nEnvio: por confirmar segun ciudad y condiciones de entrega.';try{await navigator.clipboard.writeText(txt);alert('Factura copiada.');}catch(e){alert('No se pudo copiar automaticamente.');}});
+ document.getElementById('fac-copiar').addEventListener('click',async()=>{
+  const sub=totales(),city=document.getElementById('cv-ciudad').value;
+  let txt='PITCOLL INDUSTRIAS - FACTURA DE COTIZACION
+No. '+document.getElementById('fac-num').textContent+'
+Ciudad: '+city+'
+
+';
+  items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(num(i.precio))+' x '+i.cant+' = '+money(num(i.precio)*num(i.cant))+'
+');
+  txt+='
+Subtotal: '+money(sub)+'
+Total: '+money(sub)+'
+Envio: por confirmar segun ciudad y condiciones de entrega.';
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){}
+  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){ok=false;}}
+  if(ok){alert('Factura copiada al portapapeles.');return;}
+  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  const inner=document.createElement('div');inner.style.cssText='background:#fff;border:1px solid #111;border-radius:10px;padding:16px;width:min(560px,96vw)';
+  const title=document.createElement('h3');title.textContent='Copiar factura manualmente';title.style.cssText='margin:0 0 8px;font-size:14px';
+  const p=document.createElement('p');p.textContent='Seleccione todo el texto y cópielo.';p.style.cssText='font-size:12px;color:#666;margin:0 0 8px';
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='width:100%;height:220px;font-size:12px';ta.readOnly=true;
+  const btn=document.createElement('button');btn.textContent='Cerrar';btn.style.cssText='margin-top:8px;border:1px solid #111;background:#111;color:#fff;padding:8px 16px;cursor:pointer';
+  btn.addEventListener('click',()=>box.remove());
+  inner.appendChild(title);inner.appendChild(p);inner.appendChild(ta);inner.appendChild(btn);box.appendChild(inner);document.body.appendChild(box);ta.select();
+ });
  render();})();
 </script></body></html>
 
@@ -1516,4 +1541,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T12:35:11.1810276-05:00 -->
+<!-- build 2026-12-06T12:41:52.8354678-05:00 -->
