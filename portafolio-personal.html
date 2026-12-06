@@ -757,13 +757,16 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   });totales();
  }
  function openView(){render();view.classList.add('activo');}
- document.querySelectorAll('.cotiza').forEach(c=>{
-  const val=c.querySelector('.cant-val');
-  c.querySelector('.menos').addEventListener('click',()=>{let n=parseInt(val.textContent);if(n>1)val.textContent=n-1;});
-  c.querySelector('.mas-cant').addEventListener('click',()=>{val.textContent=(parseInt(val.textContent)||1)+1;});
-  const agregar=()=>{const cant=parseInt(val.textContent)||1;const found=items.find(i=>i.ref===c.dataset.ref);if(found)found.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:c.dataset.ref,precio:c.dataset.precio,img:c.dataset.img,cant});save(items);render();small.classList.add('activo');};
-  c.querySelector('.agregar-cot').addEventListener('click',agregar);
-  c.querySelector('.ver-cot-link').addEventListener('click',openView);
+ document.addEventListener('click',e=>{
+  const c=e.target.closest('.cotiza');if(!c)return;
+  if(e.target.closest('.menos')){const v=c.querySelector('.cant-val');let n=parseInt(v.textContent);if(n>1)v.textContent=n-1;return;}
+  if(e.target.closest('.mas-cant')){const v=c.querySelector('.cant-val');v.textContent=(parseInt(v.textContent)||1)+1;return;}
+  if(e.target.closest('.agregar-cot')){
+   const val=c.querySelector('.cant-val'),cant=parseInt(val.textContent)||1;
+   const found=items.find(i=>i.ref===c.dataset.ref);if(found)found.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:c.dataset.ref,precio:c.dataset.precio,img:c.dataset.img,cant});
+   save(items);render();small.classList.add('activo');return;
+  }
+  if(e.target.closest('.ver-cot-link')){openView();return;}
  });
  document.querySelector('.cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
  document.getElementById('cot-seguir').addEventListener('click',()=>small.classList.remove('activo'));
@@ -797,4 +800,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </body></html>
 
 
-<!-- build 2026-12-06T12:02:15.0694822-05:00 -->
+<!-- build 2026-12-06T12:06:05.0253456-05:00 -->
