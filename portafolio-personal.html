@@ -419,6 +419,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 .fac-form button{grid-column:1/-1;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700;font-size:12px}
 #menu-factura{background:#fff;color:#111;border-color:#fff}
 #factura-view .fac-enc,#factura-view .fac-datos,#factura-view .fac-tabla,#factura-view .fac-tot,#factura-view .fac-nota{display:none}
+.borrar-todo{width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:8px;padding:8px;font-size:10px;font-weight:700;cursor:pointer;margin-bottom:8px}.borrar-todo:hover{background:#fff;color:#111}
 </style></head><body>
 
 <header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
@@ -1293,84 +1294,31 @@ document.getElementById('chat-nueva').addEventListener('click',async()=>{
 });
 
 document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
-
  const activo=hist.classList.toggle('activo');
-
  cmsgs.style.display=activo?'none':'';cform.style.display=activo?'none':'';
-
  if(!activo)return;
-
  hist.innerHTML='<div class="vacio">Cargando chats archivados...</div>';
-
- try{const r=await fetch(BASE+'/sessions');const j=await r.json();const list=j.sesiones||[];
-
+ try{
+  const r=await fetch(BASE+'/sessions'),j=await r.json();
+  const list=(j.sesiones||[]).filter(x=>x.msgs>0);
   if(!list.length){hist.innerHTML='<div class="vacio">Aún no hay chats archivados.</div>';return;}
-
   hist.innerHTML='';
-
+  const borrarTodo=document.createElement('button');borrarTodo.className='borrar-todo';borrarTodo.textContent='BORRAR TODO EL HISTORIAL';
+  borrarTodo.addEventListener('click',async e=>{e.stopPropagation();if(!confirm('¿Borrar todo el historial de chats?'))return;for(const q of list){try{await fetch(BASE+'/session?id='+encodeURIComponent(q.id),{method:'DELETE'});}catch(err){}}document.getElementById('chat-hist-btn').click();setTimeout(()=>document.getElementById('chat-hist-btn').click(),250);});
+  hist.appendChild(borrarTodo);
   list.forEach(s=>{
-
    const b=document.createElement('button');b.className='ses';
-
    const strong=document.createElement('strong'),span=document.createElement('span');
-
-   strong.textContent=s.titulo||'Sesión sin título';
-
+   strong.textContent=s.titulo||'Generando título...';
    span.textContent=new Date(s.updated).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})+' · '+s.msgs+' mensajes';
-
    b.appendChild(strong);b.appendChild(span);
-
+   if(!s.titulo){fetch(BASE+'/title',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:s.id})}).then(r=>r.json()).then(x=>{if(x.titulo)strong.textContent=x.titulo;}).catch(()=>{});}
    b.addEventListener('click',async()=>{sid=s.id;localStorage.setItem(SID_KEY,s.id);await cargarHistorial(s.id);historialCargado=true;cerrarHist();cinp.focus();});
-
    const del=document.createElement('button');del.className='borrar';del.title='Borrar sesion';del.textContent='×';
-
    del.addEventListener('click',async e=>{e.stopPropagation();try{await fetch(BASE+'/session?id='+encodeURIComponent(s.id),{method:'DELETE'});}catch(err){}const btn=document.getElementById('chat-hist-btn');btn.click();setTimeout(()=>btn.click(),250);});
-
-   b.appendChild(del);
-
-   hist.appendChild(b);
-
+   b.appendChild(del);hist.appendChild(b);
   });
-
- }catch(e){hist.innerHTML='<div class="vacio">No se pudo cargar el historial. Intente de nuevo.</div>';}
-
-});
-
-</script>
-
-<script>
-
-(function(){
-
- const arts=[...document.querySelectorAll('article.ficha')];
-
- const datos=arts.map(a=>({a,id:a.id,nombre:a.querySelector('h2').textContent.trim(),cat:a.dataset.cat,ref:(a.querySelector('.ref')?.textContent||'').trim(),precio:(a.querySelector('.precio')?.childNodes[0]?.textContent||'').trim(),img:a.querySelector('img')?.getAttribute('src')||'',imgs:[...a.querySelectorAll('.galeria img')].map(i=>i.getAttribute('src'))}));
-
- const nombres={Coccion:'Cocción',Fritura:'Fritura',Hornos:'Hornos',Mesas:'Mesas',Microondas:'Microondas',Panaderia:'Panadería y pastelería',Refrigeracion:'Refrigeración'};
-
- const cats=[...new Set(datos.map(d=>d.cat))];
-
- const catGrid=document.getElementById('cat-grid'),prodGrid=document.getElementById('prod-grid'),catsLista=document.getElementById('cats-lista'),buscarMaq=document.getElementById('buscar-maq'),prodTitulo=document.getElementById('prod-titulo');
-
- const menuBtns=[document.getElementById('menu-categorias'),document.getElementById('menu-maquinas')];
-
- function activar(b){menuBtns.forEach(x=>x.classList.toggle('activo',x===b));}
-
- function mostrarVista(cual){document.querySelector('.cat-section').classList.toggle('activa',cual==='cats');document.querySelector('.prod-section').classList.toggle('activa',cual==='maq');document.getElementById('crear-factura-view').classList.toggle('activa',cual==='factura');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.remove('activa');}
-
- cats.forEach(c=>{
-  const items=datos.filter(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
-  const imgs=[];items.forEach(d=>{if(d.imgs[0]&&!imgs.includes(d.imgs[0]))imgs.push(d.imgs[0]);});items.forEach(d=>d.imgs.forEach(src=>{if(imgs.length<4&&src&&!imgs.includes(src))imgs.push(src);}));
-  const col=document.createElement('div');col.className='cat-collage n'+Math.min(imgs.length,4)+(imgs.length<2?' una':'');
-  imgs.slice(0,4).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt=c;col.appendChild(im);});
-  const ov=document.createElement('div');ov.className='cat-overlay';
-  ov.innerHTML='<strong>'+(nombres[c]||c)+'</strong><span>'+items.length+' máquinas</span>';
-  card.appendChild(col);card.appendChild(ov);
-  card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
-  catGrid.appendChild(card);
-  const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+items.length+')';
-  mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
-  catsLista.appendChild(mb);
+ }catch(e){hist.innerHTML='<div class="vacio">No se pudo cargar el historial.</div>';}
  });
 
  function verProductos(q='',cat='',destino=prodGrid,ids=null){
