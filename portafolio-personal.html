@@ -1092,6 +1092,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <table class='fac-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANT.</th><th>SUBTOTAL</th></tr></thead><tbody id='fac-items'></tbody></table>
 <div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div><span>Envío</span><b>Por confirmar según ciudad y condiciones de entrega</b></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
 <div class='fac-nota'>Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega. Vigencia 8 días.</div>
+<div id='fac-preview-box'></div>
 <div class='fac-acc'><button id='fac-copiar'>COPIAR FACTURA</button><button id='fac-imprimir'>IMPRIMIR / GUARDAR PDF</button></div></div></div>
 <div id='ficha-modal'><div class='modal-box'><button class='modal-cerrar' title='Cerrar'>&times;</button><div id='modal-contenido'></div></div></div>
 
@@ -1507,24 +1508,70 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   const fb=document.getElementById('fac-items');fb.innerHTML='';items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' REF: '+i.ref+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*num(i.cant))+'</td>';fb.appendChild(tr);});
   document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);fac.classList.add('activo');});
  document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
- document.getElementById('fac-imprimir').addEventListener('click',()=>window.print());
-  document.getElementById('fac-copiar').addEventListener('click',async()=>{
-  const sub=totales(),city=document.getElementById('cv-ciudad').value;
-  let txt='PITCOLL INDUSTRIAS - FACTURA DE COTIZACION\nNo. '+document.getElementById('fac-num').textContent+'\nCiudad: '+city+'\n\n';
-  items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(num(i.precio))+' x '+i.cant+' = '+money(num(i.precio)*num(i.cant))+'\n');
-  txt+='\nSubtotal: '+money(sub)+'\nTotal: '+money(sub)+'\nEnvio: por confirmar segun ciudad y condiciones de entrega.';
-  let ok=false;
-  try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){}
-  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){ok=false;}}
-  if(ok){alert('Factura copiada al portapapeles.');return;}
-  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
-  const inner=document.createElement('div');inner.style.cssText='background:#fff;border:1px solid #111;border-radius:10px;padding:16px;width:min(560px,96vw)';
-  const title=document.createElement('h3');title.textContent='Copiar factura manualmente';title.style.cssText='margin:0 0 8px;font-size:14px';
-  const p=document.createElement('p');p.textContent='Seleccione todo el texto y copielo.';p.style.cssText='font-size:12px;color:#666;margin:0 0 8px';
-  const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='width:100%;height:220px;font-size:12px';ta.readOnly=true;
-  const btn=document.createElement('button');btn.textContent='Cerrar';btn.style.cssText='margin-top:8px;border:1px solid #111;background:#111;color:#fff;padding:8px 16px;cursor:pointer';
-  btn.addEventListener('click',()=>box.remove());
-  inner.appendChild(title);inner.appendChild(p);inner.appendChild(ta);inner.appendChild(btn);box.appendChild(inner);document.body.appendChild(box);ta.select();
+  function dibujarFactura(){
+  const W=1000,H=700,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
+  const g=c.getContext('2d');g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle='#111';g.strokeStyle='#111';g.lineWidth=1;
+  g.font='bold 20px Arial';g.letterSpacing='4px';g.fillText('PITCOLL INDUSTRIAS',40,55);
+  g.font='bold 20px Arial';g.fillText('FACTURA DE COTIZACIÓN',630,52);
+  g.font='12px Arial';g.fillText(document.getElementById('fac-num').textContent,700,74);
+  g.beginPath();g.moveTo(40,90);g.lineTo(960,90);g.lineWidth=3;g.stroke();g.lineWidth=1;
+  const fecha=document.getElementById('fac-fecha').textContent,ciudad=document.getElementById('fac-ciudad').textContent;
+  g.font='bold 12px Arial';g.fillText('Emisor',40,125);g.fillText('Datos de la cotización',520,125);
+  g.font='12px Arial';
+  ['PITCOLL INDUSTRIAS','Cl. 28 Sur #4104, Santa Rita','Bogotá, Colombia','WhatsApp 315 758 5173','pitcoll.industrias@gmail.com'].forEach((t,k)=>g.fillText(t,40,150+k*18));
+  ['Fecha: '+fecha,'Ciudad: '+ciudad,'Vigencia: 8 días'].forEach((t,k)=>g.fillText(t,520,150+k*18));
+  let y=255;
+  g.fillRect(40,y-24,920,28);g.fillStyle='#fff';g.font='bold 12px Arial';
+  g.fillText('PRODUCTO',55,y-5);g.fillText('PRECIO',640,y-5);g.fillText('CANT.',790,y-5);g.fillText('SUBTOTAL',865,y-5);
+  g.fillStyle='#111';g.font='12px Arial';y+=22;
+  items.forEach(it=>{
+   g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();
+   let nombre=it.nombre+' REF: '+it.ref;while(g.measureText(nombre).width>540&&nombre.length>10)nombre=nombre.slice(0,-2)+'…';
+   g.fillText(nombre,55,y+20);g.fillText(money(num(it.precio)),640,y+20);g.fillText(String(it.cant),795,y+20);g.fillText(money(num(it.precio)*num(it.cant)),865,y+20);y+=40;
+  });
+  g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();y+=30;
+  const sub=totales();
+  g.font='bold 13px Arial';g.fillText('Subtotal',640,y);g.fillText(money(sub),865,y);y+=28;
+  g.font='12px Arial';g.fillText('Envío',640,y);g.fillText('Por confirmar según ciudad y condiciones de entrega',720,y);y+=28;
+  g.font='bold 16px Arial';g.fillText('Total',640,y);g.fillText(money(sub),865,y);y+=40;
+  g.font='11px Arial';g.fillStyle='#555';
+  g.fillText('Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega.',40,y+10);
+  g.fillText('Cotización válida por 8 días.',40,y+28);
+  g.fillStyle='#111';g.fillRect(40,H-44,920,2);g.font='bold 10px Arial';
+  g.fillText('PITCOLL INDUSTRIAS · Equipos industriales para restaurantes · Bogotá, Colombia',40,H-22);
+  return c;
+ }
+ function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(b=>res(b),type,q));}
+ function pdfDeImagen(blob,W,H){return new Promise(async res=>{
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  const parts=[];const push=s=>{for(let i=0;i<s.length;i++)parts.push(s.charCodeAt(i)&255);};
+  const objs=[];
+  objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+  objs.push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>');
+  const content='q '+W+' 0 0 '+H+' 0 0 cm /Im0 Do Q';
+  objs.push('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+  let img='<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+buf.length+' >>\nstream\n';
+  let out='%PDF-1.4\n';const offsets=[0];
+  for(let i=0;i<objs.length;i++){offsets.push(out.length);out+=(i+1)+' 0 obj\n'+objs[i]+'\nendobj\n';}
+  offsets.push(out.length);out+='5 0 obj\n'+img;
+  parts.length=0;push(out);for(let i=0;i<buf.length;i++)parts.push(buf[i]);push('\nendstream\nendobj\n');
+  const xref=parts.length;push('xref\n0 6\n0000000000 65535 f \n');
+  for(let i=1;i<=5;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+  res(new Blob([new Uint8Array(parts)],{type:'application/pdf'}));
+ });}
+ document.getElementById('fac-copiar').addEventListener('click',async()=>{
+  const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='width:100%;max-height:260px;object-fit:contain;border:1px solid #ddd;margin-top:12px';box.appendChild(im);
+  const blob=await canvasBlob(c,'image/png');
+  let ok=false;try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);ok=true;}}catch(e){}
+  if(ok){alert('Imagen de la factura copiada al portapapeles.');return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='factura-pitcoll.png';a.click();alert('Imagen de la factura descargada.');
+ });
+ document.getElementById('fac-imprimir').addEventListener('click',async()=>{
+  const c=dibujarFactura(),blob=await canvasBlob(c,'image/jpeg',0.92),pdf=await pdfDeImagen(blob,1000,700);
+  const url=URL.createObjectURL(pdf);window.open(url,'_blank');
  });
  render();})();
 </script></body></html>
@@ -1533,4 +1580,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T12:47:00.8902261-05:00 -->
+<!-- build 2026-12-06T13:01:13.5174419-05:00 -->
