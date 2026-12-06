@@ -209,6 +209,36 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 #cot-modal .cot-actions button{flex:1;border:1px solid #111;background:#111;color:#fff;border-radius:6px;padding:10px;cursor:pointer;font-weight:700;font-size:12px}
 #cot-modal .cot-actions button.sec{background:#fff;color:#111}
 #cot-modal .cot-cerrar{position:absolute;right:10px;top:8px;border:none;background:#111;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer}
+
+#cot-view,#factura-view{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9950;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}
+#cot-view.activo,#factura-view.activo{display:flex}
+.cv-box,.fac-box{background:#fff;border:1px solid #111;border-radius:12px;width:min(1000px,98vw);padding:22px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cv-cerrar,.fac-cerrar{position:absolute;right:12px;top:10px;border:none;background:#111;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px}
+.cv-enc{border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:14px}.cv-logo,.fac-logo{font-size:15px;letter-spacing:4px;font-weight:700;color:#111;text-transform:uppercase}
+.cv-enc h2{font-size:20px;margin:8px 0 4px}.cv-enc p{font-size:11px;color:#666;margin:0;line-height:1.5}
+.cv-tabla,.fac-tabla{width:100%;border-collapse:collapse;font-size:12px}
+.cv-tabla th,.fac-tabla th{border-top:2px solid #111;border-bottom:1px solid #111;padding:9px;text-align:center;font-size:11px;letter-spacing:1px}
+.cv-tabla td,.fac-tabla td{border-bottom:1px solid #ddd;padding:10px;text-align:center;vertical-align:middle}
+.cv-tabla td.prod,.fac-tabla td.prod{text-align:left}
+.cv-tabla img,.fac-tabla img{width:56px;height:48px;object-fit:contain;background:#f6f6f6;vertical-align:middle;margin-right:8px}
+.cv-tabla .cant,.fac-tabla .cant{display:inline-flex;border:1px solid #111;height:28px}
+.cv-tabla .cant button,.fac-tabla .cant button{width:26px;border:none;background:#fff;cursor:pointer;font-weight:700}
+.cv-tabla .cant span,.fac-tabla .cant span{width:26px;display:flex;align-items:center;justify-content:center}
+.cv-tabla .quitar{border:none;background:none;color:#111;cursor:pointer;font-size:14px}
+.cv-acc{text-align:right;margin:12px 0 18px}#cv-actualizar{border:1px solid #111;background:#111;color:#fff;padding:10px 20px;font-weight:700;cursor:pointer;font-size:11px}
+.cv-totales{width:min(430px,100%);margin-left:auto;border:1px solid #111}
+.cv-totales h3{background:#111;color:#fff;font-size:12px;text-align:center;padding:9px;margin:0;letter-spacing:1px}
+.cv-totales .fila{display:grid;grid-template-columns:110px 1fr;border-top:1px solid #ddd;font-size:12px}
+.cv-totales .fila>*{padding:10px;border-right:1px solid #ddd}.cv-totales .fila>*:last-child{border-right:none}
+.cv-totales select{width:100%;max-width:220px;padding:5px;border:1px solid #bbb;margin-top:6px}
+#cv-copiar{width:min(430px,100%);margin:14px 0 0 auto;display:block;background:#111;color:#fff;border:none;padding:12px;font-weight:700;cursor:pointer;font-size:12px}
+.fac-enc{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:14px}
+.fac-enc h2{margin:0;font-size:19px}.fac-enc p{margin:4px 0 0;font-size:11px;color:#666}
+.fac-datos{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:11.5px;line-height:1.6;margin:16px 0;color:#333}
+.fac-tot{width:min(420px,100%);margin:14px 0 0 auto;font-size:12px}.fac-tot>div{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0}.fac-tot .gran{font-size:15px;border-top:2px solid #111;border-bottom:2px solid #111}
+.fac-nota{font-size:10.5px;color:#666;margin-top:16px;border-top:1px solid #ddd;padding-top:10px;line-height:1.5}
+.fac-acc{display:flex;gap:10px;margin-top:16px}.fac-acc button{flex:1;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700;font-size:11px}.fac-acc button+button{background:#fff;color:#111}
+@media print{body>*{visibility:hidden}#factura-view,#factura-view *{visibility:visible}#factura-view{position:static;background:#fff;padding:0}#factura-view .fac-box{box-shadow:none;border:none;width:100%}.fac-cerrar,.fac-acc{display:none}}
 </style></head><body>
 <header><img class='head-logo' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
 <div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
@@ -477,6 +507,30 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='pie-mapa'><iframe title='Ubicación PITCOLL' src='https://www.google.com/maps?q=Cl.%2028%20Sur%20%234104%20Santa%20Rita%20Bogot%C3%A1&output=embed' loading='lazy'></iframe></div>
 </footer>
 
+
+<div id='cot-view'><div class='cv-box'>
+<button class='cv-cerrar' title='Cerrar'>×</button>
+<div class='cv-enc'><div class='cv-logo'>PITCOLL INDUSTRIAS</div><h2>COTIZACIÓN</h2><p>Equipos industriales para restaurantes · Bogotá, Colombia<br>WhatsApp 315 758 5173 · pitcoll.industrias@gmail.com</p></div>
+<table class='cv-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANTIDAD</th><th>SUBTOTAL</th></tr></thead><tbody id='cv-items'></tbody></table>
+<div class='cv-acc'><button id='cv-actualizar'>ACTUALIZAR COTIZACIÓN</button></div>
+<div class='cv-totales'>
+<h3>TOTALES DE LA COTIZACIÓN</h3>
+<div class='fila'><strong>Subtotal</strong><span id='cv-sub'>$0</span></div>
+<div class='fila'><strong>Envío</strong><div>El valor del envío no se calcula automáticamente. Un asesor confirmará el costo de transporte según su ciudad, el equipo solicitado y las condiciones de entrega.<br><label>Enviar a <select id='cv-ciudad'><option value="Armenia">Armenia</option><option value="Barranquilla">Barranquilla</option><option value="Bogotá">Bogotá</option><option value="Bucaramanga">Bucaramanga</option><option value="Cali">Cali</option><option value="Cartagena">Cartagena</option><option value="Florencia">Florencia</option><option value="Ibagué">Ibagué</option><option value="Manizales">Manizales</option><option value="Medellín">Medellín</option><option value="Montería">Montería</option><option value="Neiva">Neiva</option><option value="Pasto">Pasto</option><option value="Pereira">Pereira</option><option value="Popayán">Popayán</option><option value="Sincelejo">Sincelejo</option><option value="Valledupar">Valledupar</option><option value="Villavicencio">Villavicencio</option><option value="Amagá">Amagá</option><option value="Amalfi">Amalfi</option><option value="Andes">Andes</option><option value="Anorí">Anorí</option><option value="Apía">Apía</option><option value="Arauca">Arauca</option><option value="Barbosa">Barbosa</option><option value="Barrancabermeja">Barrancabermeja</option><option value="Bello">Bello</option><option value="Belén de Umbría">Belén de Umbría</option><option value="Betulia">Betulia</option><option value="Briceño">Briceño</option><option value="Buga">Buga</option><option value="Caicedo">Caicedo</option><option value="Caldas">Caldas</option><option value="Caledonia">Caledonia</option><option value="Cartagena del Chairá">Cartagena del Chairá</option><option value="Cartago">Cartago</option><option value="Chapinero">Chapinero</option><option value="Chinchiná">Chinchiná</option><option value="Chipaque">Chipaque</option><option value="Chiquinquirá">Chiquinquirá</option><option value="Choachí">Choachí</option><option value="Cocorná">Cocorná</option><option value="Cocotá">Cocotá</option><option value="Concepción">Concepción</option><option value="Copacabana">Copacabana</option><option value="Cómbita">Cómbita</option><option value="Cúcuta">Cúcuta</option><option value="Dosquebradas">Dosquebradas</option><option value="Duitama">Duitama</option><option value="El Carmen de Viboral">El Carmen de Viboral</option><option value="El Cocuy">El Cocuy</option><option value="El Espino">El Espino</option><option value="El Peñón">El Peñón</option><option value="Engativá">Engativá</option><option value="Envigado">Envigado</option><option value="Epiphany">Epiphany</option><option value="Facatativá">Facatativá</option><option value="Floridablanca">Floridablanca</option><option value="Fontibón">Fontibón</option><option value="Fosca">Fosca</option><option value="Freirina">Freirina</option><option value="Funza">Funza</option><option value="Fómeque">Fómeque</option><option value="Fúquene">Fúquene</option><option value="Garagoa">Garagoa</option><option value="Girardota">Girardota</option><option value="Girón">Girón</option><option value="Guarne">Guarne</option><option value="Guasca">Guasca</option><option value="Guatavita">Guatavita</option><option value="Guateque">Guateque</option><option value="Hispania">Hispania</option><option value="Inrá">Inrá</option><option value="Jamundí">Jamundí</option><option value="Jericó">Jericó</option><option value="La Calera">La Calera</option><option value="La Candelaria">La Candelaria</option><option value="La Capilla">La Capilla</option><option value="La Carolina">La Carolina</option><option value="La Ceja">La Ceja</option><option value="La Estrella">La Estrella</option><option value="La Peñuela">La Peñuela</option><option value="La Pintada">La Pintada</option><option value="La Unión">La Unión</option><option value="La Virginia">La Virginia</option><option value="Leticia">Leticia</option><option value="Machetá">Machetá</option><option value="Madrid">Madrid</option><option value="Maicao">Maicao</option><option value="Malambo">Malambo</option><option value="Manta">Manta</option><option value="Marinilla">Marinilla</option><option value="Maripí">Maripí</option><option value="Marsella">Marsella</option><option value="María La Baja">María La Baja</option><option value="Mitú">Mitú</option><option value="Moisés">Moisés</option><option value="Molino">Molino</option><option value="Mongua">Mongua</option><option value="Monguí">Monguí</option><option value="Montebello">Montebello</option><option value="Mora">Mora</option><option value="Nuevo Colón">Nuevo Colón</option><option value="Obando">Obando</option><option value="Oicatá">Oicatá</option><option value="Paipa">Paipa</option><option value="Palmira">Palmira</option><option value="Pazarquira">Pazarquira</option><option value="Peque">Peque</option><option value="Pesca">Pesca</option><option value="Piedecuesta">Piedecuesta</option><option value="Puerto Berrío">Puerto Berrío</option><option value="Puerto Carreño">Puerto Carreño</option><option value="Puerto Inírida">Puerto Inírida</option><option value="Puerto Nare">Puerto Nare</option><option value="Radicenci">Radicenci</option><option value="Ramiriquí">Ramiriquí</option><option value="Remedios">Remedios</option><option value="Retiro">Retiro</option><option value="Riohacha">Riohacha</option><option value="Rionegro">Rionegro</option><option value="Riosucio">Riosucio</option><option value="Roldanillo">Roldanillo</option><option value="Rondón">Rondón</option><option value="Sabanalarga">Sabanalarga</option><option value="Sabaneta">Sabaneta</option><option value="Saboyá">Saboyá</option><option value="Salgar">Salgar</option><option value="Salinas">Salinas</option><option value="San José de la Montaña">San José de la Montaña</option><option value="San José del Guaviare">San José del Guaviare</option><option value="San Mateo">San Mateo</option><option value="San Vicente">San Vicente</option><option value="Santa Bárbara">Santa Bárbara</option><option value="Santa Rosa de Cabal">Santa Rosa de Cabal</option><option value="Santuario">Santuario</option><option value="Segovia">Segovia</option><option value="Siachoque">Siachoque</option><option value="Socha">Socha</option><option value="Socha Viejo">Socha Viejo</option><option value="Sogamoso">Sogamoso</option><option value="Soledad">Soledad</option><option value="Suba">Suba</option><option value="Sáchica">Sáchica</option><option value="Tabio">Tabio</option><option value="Tenjo">Tenjo</option><option value="Tibacuy">Tibacuy</option><option value="Tibasosa">Tibasosa</option><option value="Tinjacá">Tinjacá</option><option value="Titiribí">Titiribí</option><option value="Tocancipá">Tocancipá</option><option value="Topaipí">Topaipí</option><option value="Tota">Tota</option><option value="Tuluá">Tuluá</option><option value="Tunja">Tunja</option><option value="Turmequé">Turmequé</option><option value="Tusasuy">Tusasuy</option><option value="Támesis">Támesis</option><option value="Uribia">Uribia</option><option value="Valparaíso">Valparaíso</option><option value="Vegas">Vegas</option><option value="Versalles">Versalles</option><option value="Viracachá">Viracachá</option><option value="Vélez">Vélez</option><option value="Yopal">Yopal</option><option value="Zamora">Zamora</option><option value="Zarzal">Zarzal</option><option value="Zipaquirá">Zipaquirá</option></select></label></div></div>
+<div class='fila'><strong>Total</strong><span id='cv-total'>$0</span></div>
+</div>
+<button id='cv-copiar'>COPIAR FACTURA DE COTIZACIÓN</button>
+</div></div>
+
+<div id='factura-view'><div class='fac-box'>
+<button class='fac-cerrar' title='Cerrar'>×</button>
+<div class='fac-enc'><div class='fac-logo'>PITCOLL INDUSTRIAS</div><div><h2>FACTURA DE COTIZACIÓN</h2><p id='fac-num'></p></div></div>
+<div class='fac-datos'><div><b>Emisor</b><br>PITCOLL INDUSTRIAS<br>Cl. 28 Sur #4104, Santa Rita<br>Bogotá, Colombia<br>WhatsApp 315 758 5173<br>pitcoll.industrias@gmail.com</div><div><b>Datos de la cotización</b><br><span id='fac-fecha'></span><br>Ciudad: <span id='fac-ciudad'></span><br>Vigencia: 8 días</div></div>
+<table class='fac-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANT.</th><th>SUBTOTAL</th></tr></thead><tbody id='fac-items'></tbody></table>
+<div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div><span>Envío</span><b>Por confirmar según ciudad y condiciones de entrega</b></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
+<div class='fac-nota'>Los precios están expresados en pesos colombianos. El valor del envío se confirma con el asesor según la ciudad, el equipo solicitado y las condiciones de entrega. Cotización válida por 8 días.</div>
+<div class='fac-acc'><button id='fac-copiar'>COPIAR FACTURA</button><button id='fac-imprimir'>IMPRIMIR / GUARDAR PDF</button></div>
+</div></div>
 <div id='cot-modal'><div class='cot-box'>
 <button class='cot-cerrar' title='Cerrar'>×</button>
 <div class='cot-ok'>✓ Producto agregado a cotización</div>
@@ -675,28 +729,67 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </script>
 <script>
 (function(){
- const modal=document.getElementById('cot-modal');
- let actual=null;
- const fmt=n=>n.toLocaleString('es-CO');
- function total(){const n=parseInt(document.getElementById('cot-cant').textContent)||1;const p=parseInt(actual.dataset.precio.replace(/[^0-9]/g,''))||0;document.getElementById('cot-total').textContent=fmt(n*p);}
+ const small=document.getElementById('cot-modal'),view=document.getElementById('cot-view'),fac=document.getElementById('factura-view');
+ const KEY='pitcoll_cotizacion_items';
+ const money=n=>'$'+Math.round(n).toLocaleString('es-CO');
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+ const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+ let items=load();
+ function totales(){let sub=0;items.forEach(i=>sub+=(parseInt(i.precio)||0)*(parseInt(i.cant)||1));document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub);return sub;}
+ function render(){
+  const tb=document.getElementById('cv-items');tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="4" style="padding:24px">No hay productos en la cotización.</td></tr>';totales();return;}
+  items.forEach((it,idx)=>{
+   const tr=document.createElement('tr');
+   tr.innerHTML='<td class="prod"><button class="quitar" title="Quitar">×</button><img src="'+it.img+'" alt=""><span>'+it.nombre+' REF: '+it.ref+'</span></td>'+
+    '<td>'+money(parseInt(it.precio))+'</td>'+
+    '<td><span class="cant"><button class="menos">-</button><span>'+it.cant+'</span><button class="mas">+</button></span></td>'+
+    '<td>'+money(parseInt(it.precio)*parseInt(it.cant))+'</td>';
+   tr.querySelector('.quitar').addEventListener('click',()=>{items.splice(idx,1);save(items);render();});
+   tr.querySelector('.menos').addEventListener('click',()=>{if(items[idx].cant>1){items[idx].cant--;save(items);render();}});
+   tr.querySelector('.mas').addEventListener('click',()=>{items[idx].cant++;save(items);render();});
+   tb.appendChild(tr);
+  });totales();
+ }
+ function openView(){render();view.classList.add('activo');}
  document.querySelectorAll('.cotiza').forEach(c=>{
   const val=c.querySelector('.cant-val');
   c.querySelector('.menos').addEventListener('click',()=>{let n=parseInt(val.textContent);if(n>1)val.textContent=n-1;});
   c.querySelector('.mas-cant').addEventListener('click',()=>{val.textContent=(parseInt(val.textContent)||1)+1;});
-  c.querySelector('.agregar-cot').addEventListener('click',()=>{
-   actual=c;document.getElementById('cot-nombre').textContent=c.dataset.nombre+' REF: '+c.dataset.ref;
-   document.getElementById('cot-precio').textContent=c.dataset.precio;
-   document.getElementById('cot-img').src=c.dataset.img;
-   document.getElementById('cot-cant').textContent=val.textContent;total();modal.classList.add('activo');
-  });
-  c.querySelector('.ver-cot-link').addEventListener('click',()=>{actual=c;document.getElementById('cot-cant').textContent=val.textContent;total();modal.classList.add('activo');});
+  const agregar=()=>{const cant=parseInt(val.textContent)||1;const found=items.find(i=>i.ref===c.dataset.ref);if(found)found.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:c.dataset.ref,precio:c.dataset.precio,img:c.dataset.img,cant});save(items);render();small.classList.add('activo');};
+  c.querySelector('.agregar-cot').addEventListener('click',agregar);
+  c.querySelector('.ver-cot-link').addEventListener('click',openView);
  });
- document.getElementById('cot-cerrar').addEventListener('click',()=>modal.classList.remove('activo'));
- document.getElementById('cot-seguir').addEventListener('click',()=>modal.classList.remove('activo'));
- document.getElementById('cot-menos').addEventListener('click',()=>{const e=document.getElementById('cot-cant');let n=parseInt(e.textContent);if(n>1){e.textContent=n-1;total();}});
- document.getElementById('cot-mas').addEventListener('click',()=>{const e=document.getElementById('cot-cant');e.textContent=(parseInt(e.textContent)||1)+1;total();});
- document.getElementById('cot-ver').addEventListener('click',()=>{const c=actual;if(c){localStorage.setItem('pitcoll_cotizacion',JSON.stringify({nombre:c.dataset.nombre,ref:c.dataset.ref,precio:c.dataset.precio,cant:document.getElementById('cot-cant').textContent}));}modal.classList.remove('activo');});
+ document.getElementById('cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
+ document.getElementById('cot-seguir').addEventListener('click',()=>small.classList.remove('activo'));
+ document.getElementById('cot-menos').addEventListener('click',()=>{const e=document.getElementById('cot-cant');let n=parseInt(e.textContent);if(n>1)e.textContent=n-1;});
+ document.getElementById('cot-mas').addEventListener('click',()=>{const e=document.getElementById('cot-cant');e.textContent=(parseInt(e.textContent)||1)+1;});
+ document.getElementById('cot-ver').addEventListener('click',()=>{small.classList.remove('activo');openView();});
+ document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
+ document.getElementById('cv-actualizar').addEventListener('click',render);
+ document.getElementById('cv-copiar').addEventListener('click',()=>{
+  const sub=totales(),city=document.getElementById('cv-ciudad').value,fecha=new Date().toLocaleDateString('es-CO');
+  document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+fecha;
+  document.getElementById('fac-fecha').textContent=fecha;
+  document.getElementById('fac-ciudad').textContent=city;
+  const fb=document.getElementById('fac-items');fb.innerHTML='';
+  items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' REF: '+i.ref+'</td><td>'+money(parseInt(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(parseInt(i.precio)*i.cant)+'</td>';fb.appendChild(tr);});
+  document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);
+  fac.classList.add('activo');
+ });
+ document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
+ document.getElementById('fac-imprimir').addEventListener('click',()=>window.print());
+ document.getElementById('fac-copiar').addEventListener('click',async()=>{
+  const sub=totales(),city=document.getElementById('cv-ciudad').value;
+  let txt='PITCOLL INDUSTRIAS - FACTURA DE COTIZACION\nCiudad: '+city+'\n\n';
+  items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(parseInt(i.precio))+' x '+i.cant+' = '+money(parseInt(i.precio)*i.cant)+'\n');
+  txt+='\nSubtotal: '+money(sub)+'\nTotal: '+money(sub)+'\nEnvio: por confirmar segun ciudad y condiciones de entrega.';
+  try{await navigator.clipboard.writeText(txt);alert('Factura copiada al portapapeles.');}catch(e){alert('No se pudo copiar automaticamente.');}
+ });
+ render();
 })();
 </script>
 </body></html>
-<!-- build 2026-12-02T15:34:25.7919480-05:00 -->
+
+
+<!-- build 2026-12-05T20:56:44.4687759-05:00 -->
