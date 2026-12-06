@@ -1477,7 +1477,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  document.addEventListener('click',e=>{const c=e.target.closest('.cotiza');if(!c)return;
   if(e.target.closest('.menos')){const v=c.querySelector('.cant-val');let n=parseInt(v.textContent);if(n>1)v.textContent=n-1;return;}
   if(e.target.closest('.mas-cant')){const v=c.querySelector('.cant-val');v.textContent=(parseInt(v.textContent)||1)+1;return;}
-  if(e.target.closest('.agregar-cot')){const ref=c.dataset.ref.replace(/^REF\s*/,''),cant=parseInt(c.querySelector('.cant-val').textContent)||1;const f=items.find(i=>i.ref===ref);if(f)f.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:ref,precio:c.dataset.precio,img:c.dataset.img,cant});save(items);render();small.classList.add('activo');return;}
+  if(e.target.closest('.agregar-cot')){const ref=c.dataset.ref.replace(/^REF\s*/,''),cant=parseInt(c.querySelector('.cant-val').textContent)||1;const f=items.find(i=>i.ref===ref);if(f)f.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:ref,precio:c.dataset.precio,img:c.dataset.img,cant});save(items);render();document.getElementById('cot-nombre').textContent=c.dataset.nombre+' REF: '+ref;document.getElementById('cot-precio').textContent=c.dataset.precio;document.getElementById('cot-img').src=c.dataset.img;let tt=0;items.forEach(i=>tt+=num(i.precio)*num(i.cant));document.getElementById('cot-total').textContent=money(tt);small.classList.add('activo');return;}
   if(e.target.closest('.ver-cot-link')){openView();return;}});
  document.querySelector('.cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
  document.getElementById('cot-seguir').addEventListener('click',()=>small.classList.remove('activo'));
@@ -1586,4 +1586,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:15:58.2318091-05:00 -->
+<!-- build 2026-12-06T13:16:56.7362360-05:00 -->
