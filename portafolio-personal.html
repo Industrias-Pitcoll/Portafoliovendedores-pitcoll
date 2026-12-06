@@ -1370,47 +1370,30 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
    const pr=document.createElement('div');pr.className='prec';pr.textContent=d.precio+' negociable';
 
-   const btn=document.createElement('button');btn.className='mas';btn.textContent='Más información';
-
-   btn.addEventListener('click',()=>{
-
+   const btn=document.createElement('button');btn.className='mas';btn.textContent='Asesor IA';
+   const abrirFicha=()=>{
     const modal=document.getElementById('ficha-modal'),contenido=document.getElementById('modal-contenido');
-
     const clon=d.a.cloneNode(true);clon.removeAttribute('id');clon.classList.remove('oculta','destacado');
-
     contenido.innerHTML='';contenido.appendChild(clon);modal.classList.add('activo');window.scrollTo(0,0);
-
     clon.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-
      clon.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));clon.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-
      b.classList.add('active');const p=clon.querySelector('.panel#'+b.dataset.t);if(p)p.classList.add('active');
-
     }));
-
-    clon.querySelectorAll('.galeria img').forEach(im=>im.addEventListener('click',()=>{const l=document.getElementById('lb-img');l.src=im.src;l.alt=im.alt;document.getElementById('lightbox').style.display='flex';}));
-
-   });
-
-   const ah=document.createElement('button');ah.className='asesor-hover';ah.textContent='Asesor IA';
-
-   ah.addEventListener('click',()=>{
-
-     maquinaActual=d.nombre+(d.ref?(' ('+d.ref+')'):'');
-     const pregunta='Quiero información sobre '+maquinaActual+': disponibilidad, funcionamiento, precio y usos por negocio.';
-
+    clon.querySelectorAll('.galeria img').forEach(gi=>gi.addEventListener('click',()=>{const l=document.getElementById('lb-img');l.src=gi.src;l.alt=gi.alt;document.getElementById('lightbox').style.display='flex';}));
+   };
+   im.style.cursor='pointer';im.addEventListener('click',abrirFicha);
+   btn.addEventListener('click',()=>{
+    maquinaActual=d.nombre+(d.ref?(' ('+d.ref+')'):'');
+    const pregunta='Quiero información sobre '+maquinaActual+': disponibilidad, funcionamiento, precio y usos por negocio.';
     document.getElementById('chat-btn').click();
-
-     setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
-
+    setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
    });
-
    cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
     const cot=document.createElement('div');cot.className='cotiza cotiza-card';
     cot.dataset.nombre=d.nombre;cot.dataset.ref=d.ref;cot.dataset.precio=d.precio;cot.dataset.img=d.img;
     cot.innerHTML="<div class='cant'><button class='menos'>-</button><span class='cant-val'>1</span><button class='mas-cant'>+</button></div><button class='agregar-cot'>AGREGAR A COTIZACIÓN ✓</button><button class='ver-cot-link'>VER COTIZACIÓN</button>";
     cuerpo.appendChild(cot);
-    card.appendChild(im);card.appendChild(cuerpo);card.appendChild(ah);destino.appendChild(card);
+    card.appendChild(im);card.appendChild(cuerpo);destino.appendChild(card);
 
   });
 
@@ -1526,23 +1509,23 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   ['Fecha: '+fecha,'Ciudad: '+ciudad,'Vigencia: 8 días'].forEach((t,k)=>g.fillText(t,520,150+k*18));
   let y=255;
   g.fillRect(40,y-24,920,28);g.fillStyle='#fff';g.font='bold 12px Arial';
-  g.fillText('PRODUCTO',55,y-5);g.fillText('PRECIO',640,y-5);g.fillText('CANT.',790,y-5);g.fillText('SUBTOTAL',865,y-5);
+  g.fillText('PRODUCTO',55,y-5);g.textAlign='right';g.fillText('PRECIO',760,y-5);g.fillText('CANT.',845,y-5);g.fillText('SUBTOTAL',955,y-5);g.textAlign='left';
   g.fillStyle='#111';g.font='12px Arial';y+=22;
   items.forEach(it=>{
    g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();
    let nombre=it.nombre+' REF: '+it.ref;while(g.measureText(nombre).width>540&&nombre.length>10)nombre=nombre.slice(0,-2)+'…';
-   g.fillText(nombre,55,y+20);g.fillText(money(num(it.precio)),640,y+20);g.fillText(String(it.cant),795,y+20);g.fillText(money(num(it.precio)*num(it.cant)),865,y+20);y+=40;
+   g.fillText(nombre,55,y+20);g.textAlign='right';g.fillText(money(num(it.precio)),760,y+20);g.fillText(String(it.cant),845,y+20);g.fillText(money(num(it.precio)*num(it.cant)),955,y+20);g.textAlign='left';y+=40;
   });
   g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();y+=30;
   const sub=totales();
-  g.font='bold 13px Arial';g.fillText('Subtotal',640,y);g.fillText(money(sub),865,y);y+=28;
-  g.font='12px Arial';g.fillText('Envío',640,y);g.fillText('Por confirmar según ciudad y condiciones de entrega',720,y);y+=28;
-  g.font='bold 16px Arial';g.fillText('Total',640,y);g.fillText(money(sub),865,y);y+=40;
+  g.font='bold 13px Arial';g.fillText('Subtotal',640,y);g.textAlign='right';g.fillText(money(sub),955,y);g.textAlign='left';y+=28;
+  g.font='12px Arial';g.fillText('Envío',640,y);g.fillText('Por confirmar según ciudad y condiciones de entrega',700,y,255);y+=28;
+  g.font='bold 16px Arial';g.fillText('Total',640,y);g.textAlign='right';g.fillText(money(sub),955,y);g.textAlign='left';y+=40;
   g.font='11px Arial';g.fillStyle='#555';
-  g.fillText('Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega.',40,y+10);
+  g.fillText('Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega.',40,y+10,920);
   g.fillText('Cotización válida por 8 días.',40,y+28);
   g.fillStyle='#111';g.fillRect(40,H-44,920,2);g.font='bold 10px Arial';
-  g.fillText('PITCOLL INDUSTRIAS · Equipos industriales para restaurantes · Bogotá, Colombia',40,H-22);
+  g.fillText('PITCOLL INDUSTRIAS · Equipos industriales para restaurantes · Bogotá, Colombia',40,H-22,920);
   return c;
  }
  function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(b=>res(b),type,q));}
@@ -1583,4 +1566,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:04:08.3434277-05:00 -->
+<!-- build 2026-12-06T13:08:47.7800882-05:00 -->
