@@ -1122,7 +1122,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <div class='fila'><strong>Subtotal</strong><span id='cv-sub'>$0</span></div>
 <div class='fila'><strong>Envío</strong><div>El valor del envío no se calcula automáticamente. Un asesor confirmará el costo de transporte según su ciudad, el equipo solicitado y las condiciones de entrega.<br><label>Enviar a <select id='cv-ciudad'><option value="Bogotá">Bogotá</option><option value="Medellín">Medellín</option><option value="Cali">Cali</option><option value="Barranquilla">Barranquilla</option><option value="Cartagena">Cartagena</option><option value="Cúcuta">Cúcuta</option><option value="Bucaramanga">Bucaramanga</option><option value="Pereira">Pereira</option><option value="Manizales">Manizales</option><option value="Armenia">Armenia</option><option value="Ibagué">Ibagué</option><option value="Pasto">Pasto</option><option value="Neiva">Neiva</option><option value="Villavicencio">Villavicencio</option><option value="Valledupar">Valledupar</option><option value="Montería">Montería</option><option value="Sincelejo">Sincelejo</option><option value="Popayán">Popayán</option><option value="Florencia">Florencia</option><option value="Yopal">Yopal</option><option value="Arauca">Arauca</option><option value="San José del Guaviare">San José del Guaviare</option><option value="Leticia">Leticia</option><option value="Mitú">Mitú</option><option value="Puerto Inírida">Puerto Inírida</option><option value="Puerto Carreño">Puerto Carreño</option><option value="Riohacha">Riohacha</option><option value="Maicao">Maicao</option><option value="Uribia">Uribia</option><option value="Soledad">Soledad</option><option value="Malambo">Malambo</option><option value="Barrancabermeja">Barrancabermeja</option><option value="Piedecuesta">Piedecuesta</option><option value="Floridablanca">Floridablanca</option><option value="Girón">Girón</option><option value="Envigado">Envigado</option><option value="Bello">Bello</option><option value="Itagüí">Itagüí</option><option value="Sabaneta">Sabaneta</option><option value="La Estrella">La Estrella</option><option value="Caldas">Caldas</option><option value="Copacabana">Copacabana</option><option value="Palmira">Palmira</option><option value="Jamundí">Jamundí</option><option value="Tuluá">Tuluá</option><option value="Buga">Buga</option><option value="Cartago">Cartago</option><option value="Dosquebradas">Dosquebradas</option><option value="Santa Rosa de Cabal">Santa Rosa de Cabal</option><option value="Chinchiná">Chinchiná</option><option value="La Virginia">La Virginia</option><option value="Rionegro">Rionegro</option><option value="Marinilla">Marinilla</option><option value="Vélez">Vélez</option><option value="Chiquinquirá">Chiquinquirá</option><option value="Duitama">Duitama</option><option value="Paipa">Paipa</option><option value="Sogamoso">Sogamoso</option><option value="Tunja">Tunja</option><option value="Zipaquirá">Zipaquirá</option><option value="Facatativá">Facatativá</option><option value="Madrid">Madrid</option><option value="Funza">Funza</option><option value="La Calera">La Calera</option><option value="Guasca">Guasca</option><option value="Tabio">Tabio</option><option value="Tenjo">Tenjo</option><option value="Soacha">Soacha</option><option value="Girardot">Girardot</option><option value="Zarzal">Zarzal</option><option value="Pitalito">Pitalito</option><option value="Mocoa">Mocoa</option><option value="Puerto Asís">Puerto Asís</option><option value="San Vicente">San Vicente</option><option value="Caucasia">Caucasia</option><option value="Apartadó">Apartadó</option><option value="Turbo">Turbo</option><option value="Carepa">Carepa</option><option value="Chigorodó">Chigorodó</option><option value="Valdivia">Valdivia</option><option value="Santa Bárbara">Santa Bárbara</option><option value="Andes">Andes</option><option value="Jericó">Jericó</option><option value="Támesis">Támesis</option><option value="Retiro">Retiro</option><option value="Guarne">Guarne</option><option value="Cocorná">Cocorná</option></select></label></div></div>
 <div class='fila'><strong>Total</strong><span id='cv-total'>$0</span></div></div>
-<button id='cv-copiar'>COPIAR FACTURA DE COTIZACIÓN</button><button id='cv-crear-fac'>CREAR FACTURA</button></div></div>
+<button id='cv-copiar'>VISTA PREDEFINIDA DE FACTURA</button><button id='cv-crear-fac'>CREAR FACTURA</button></div></div>
 <div id='factura-view'><div class='fac-box'><button class='fac-cerrar'>×</button>
 <div class='fac-enc'><div class='fac-logo'>PITCOLL INDUSTRIAS</div><div><h2>FACTURA DE COTIZACIÓN</h2><p id='fac-num'></p></div></div>
 <div class='fac-datos'><div><b>Emisor</b><br>PITCOLL INDUSTRIAS<br>Cl. 28 Sur #4104, Santa Rita<br>Bogotá, Colombia<br>WhatsApp 315 758 5173<br>pitcoll.industrias@gmail.com</div><div><b>Datos de la cotización</b><br><span id='fac-fecha'></span><br>Ciudad: <span id='fac-ciudad'></span><br>Vigencia: 8 días</div></div>
@@ -1472,6 +1472,7 @@ verProductos();
  const money=n=>'$'+Math.round(n).toLocaleString('es-CO');
  const num=x=>Number(String(x).replace(/[^0-9]/g,''))||0;
  const codigo=ref=>{const a=document.getElementById('PITCOLL-'+String(ref||'').replace(/^REF\s*/,'').replace(/^PITCOLL-/,''));return a?.querySelector('.ref')?.textContent||ref;};
+ const nomProd=it=>String(it.nombre||'').replace(/REF:?\s*[A-Za-z0-9-]+/,'')+' · '+codigo(it.ref);
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
  const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
  let items=load().map(x=>({...x,ref:String(x.ref||'').replace(/^REF\s*/,'')}));
@@ -1479,7 +1480,7 @@ verProductos();
  function render(){const tb=document.getElementById('cv-items');tb.innerHTML='';
   if(!items.length){tb.innerHTML='<tr><td colspan="4" style="padding:24px">No hay productos en la cotización.</td></tr>';totales();return;}
   items.forEach((it,idx)=>{const tr=document.createElement('tr');
-   tr.innerHTML='<td class="prod"><button class="quitar">×</button><img src="'+it.img+'" alt=""><span>'+it.nombre+' REF: '+it.ref+'</span></td><td>'+money(num(it.precio))+'</td><td><span class="cant"><button class="menos">-</button><span>'+it.cant+'</span><button class="mas">+</button></span></td><td>'+money(num(it.precio)*num(it.cant))+'</td>';
+   tr.innerHTML='<td class="prod"><button class="quitar">×</button><img src="'+it.img+'" alt=""><span>'+nomProd(it)+'</span></td><td>'+money(num(it.precio))+'</td><td><span class="cant"><button class="menos">-</button><span>'+it.cant+'</span><button class="mas">+</button></span></td><td>'+money(num(it.precio)*num(it.cant))+'</td>';
    tr.querySelector('.quitar').addEventListener('click',()=>{items.splice(idx,1);save(items);render();});
    tr.querySelector('.menos').addEventListener('click',()=>{if(items[idx].cant>1){items[idx].cant--;save(items);render();}});
    tr.querySelector('.mas').addEventListener('click',()=>{items[idx].cant++;save(items);render();});tb.appendChild(tr);});totales();}
@@ -1516,88 +1517,13 @@ verProductos();
  document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
  document.getElementById('cv-copiar').addEventListener('click',()=>{
   const sub=totales(),city=document.getElementById('cv-ciudad').value,fecha=new Date().toLocaleDateString('es-CO');
-  document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+fecha;document.getElementById('fac-fecha').textContent=fecha;document.getElementById('fac-ciudad').textContent=city;
-  const fb=document.getElementById('fac-items');fb.innerHTML='';items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' · '+codigo(i.ref)+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*num(i.cant))+'</td>';fb.appendChild(tr);});
-  document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);fac.classList.add('activo');});
- document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
-  const fcSel=document.getElementById('fac-ciudad-select');
- if(fcSel){fcSel.innerHTML=document.getElementById('cv-ciudad').innerHTML;fcSel.value='Bogotá';
-  fcSel.addEventListener('change',()=>{document.getElementById('fac-ciudad').textContent=fcSel.value;document.getElementById('cv-ciudad').value=fcSel.value;});}
- function dibujarLogo(g,x,y,esc){
-  g.save();g.translate(x,y);g.scale(esc,esc);
-  const gr=g.createLinearGradient(0,0,80,0);gr.addColorStop(0,'#777');gr.addColorStop(0.5,'#fff');gr.addColorStop(1,'#999');
-  g.fillStyle=gr;g.fillRect(0,0,46,9);g.fillRect(0,14,46,9);
-  g.fillStyle='#111';g.font='bold 8px Arial';g.fillText('INDUSTRIAS',56,7);
-  g.font='bold 24px Arial';g.fillText('PITCOLL',56,28);
-  g.fillRect(56,33,150,2);g.fillStyle='#888';g.fillRect(56,36,150,1);
-  g.restore();
- }
- function dibujarFactura(){
-  const W=820,H=1160,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
-  const g=c.getContext('2d');g.scale(S,S);
-  g.fillStyle='#f2f2f2';g.fillRect(0,0,W,H);
-  g.fillStyle='#fff';g.fillRect(24,24,W-48,H-48);
-  g.strokeStyle='#cfcfcf';g.lineWidth=1.5;g.strokeRect(32,32,W-64,H-64);
-  g.strokeStyle='#e8e8e8';g.strokeRect(40,40,W-80,H-80);
-  dibujarLogo(g,66,64,1);
-  g.fillStyle='#111';g.font='bold 11px Arial';g.fillText('FACTURA DE COTIZACIÓN',66,124);
-  g.textAlign='right';g.font='bold 14px Arial';g.fillText('PITCOLL INDUSTRIAS',754,68);
-  g.font='9px Arial';g.fillStyle='#666';
-  ['Cl. 28 Sur #4104, Santa Rita','Bogotá, Colombia','WhatsApp: 315 758 5173','pitcoll.industrias@gmail.com'].forEach((t,k)=>g.fillText(t,754,90+k*14));
-  g.textAlign='left';g.fillStyle='#111';
-  g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(66,164);g.lineTo(754,164);g.stroke();
-  g.font='bold 12px Arial';g.fillText('DATOS DEL CLIENTE',66,198);
-  g.font='11px Arial';g.fillStyle='#222';
-  const cli=window.__cli||{};
-  ['Dirección: '+(cli.dir||'_______________________________'),'Teléfono: '+(cli.tel||'_______________________________'),'Mail: '+(cli.mail||'_______________________________'),'NIT / C.C.: '+(cli.nit||'_______________________________')].forEach((t,k)=>g.fillText(t,66,222+k*18));
-  g.textAlign='right';g.font='bold 10px Arial';g.fillStyle='#111';
-  g.fillText(document.getElementById('fac-num').textContent,754,222);
-  g.fillText('FECHA: '+(document.getElementById('fac-fecha').textContent||''),754,240);
-  g.fillText('VENCIMIENTO: 8 días',754,258);
-  g.fillText('CIUDAD: '+(document.getElementById('fac-ciudad').textContent||''),754,276);
-  g.textAlign='left';
-  let y=330;
-  g.fillStyle='#222';g.fillRect(66,y-24,688,28);g.fillStyle='#fff';g.font='bold 11px Arial';
-  g.fillText('CONCEPTO',80,y-5);g.textAlign='center';g.fillText('CANT.',470,y-5);g.fillText('PRECIO',575,y-5);g.textAlign='right';g.fillText('TOTAL',740,y-5);g.textAlign='left';
-  g.fillStyle='#111';g.font='11px Arial';y+=10;
-  items.forEach(it=>{
-   g.beginPath();g.moveTo(66,y+8);g.lineTo(754,y+8);g.strokeStyle='#e2e2e2';g.lineWidth=1;g.stroke();
-   let nombre=it.nombre;while(g.measureText(nombre).width>360&&nombre.length>10)nombre=nombre.slice(0,-2)+'…';
-   g.fillText(nombre,80,y+26);g.textAlign='center';g.fillText(String(it.cant),470,y+26);g.fillText(money(num(it.precio)),575,y+26);g.textAlign='right';g.fillText(money(num(it.precio)*num(it.cant)),740,y+26);g.textAlign='left';y+=40;
-  });
-  g.beginPath();g.moveTo(66,y+8);g.lineTo(754,y+8);g.strokeStyle='#111';g.lineWidth=2;g.stroke();
-  const total=totales(),base=total/1.19,iva=total-base;
-  y+=34;
-  g.fillStyle='#e4e7e9';g.fillRect(430,y-20,324,96);
-  g.fillStyle='#111';g.font='bold 11px Arial';g.textAlign='right';
-  g.fillText('Subtotal sin IVA',690,y);g.fillText(money(base),740,y);y+=24;
-  g.fillText('IVA 19%',690,y);g.fillText(money(iva),740,y);y+=24;
-  g.font='bold 14px Arial';g.fillText('Total',690,y);g.fillText(money(total),740,y);
-  g.textAlign='left';
-  g.fillStyle='#111';g.font='bold 23px Arial';g.textAlign='center';g.fillText('P I T C O L L',W/2,H-78);
-  g.font='8px Arial';g.fillStyle='#666';g.fillText('Equipos industriales para restaurantes · Bogotá, Colombia',W/2,H-56);
-  g.textAlign='left';
-  return c;
- }
- function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(b=>res(b),type,q));}
- function pdfDeImagen(blob,W,H){return new Promise(async res=>{
-  const buf=new Uint8Array(await blob.arrayBuffer());
-  const parts=[];const push=s=>{for(let i=0;i<s.length;i++)parts.push(s.charCodeAt(i)&255);};
-  const objs=[];
-  objs.push('<< /Type /Catalog /Pages 2 0 R >>');
-  objs.push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>');
-  const content='q '+W+' 0 0 '+H+' 0 0 cm /Im0 Do Q';
-  objs.push('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
-  let img='<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+buf.length+' >>\nstream\n';
-  let out='%PDF-1.4\n';const offsets=[0];
-  for(let i=0;i<objs.length;i++){offsets.push(out.length);out+=(i+1)+' 0 obj\n'+objs[i]+'\nendobj\n';}
-  offsets.push(out.length);out+='5 0 obj\n'+img;
-  parts.length=0;push(out);for(let i=0;i<buf.length;i++)parts.push(buf[i]);push('\nendstream\nendobj\n');
-  const xref=parts.length;push('xref\n0 6\n0000000000 65535 f \n');
-  for(let i=1;i<=5;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
-  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
-  res(new Blob([new Uint8Array(parts)],{type:'application/pdf'}));
+  document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+fecha;
+  document.getElementById('fac-fecha').textContent=fecha;document.getElementById('fac-ciudad').textContent=city;
+  const fb=document.getElementById('fac-items');fb.innerHTML='';
+  items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+nomProd(i)+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*num(i.cant))+'</td>';fb.appendChild(tr);});
+  document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);
+  const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='width:100%;max-height:420px;object-fit:contain;border:1px solid #ddd';box.appendChild(im);
+  document.getElementById('factura-view').classList.add('activo');
  });}
  document.getElementById('fac-copiar').addEventListener('click',async()=>{
   const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='width:100%;max-height:260px;object-fit:contain;border:1px solid #ddd;margin-top:12px';box.appendChild(im);
