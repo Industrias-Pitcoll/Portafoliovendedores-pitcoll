@@ -1539,7 +1539,7 @@ verProductos();
   g.restore();
  }
  function dibujarFactura(){
-  const W=820,H=1160,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
+  const W=820,H=1160,S=3,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
   const g=c.getContext('2d');g.scale(S,S);
   g.fillStyle='#f2f2f2';g.fillRect(0,0,W,H);
   g.fillStyle='#fff';g.fillRect(24,24,W-48,H-48);
@@ -1611,7 +1611,7 @@ verProductos();
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='factura-pitcoll.png';a.click();alert('Imagen de la factura descargada.');
  });
  document.getElementById('fac-imprimir').addEventListener('click',async()=>{
-  const c=dibujarFactura(),blob=await canvasBlob(c,'image/jpeg',0.92),pdf=await pdfDeImagen(blob,1000,700);
+  const c=dibujarFactura(),blob=await canvasBlob(c,'image/jpeg',0.95),pdf=await pdfDeImagen(blob,1000,700);
   const url=URL.createObjectURL(pdf);window.open(url,'_blank');
  });
  document.addEventListener('click',async e=>{
