@@ -765,7 +765,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   c.querySelector('.agregar-cot').addEventListener('click',agregar);
   c.querySelector('.ver-cot-link').addEventListener('click',openView);
  });
- document.getElementById('cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
+ document.querySelector('.cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
  document.getElementById('cot-seguir').addEventListener('click',()=>small.classList.remove('activo'));
  document.getElementById('cot-menos').addEventListener('click',()=>{const e=document.getElementById('cot-cant');let n=parseInt(e.textContent);if(n>1)e.textContent=n-1;});
  document.getElementById('cot-mas').addEventListener('click',()=>{const e=document.getElementById('cot-cant');e.textContent=(parseInt(e.textContent)||1)+1;});
@@ -797,4 +797,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </body></html>
 
 
-<!-- build 2026-12-05T21:02:45.5779899-05:00 -->
+<!-- build 2026-12-06T12:02:15.0694822-05:00 -->
