@@ -1,6 +1,7 @@
 <!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
 
 <title>Portafolio personal PITCOLL — fichas tecnicas</title>
+<link rel='icon' type='image/svg+xml' href='favicon.svg'>
 
 <style>
 
@@ -396,9 +397,12 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 .fac-nota{font-size:10.5px;color:#666;margin-top:16px;border-top:1px solid #ddd;padding-top:10px}.fac-acc{display:flex;gap:10px;margin-top:16px}.fac-acc button{flex:1;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700;font-size:11px}.fac-acc button+button{background:#fff;color:#111}
 @media print{body>*{visibility:hidden}#factura-view,#factura-view *{visibility:visible}#factura-view{position:static;background:#fff;padding:0}#factura-view .fac-box{box-shadow:none;border:none;width:100%}.fac-cerrar,.fac-acc{display:none}}
 .copiar-car{border:1px solid #111;background:#fff;color:#111;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}.copiar-car:hover{background:#111;color:#fff}
-</style></head><body>
+header{display:flex;align-items:center;gap:22px;padding:22px 5%}
+header .head-logo{height:72px;width:auto;padding:8px 14px;background:rgba(0,0,0,.55);border:1px solid #444;border-radius:12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#d8d8d8;font-weight:600}
+@media(max-width:600px){header{gap:12px;padding:16px 5%}header .head-logo{height:54px;padding:6px 10px}header p{font-size:10px;letter-spacing:2px;padding-left:12px}}</style></head><body>
 
-<header><img class='head-logo' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
+<header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
 
 <div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
 
@@ -1042,7 +1046,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 
 <div class='pie-logo'>
 
-<img src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'>
+<img src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'>
 
 <strong>GRUPO PITCOLL</strong>
 
@@ -1143,7 +1147,7 @@ if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.to
 
 <div class='tarjeta'>
 
-<img class='logo-img' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'>
+<img class='logo-img' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'>
 
 <h2>Su asesor IA especializado</h2>
 
@@ -1155,7 +1159,7 @@ if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.to
 
 <div id='chat-panel'>
 
-<div id='chat-head'><div class='ava'><img src='https://pitcoll-asesor-ia.onrender.com/logo-icon' alt='PITCOLL'></div><div class='txt'>PITCOLL IA</div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button id='chat-menu' class='menu-ico' title='Sesiones'>≡</button><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
+<div id='chat-head'><div class='ava'><img src='favicon.svg' alt='PITCOLL'></div><div class='txt'>PITCOLL IA</div><div id='chat-acciones'><button id='chat-nueva' title='Nueva sesión'>+ Sesión</button><button id='chat-hist-btn' title='Ver chats archivados'>Historial</button></div><button id='chat-menu' class='menu-ico' title='Sesiones'>≡</button><button class='cerrar' id='chat-cerrar' title='Cerrar'>×</button></div>
 
 <div id='chat-msgs'><div class='chat-msg chat-bot'>Hola. Soy el asesor de PITCOLL. Pregúnteme por cualquier máquina: si está disponible, cómo funciona, qué uso le conviene a su negocio o su rendimiento. Sus chats quedan archivados para que pueda retomarlos después.</div></div>
 
@@ -1586,4 +1590,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:18:20.1556521-05:00 -->
+<!-- build 2026-12-06T13:25:50.9853281-05:00 -->
