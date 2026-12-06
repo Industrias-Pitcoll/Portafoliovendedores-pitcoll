@@ -400,7 +400,17 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 header{display:flex;align-items:center;gap:22px;padding:22px 5%}
 header .head-logo{height:72px;width:auto;padding:8px 14px;background:rgba(0,0,0,.55);border:1px solid #444;border-radius:12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#d8d8d8;font-weight:600}
-@media(max-width:600px){header{gap:12px;padding:16px 5%}header .head-logo{height:54px;padding:6px 10px}header p{font-size:10px;letter-spacing:2px;padding-left:12px}}</style></head><body>
+@media(max-width:600px){header{gap:12px;padding:16px 5%}header .head-logo{height:54px;padding:6px 10px}header p{font-size:10px;letter-spacing:2px;padding-left:12px}}
+.cat-card{position:relative;height:220px;border:1px solid #222;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);background:#000;transition:transform .25s,box-shadow .25s}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cat-collage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#111}
+.cat-collage.una{grid-template-columns:1fr;grid-template-rows:1fr}
+.cat-collage img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) brightness(.82);transition:transform .5s ease,filter .3s}
+.cat-card:hover .cat-collage img{transform:scale(1.06);filter:grayscale(.1) brightness(.92)}
+.cat-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(180deg,rgba(0,0,0,.02) 10%,rgba(0,0,0,.72) 100%);color:#fff;pointer-events:none}
+.cat-overlay strong{font-size:18px;letter-spacing:.5px;line-height:1.2}
+.cat-overlay span{font-size:11px;color:#d5d5d5;margin-top:4px}
+</style></head><body>
 
 <header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
 
@@ -1085,7 +1095,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <div id='cot-view'><div class='cv-box'><button class='cv-cerrar'>×</button>
 <div class='cv-enc'><div class='cv-logo'>PITCOLL INDUSTRIAS</div><h2>COTIZACIÓN</h2><p>Equipos industriales para restaurantes · Bogotá<br>WhatsApp 315 758 5173 · pitcoll.industrias@gmail.com</p></div>
 <table class='cv-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANTIDAD</th><th>SUBTOTAL</th></tr></thead><tbody id='cv-items'></tbody></table>
-<div class='cv-acc'><button id='cv-actualizar'>ACTUALIZAR COTIZACIÓN</button></div>
+
 <div class='cv-totales'><h3>TOTALES DE LA COTIZACIÓN</h3>
 <div class='fila'><strong>Subtotal</strong><span id='cv-sub'>$0</span></div>
 <div class='fila'><strong>Envío</strong><div>El valor del envío no se calcula automáticamente. Un asesor confirmará el costo de transporte según su ciudad, el equipo solicitado y las condiciones de entrega.<br><label>Enviar a <select id='cv-ciudad'><option value="Bogotá">Bogotá</option><option value="Medellín">Medellín</option><option value="Cali">Cali</option><option value="Barranquilla">Barranquilla</option><option value="Cartagena">Cartagena</option><option value="Cúcuta">Cúcuta</option><option value="Bucaramanga">Bucaramanga</option><option value="Pereira">Pereira</option><option value="Manizales">Manizales</option><option value="Armenia">Armenia</option><option value="Ibagué">Ibagué</option><option value="Pasto">Pasto</option><option value="Neiva">Neiva</option><option value="Villavicencio">Villavicencio</option><option value="Valledupar">Valledupar</option><option value="Montería">Montería</option><option value="Sincelejo">Sincelejo</option><option value="Popayán">Popayán</option><option value="Florencia">Florencia</option><option value="Yopal">Yopal</option><option value="Arauca">Arauca</option><option value="San José del Guaviare">San José del Guaviare</option><option value="Leticia">Leticia</option><option value="Mitú">Mitú</option><option value="Puerto Inírida">Puerto Inírida</option><option value="Puerto Carreño">Puerto Carreño</option><option value="Riohacha">Riohacha</option><option value="Maicao">Maicao</option><option value="Uribia">Uribia</option><option value="Soledad">Soledad</option><option value="Malambo">Malambo</option><option value="Barrancabermeja">Barrancabermeja</option><option value="Piedecuesta">Piedecuesta</option><option value="Floridablanca">Floridablanca</option><option value="Girón">Girón</option><option value="Envigado">Envigado</option><option value="Bello">Bello</option><option value="Itagüí">Itagüí</option><option value="Sabaneta">Sabaneta</option><option value="La Estrella">La Estrella</option><option value="Caldas">Caldas</option><option value="Copacabana">Copacabana</option><option value="Palmira">Palmira</option><option value="Jamundí">Jamundí</option><option value="Tuluá">Tuluá</option><option value="Buga">Buga</option><option value="Cartago">Cartago</option><option value="Dosquebradas">Dosquebradas</option><option value="Santa Rosa de Cabal">Santa Rosa de Cabal</option><option value="Chinchiná">Chinchiná</option><option value="La Virginia">La Virginia</option><option value="Rionegro">Rionegro</option><option value="Marinilla">Marinilla</option><option value="Vélez">Vélez</option><option value="Chiquinquirá">Chiquinquirá</option><option value="Duitama">Duitama</option><option value="Paipa">Paipa</option><option value="Sogamoso">Sogamoso</option><option value="Tunja">Tunja</option><option value="Zipaquirá">Zipaquirá</option><option value="Facatativá">Facatativá</option><option value="Madrid">Madrid</option><option value="Funza">Funza</option><option value="La Calera">La Calera</option><option value="Guasca">Guasca</option><option value="Tabio">Tabio</option><option value="Tenjo">Tenjo</option><option value="Soacha">Soacha</option><option value="Girardot">Girardot</option><option value="Zarzal">Zarzal</option><option value="Pitalito">Pitalito</option><option value="Mocoa">Mocoa</option><option value="Puerto Asís">Puerto Asís</option><option value="San Vicente">San Vicente</option><option value="Caucasia">Caucasia</option><option value="Apartadó">Apartadó</option><option value="Turbo">Turbo</option><option value="Carepa">Carepa</option><option value="Chigorodó">Chigorodó</option><option value="Valdivia">Valdivia</option><option value="Santa Bárbara">Santa Bárbara</option><option value="Andes">Andes</option><option value="Jericó">Jericó</option><option value="Támesis">Támesis</option><option value="Retiro">Retiro</option><option value="Guarne">Guarne</option><option value="Cocorná">Cocorná</option></select></label></div></div>
@@ -1326,81 +1336,19 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  function mostrarVista(cual){document.querySelector('.cat-section').classList.toggle('activa',cual==='cats');document.querySelector('.prod-section').classList.toggle('activa',cual==='maq');document.getElementById('ultimas-view').classList.remove('activa');}
 
  cats.forEach(c=>{
-
-  const d=datos.find(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
-
-  const im=document.createElement('img');im.src=d.img;im.alt=c;
-
-  const et=document.createElement('div');et.className='etq';et.textContent=nombres[c]||c;
-
-  const info=document.createElement('div');info.className='info';
-
-  const tx=document.createElement('div'),st=document.createElement('strong'),sm=document.createElement('small'),fl=document.createElement('div');
-
-  st.textContent=nombres[c]||c;sm.textContent=datos.filter(x=>x.cat===c).length+' máquinas';
-
-  fl.className='flecha';fl.textContent='→';tx.appendChild(st);tx.appendChild(sm);info.appendChild(tx);info.appendChild(fl);
-
-  card.appendChild(im);card.appendChild(et);card.appendChild(info);
-
+  const items=datos.filter(x=>x.cat===c),card=document.createElement('div');card.className='cat-card';
+  const imgs=[];items.forEach(d=>d.imgs.forEach(src=>{if(src&&!imgs.includes(src))imgs.push(src);}));
+  const col=document.createElement('div');col.className='cat-collage'+(imgs.length<2?' una':'');
+  imgs.slice(0,4).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt=c;col.appendChild(im);});
+  const ov=document.createElement('div');ov.className='cat-overlay';
+  ov.innerHTML='<strong>'+(nombres[c]||c)+'</strong><span>'+items.length+' máquinas</span>';
+  card.appendChild(col);card.appendChild(ov);
   card.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
-
   catGrid.appendChild(card);
-
-  const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+datos.filter(x=>x.cat===c).length+')';
-
+  const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+items.length+')';
   mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
-
   catsLista.appendChild(mb);
-
  });
-
- function verProductos(q='',cat='',destino=prodGrid,ids=null){
-
-  prodTitulo.textContent=cat?('Máquinas · '+(nombres[cat]||cat)):'Todas las máquinas';
-
-  destino.innerHTML='';
-
-  datos.filter(d=>(!ids||ids.includes(d.id))&&(!cat||d.cat===cat)&&(!q||d.nombre.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).forEach(d=>{
-
-   const card=document.createElement('div');card.className='prod-card';
-
-   const im=document.createElement('img');im.src=d.img;im.alt=d.nombre;
-
-   const cuerpo=document.createElement('div');cuerpo.className='cuerpo';
-
-   const cp=document.createElement('div');cp.className='cat-p';cp.textContent=nombres[d.cat]||d.cat;
-
-   const h=document.createElement('h3');h.textContent=d.nombre;
-
-   const pr=document.createElement('div');pr.className='prec';pr.textContent=d.precio+' negociable';
-
-   const btn=document.createElement('button');btn.className='mas';btn.textContent='Asesor IA';
-   const abrirFicha=()=>{
-    const modal=document.getElementById('ficha-modal'),contenido=document.getElementById('modal-contenido');
-    const clon=d.a.cloneNode(true);clon.removeAttribute('id');clon.classList.remove('oculta','destacado');
-    contenido.innerHTML='';contenido.appendChild(clon);modal.classList.add('activo');window.scrollTo(0,0);
-    clon.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-     clon.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));clon.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-     b.classList.add('active');const p=clon.querySelector('.panel#'+b.dataset.t);if(p)p.classList.add('active');
-    }));
-    clon.querySelectorAll('.galeria img').forEach(gi=>gi.addEventListener('click',()=>{const l=document.getElementById('lb-img');l.src=gi.src;l.alt=gi.alt;document.getElementById('lightbox').style.display='flex';}));
-   };
-   im.style.cursor='pointer';im.addEventListener('click',abrirFicha);
-   btn.addEventListener('click',()=>{
-    maquinaActual=d.nombre+(d.ref?(' ('+d.ref+')'):'');
-    const pregunta='Quiero información sobre '+maquinaActual+': disponibilidad, funcionamiento, precio y usos por negocio.';
-    document.getElementById('chat-btn').click();
-    setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
-   });
-   cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
-    const cot=document.createElement('div');cot.className='cotiza cotiza-card';
-    cot.dataset.nombre=d.nombre;cot.dataset.ref=d.ref;cot.dataset.precio=d.precio;cot.dataset.img=d.img;
-    cot.innerHTML="<div class='cant'><button class='menos'>-</button><span class='cant-val'>1</span><button class='mas-cant'>+</button></div><button class='agregar-cot'>AGREGAR A COTIZACIÓN ✓</button><button class='ver-cot-link'>VER COTIZACIÓN</button><button class='copiar-car'>COPIAR CARACTERÍSTICAS</button>";
-    cuerpo.appendChild(cot);
-    card.appendChild(im);card.appendChild(cuerpo);destino.appendChild(card);
-
-  });
 
  }
 
@@ -1489,7 +1437,6 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  document.getElementById('cot-mas').addEventListener('click',()=>{const e=document.getElementById('cot-cant');e.textContent=(parseInt(e.textContent)||1)+1;});
  document.getElementById('cot-ver').addEventListener('click',()=>{small.classList.remove('activo');openView();});
  document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
- document.getElementById('cv-actualizar').addEventListener('click',render);
  document.getElementById('cv-copiar').addEventListener('click',()=>{
   const sub=totales(),city=document.getElementById('cv-ciudad').value,fecha=new Date().toLocaleDateString('es-CO');
   document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+fecha;document.getElementById('fac-fecha').textContent=fecha;document.getElementById('fac-ciudad').textContent=city;
@@ -1616,4 +1563,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:43:10.6745965-05:00 -->
+<!-- build 2026-12-06T13:45:28.8917135-05:00 -->
