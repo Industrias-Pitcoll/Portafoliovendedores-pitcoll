@@ -239,6 +239,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 .fac-nota{font-size:10.5px;color:#666;margin-top:16px;border-top:1px solid #ddd;padding-top:10px;line-height:1.5}
 .fac-acc{display:flex;gap:10px;margin-top:16px}.fac-acc button{flex:1;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700;font-size:11px}.fac-acc button+button{background:#fff;color:#111}
 @media print{body>*{visibility:hidden}#factura-view,#factura-view *{visibility:visible}#factura-view{position:static;background:#fff;padding:0}#factura-view .fac-box{box-shadow:none;border:none;width:100%}.fac-cerrar,.fac-acc{display:none}}
+.cotiza-card{border-top:1px solid #ddd;margin-top:10px;padding-top:10px}.cotiza-card .agregar-cot{font-size:9px;padding:0 8px;height:30px}.cotiza-card .ver-cot-link{font-size:9px}.cotiza-card .cant{height:30px}.cotiza-card .cant button{width:24px}.cotiza-card .cant .cant-val{width:24px;font-size:11px}
 </style></head><body>
 <header><img class='head-logo' src='https://pitcoll-asesor-ia.onrender.com/logo' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
 <div id='ultimas'><button id='ultimas-btn'>Últimas máquinas</button><div id='ultimas-preview'></div></div>
@@ -695,7 +696,11 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
      setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
    });
    cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
-   card.appendChild(im);card.appendChild(cuerpo);card.appendChild(ah);destino.appendChild(card);
+    const cot=document.createElement('div');cot.className='cotiza cotiza-card';
+    cot.dataset.nombre=d.nombre;cot.dataset.ref=d.ref;cot.dataset.precio=d.precio;cot.dataset.img=d.img;
+    cot.innerHTML="<div class='cant'><button class='menos'>-</button><span class='cant-val'>1</span><button class='mas-cant'>+</button></div><button class='agregar-cot'>AGREGAR A COTIZACIÓN ✓</button><button class='ver-cot-link'>VER COTIZACIÓN</button>";
+    cuerpo.appendChild(cot);
+    card.appendChild(im);card.appendChild(cuerpo);card.appendChild(ah);destino.appendChild(card);
   });
  }
  verProductos();
@@ -792,4 +797,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </body></html>
 
 
-<!-- build 2026-12-05T20:56:44.4687759-05:00 -->
+<!-- build 2026-12-05T21:02:45.5779899-05:00 -->
