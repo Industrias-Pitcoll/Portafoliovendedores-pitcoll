@@ -1506,7 +1506,7 @@ verProductos();
  document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');});
  document.getElementById('cv-crear-fac').addEventListener('click',()=>{
   const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO')});localStorage.setItem(KEY2,JSON.stringify(g));
-  view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');
+  view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');const sel=document.getElementById('cf-select');sel.value=String(g.length-1);document.getElementById('cf-generar').click();
  });
  document.getElementById('cf-generar').addEventListener('click',()=>{
   const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
