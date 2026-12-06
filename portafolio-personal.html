@@ -1503,7 +1503,7 @@ verProductos();
  const KEY2='pitcoll_cotizaciones_guardadas';
  const guardadas=()=>{try{return JSON.parse(localStorage.getItem(KEY2)||'[]')}catch(e){return []}};
  function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Cotización '+(i+1)+' · '+q.items.length+' productos · '+money(q.total||0);sel.appendChild(o);});}
- document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();mostrarVista('factura');});
+ document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');});
  document.getElementById('cv-crear-fac').addEventListener('click',()=>{
   const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO')});localStorage.setItem(KEY2,JSON.stringify(g));
   view.classList.remove('activo');poblarSelect();mostrarVista('factura');
