@@ -1090,7 +1090,7 @@ article.ficha.destacado{outline:3px solid #111;outline-offset:4px}
 <div class='fac-enc'><div class='fac-logo'>PITCOLL INDUSTRIAS</div><div><h2>FACTURA DE COTIZACIÓN</h2><p id='fac-num'></p></div></div>
 <div class='fac-datos'><div><b>Emisor</b><br>PITCOLL INDUSTRIAS<br>Cl. 28 Sur #4104, Santa Rita<br>Bogotá, Colombia<br>WhatsApp 315 758 5173<br>pitcoll.industrias@gmail.com</div><div><b>Datos de la cotización</b><br><span id='fac-fecha'></span><br>Ciudad: <span id='fac-ciudad'></span><br>Vigencia: 8 días</div></div>
 <table class='fac-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANT.</th><th>SUBTOTAL</th></tr></thead><tbody id='fac-items'></tbody></table>
-<div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div><span>Envío</span><b>Por confirmar según ciudad y condiciones de entrega</b></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
+<div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div><span>Envío</span><div><b>Por confirmar según ciudad y condiciones de entrega</b><br><label>Enviar a <select id='fac-ciudad-select'></select></label></div></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
 <div class='fac-nota'>Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega. Vigencia 8 días.</div>
 <div id='fac-preview-box'></div>
 <div class='fac-acc'><button id='fac-copiar'>COPIAR FACTURA</button><button id='fac-imprimir'>IMPRIMIR / GUARDAR PDF</button></div></div></div>
@@ -1508,7 +1508,10 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   const fb=document.getElementById('fac-items');fb.innerHTML='';items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' REF: '+i.ref+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*num(i.cant))+'</td>';fb.appendChild(tr);});
   document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);fac.classList.add('activo');});
  document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
-  function dibujarFactura(){
+  const fcSel=document.getElementById('fac-ciudad-select');
+ if(fcSel){fcSel.innerHTML=document.getElementById('cv-ciudad').innerHTML;fcSel.value='Bogotá';
+  fcSel.addEventListener('change',()=>{document.getElementById('fac-ciudad').textContent=fcSel.value;document.getElementById('cv-ciudad').value=fcSel.value;});}
+ function dibujarFactura(){
   const W=1000,H=700,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
   const g=c.getContext('2d');g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#111';g.strokeStyle='#111';g.lineWidth=1;
@@ -1580,4 +1583,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:01:13.5174419-05:00 -->
+<!-- build 2026-12-06T13:04:08.3434277-05:00 -->
