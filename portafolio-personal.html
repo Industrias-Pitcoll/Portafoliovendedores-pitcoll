@@ -737,19 +737,20 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  const small=document.getElementById('cot-modal'),view=document.getElementById('cot-view'),fac=document.getElementById('factura-view');
  const KEY='pitcoll_cotizacion_items';
  const money=n=>'$'+Math.round(n).toLocaleString('es-CO');
+ const num=x=>Number(String(x).replace(/[^0-9]/g,''))||0;
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
  const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
  let items=load();
- function totales(){let sub=0;items.forEach(i=>sub+=(parseInt(i.precio)||0)*(parseInt(i.cant)||1));document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub);return sub;}
+ function totales(){let sub=0;items.forEach(i=>sub+=(num(i.precio)||0)*(parseInt(i.cant)||1));document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub);return sub;}
  function render(){
   const tb=document.getElementById('cv-items');tb.innerHTML='';
   if(!items.length){tb.innerHTML='<tr><td colspan="4" style="padding:24px">No hay productos en la cotización.</td></tr>';totales();return;}
   items.forEach((it,idx)=>{
    const tr=document.createElement('tr');
    tr.innerHTML='<td class="prod"><button class="quitar" title="Quitar">×</button><img src="'+it.img+'" alt=""><span>'+it.nombre+' REF: '+it.ref+'</span></td>'+
-    '<td>'+money(parseInt(it.precio))+'</td>'+
+    '<td>'+money(num(it.precio))+'</td>'+
     '<td><span class="cant"><button class="menos">-</button><span>'+it.cant+'</span><button class="mas">+</button></span></td>'+
-    '<td>'+money(parseInt(it.precio)*parseInt(it.cant))+'</td>';
+    '<td>'+money(num(it.precio)*parseInt(it.cant))+'</td>';
    tr.querySelector('.quitar').addEventListener('click',()=>{items.splice(idx,1);save(items);render();});
    tr.querySelector('.menos').addEventListener('click',()=>{if(items[idx].cant>1){items[idx].cant--;save(items);render();}});
    tr.querySelector('.mas').addEventListener('click',()=>{items[idx].cant++;save(items);render();});
@@ -781,7 +782,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   document.getElementById('fac-fecha').textContent=fecha;
   document.getElementById('fac-ciudad').textContent=city;
   const fb=document.getElementById('fac-items');fb.innerHTML='';
-  items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' REF: '+i.ref+'</td><td>'+money(parseInt(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(parseInt(i.precio)*i.cant)+'</td>';fb.appendChild(tr);});
+  items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+i.nombre+' REF: '+i.ref+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*i.cant)+'</td>';fb.appendChild(tr);});
   document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);
   fac.classList.add('activo');
  });
@@ -790,7 +791,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
  document.getElementById('fac-copiar').addEventListener('click',async()=>{
   const sub=totales(),city=document.getElementById('cv-ciudad').value;
   let txt='PITCOLL INDUSTRIAS - FACTURA DE COTIZACION\nCiudad: '+city+'\n\n';
-  items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(parseInt(i.precio))+' x '+i.cant+' = '+money(parseInt(i.precio)*i.cant)+'\n');
+  items.forEach(i=>txt+=i.nombre+' REF: '+i.ref+' | '+money(num(i.precio))+' x '+i.cant+' = '+money(num(i.precio)*i.cant)+'\n');
   txt+='\nSubtotal: '+money(sub)+'\nTotal: '+money(sub)+'\nEnvio: por confirmar segun ciudad y condiciones de entrega.';
   try{await navigator.clipboard.writeText(txt);alert('Factura copiada al portapapeles.');}catch(e){alert('No se pudo copiar automaticamente.');}
  });
@@ -800,4 +801,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 </body></html>
 
 
-<!-- build 2026-12-06T12:06:05.0253456-05:00 -->
+<!-- build 2026-12-06T12:09:04.9735515-05:00 -->
