@@ -1499,38 +1499,64 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   const fcSel=document.getElementById('fac-ciudad-select');
  if(fcSel){fcSel.innerHTML=document.getElementById('cv-ciudad').innerHTML;fcSel.value='Bogotá';
   fcSel.addEventListener('change',()=>{document.getElementById('fac-ciudad').textContent=fcSel.value;document.getElementById('cv-ciudad').value=fcSel.value;});}
+ function dibujarLogo(g,x,y,esc){
+  g.save();g.translate(x,y);g.scale(esc,esc);
+  const gr=g.createLinearGradient(0,0,80,0);gr.addColorStop(0,'#777');gr.addColorStop(0.5,'#fff');gr.addColorStop(1,'#999');
+  g.fillStyle=gr;g.fillRect(0,0,46,9);g.fillRect(0,14,46,9);
+  g.fillStyle='#111';g.font='bold 8px Arial';g.fillText('INDUSTRIAS',56,7);
+  g.font='bold 24px Arial';g.fillText('PITCOLL',56,28);
+  g.fillRect(56,33,150,2);g.fillStyle='#888';g.fillRect(56,36,150,1);
+  g.restore();
+ }
  function dibujarFactura(){
-  const W=1000,H=700,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
-  const g=c.getContext('2d');g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  g.fillStyle='#111';g.strokeStyle='#111';g.lineWidth=1;
-  g.font='bold 20px Arial';g.letterSpacing='4px';g.fillText('PITCOLL INDUSTRIAS',40,55);
-  g.font='bold 20px Arial';g.fillText('FACTURA DE COTIZACIÓN',630,52);
-  g.font='12px Arial';g.fillText(document.getElementById('fac-num').textContent,700,74);
-  g.beginPath();g.moveTo(40,90);g.lineTo(960,90);g.lineWidth=3;g.stroke();g.lineWidth=1;
-  const fecha=document.getElementById('fac-fecha').textContent,ciudad=document.getElementById('fac-ciudad').textContent;
-  g.font='bold 12px Arial';g.fillText('Emisor',40,125);g.fillText('Datos de la cotización',520,125);
-  g.font='12px Arial';
-  ['PITCOLL INDUSTRIAS','Cl. 28 Sur #4104, Santa Rita','Bogotá, Colombia','WhatsApp 315 758 5173','pitcoll.industrias@gmail.com'].forEach((t,k)=>g.fillText(t,40,150+k*18));
-  ['Fecha: '+fecha,'Ciudad: '+ciudad,'Vigencia: 8 días'].forEach((t,k)=>g.fillText(t,520,150+k*18));
-  let y=255;
-  g.fillRect(40,y-24,920,28);g.fillStyle='#fff';g.font='bold 12px Arial';
-  g.fillText('PRODUCTO',55,y-5);g.textAlign='right';g.fillText('PRECIO',760,y-5);g.fillText('CANT.',845,y-5);g.fillText('SUBTOTAL',955,y-5);g.textAlign='left';
-  g.fillStyle='#111';g.font='12px Arial';y+=22;
+  const W=820,H=1160,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
+  const g=c.getContext('2d');g.scale(S,S);
+  g.fillStyle='#efefef';g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';g.fillRect(26,26,W-52,H-52);
+  g.strokeStyle='#c9c9c9';g.lineWidth=2;g.strokeRect(34,34,W-68,H-68);
+  g.strokeStyle='#e6e6e6';g.lineWidth=1;g.strokeRect(42,42,W-84,H-84);
+  dibujarLogo(g,70,70,1);
+  g.fillStyle='#111';g.font='10px Arial';g.fillText('FACTURA DE COTIZACIÓN',70,132);
+  g.textAlign='right';g.font='bold 13px Arial';g.fillText('PITCOLL INDUSTRIAS',750,76);
+  g.font='10px Arial';g.fillStyle='#555';
+  ['Cl. 28 Sur #4104, Santa Rita','Bogotá, Colombia','WhatsApp: 315 758 5173','pitcoll.industrias@gmail.com'].forEach((t,k)=>g.fillText(t,750,98+k*16));
+  g.textAlign='left';g.fillStyle='#111';
+  g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(70,170);g.lineTo(750,170);g.stroke();
+  g.font='bold 11px Arial';g.fillText('DATOS DEL CLIENTE',70,205);
+  g.font='11px Arial';g.fillStyle='#444';
+  ['Dirección: ____________________________','Teléfono: _____________________________','Mail: _________________________________','NIT / C.C.: ___________________________'].forEach((t,k)=>g.fillText(t,70,230+k*21));
+  const fecha=document.getElementById('fac-fecha').textContent||'',ciudad=document.getElementById('fac-ciudad').textContent||'';
+  g.textAlign='right';g.font='10px Arial';g.fillStyle='#111';
+  g.fillText(document.getElementById('fac-num').textContent,750,230);
+  g.fillText('FECHA: '+fecha,750,252);
+  g.fillText('VENCIMIENTO: 8 días',750,274);
+  g.fillText('CIUDAD: '+ciudad,750,296);
+  g.textAlign='left';g.fillStyle='#111';
+  let y=350;
+  g.fillStyle='#222';g.fillRect(70,y-26,680,30);g.fillStyle='#fff';g.font='bold 11px Arial';
+  g.fillText('CONCEPTO',85,y-6);g.textAlign='center';g.fillText('CANTIDAD',470,y-6);g.fillText('PRECIO',580,y-6);g.textAlign='right';g.fillText('TOTAL',735,y-6);g.textAlign='left';
+  g.fillStyle='#111';g.font='11px Arial';y+=12;
   items.forEach(it=>{
-   g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();
-   let nombre=it.nombre+' REF: '+it.ref;while(g.measureText(nombre).width>540&&nombre.length>10)nombre=nombre.slice(0,-2)+'…';
-   g.fillText(nombre,55,y+20);g.textAlign='right';g.fillText(money(num(it.precio)),760,y+20);g.fillText(String(it.cant),845,y+20);g.fillText(money(num(it.precio)*num(it.cant)),955,y+20);g.textAlign='left';y+=40;
+   g.beginPath();g.moveTo(70,y+8);g.lineTo(750,y+8);g.strokeStyle='#ddd';g.lineWidth=1;g.stroke();
+   let nombre=it.nombre+' REF: '+it.ref;while(g.measureText(nombre).width>360&&nombre.length>10)nombre=nombre.slice(0,-2)+'…';
+   g.fillText(nombre,85,y+28);g.textAlign='center';g.fillText(String(it.cant),470,y+28);g.fillText(money(num(it.precio)),580,y+28);g.textAlign='right';g.fillText(money(num(it.precio)*num(it.cant)),735,y+28);g.textAlign='left';y+=44;
   });
-  g.beginPath();g.moveTo(40,y);g.lineTo(960,y);g.stroke();y+=30;
-  const sub=totales();
-  g.font='bold 13px Arial';g.fillText('Subtotal',640,y);g.textAlign='right';g.fillText(money(sub),955,y);g.textAlign='left';y+=28;
-  g.font='12px Arial';g.fillText('Envío',640,y);g.fillText('Por confirmar según ciudad y condiciones de entrega',700,y,255);y+=28;
-  g.font='bold 16px Arial';g.fillText('Total',640,y);g.textAlign='right';g.fillText(money(sub),955,y);g.textAlign='left';y+=40;
-  g.font='11px Arial';g.fillStyle='#555';
-  g.fillText('Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega.',40,y+10,920);
-  g.fillText('Cotización válida por 8 días.',40,y+28);
-  g.fillStyle='#111';g.fillRect(40,H-44,920,2);g.font='bold 10px Arial';
-  g.fillText('PITCOLL INDUSTRIAS · Equipos industriales para restaurantes · Bogotá, Colombia',40,H-22,920);
+  g.beginPath();g.moveTo(70,y+8);g.lineTo(750,y+8);g.strokeStyle='#111';g.lineWidth=2;g.stroke();
+  const total=totales(),base=total/1.19,iva=total-base;
+  y+=36;
+  g.fillStyle='#dfe3e6';g.fillRect(420,y-24,330,110);
+  g.fillStyle='#111';g.font='11px Arial';g.textAlign='right';
+  g.fillText('Subtotal sin IVA',730,y);g.fillText(money(base),740,y);y+=24;
+  g.fillText('IVA 19%',730,y);g.fillText(money(iva),740,y);y+=24;
+  g.font='bold 13px Arial';g.fillText('Total',700,y);g.fillText(money(total),740,y);
+  g.textAlign='left';g.font='11px Arial';g.fillStyle='#555';
+  g.fillText('Forma de pago: Transferencia',70,y+30);
+  g.fillText('Número de cuenta: ____________________',70,y+50);
+  g.fillText('Concepto: número de factura',70,y+70);
+  g.fillStyle='#111';g.font='bold 20px Arial';g.textAlign='center';
+  g.fillText('P I T C O L L',W/2,H-80);
+  g.font='9px Arial';g.fillStyle='#777';g.fillText('Equipos industriales para restaurantes · Bogotá, Colombia',W/2,H-58);
+  g.textAlign='left';
   return c;
  }
  function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(b=>res(b),type,q));}
@@ -1590,4 +1616,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:39:28.1178158-05:00 -->
+<!-- build 2026-12-06T13:40:49.1556212-05:00 -->
