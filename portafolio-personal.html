@@ -1348,7 +1348,9 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
   const mb=document.createElement('button');mb.textContent=(nombres[c]||c)+' ('+items.length+')';
   mb.addEventListener('click',()=>{verProductos('',c);activar(menuBtns[1]);mostrarVista('maq');});
   catsLista.appendChild(mb);
- });`n`nverProductos();
+ });
+
+verProductos();
 
  const ULT=['PITCOLL-33','PITCOLL-34','PITCOLL-35'];
 
@@ -1560,4 +1562,4 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
 
 
 
-<!-- build 2026-12-06T13:54:02.8065359-05:00 -->
+<!-- build 2026-12-06T13:56:42.6843312-05:00 -->
