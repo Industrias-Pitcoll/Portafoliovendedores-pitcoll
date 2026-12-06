@@ -477,7 +477,6 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <label>Cotización guardada<select id='cf-select'></select></label>
 <label>Dirección<input id='cf-dir' placeholder='Dirección del cliente'></label>
 <label>Teléfono<input id='cf-tel' placeholder='Teléfono'></label>
-<label>Mail<input id='cf-mail' placeholder='Correo electrónico'></label>
 <label>NIT / C.C.<input id='cf-nit' placeholder='NIT o cédula'></label>
 <button id='cf-generar'>GENERAR FACTURA</button>
 </div>
@@ -1511,7 +1510,7 @@ verProductos();
  document.getElementById('cf-generar').addEventListener('click',()=>{
   const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
   items=q.items.map(x=>({...x,ref:String(x.ref||'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:\s*PITCOLL-\d+/,'')}));
-  window.__cli={dir:document.getElementById('cf-dir').value,tel:document.getElementById('cf-tel').value,mail:document.getElementById('cf-mail').value,nit:document.getElementById('cf-nit').value};
+  window.__cli={dir:document.getElementById('cf-dir').value,tel:document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value};
   document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+new Date().toLocaleDateString('es-CO');
   document.getElementById('fac-fecha').textContent=new Date().toLocaleDateString('es-CO');
   document.getElementById('fac-ciudad').textContent=q.ciudad||'Bogotá';
@@ -1555,7 +1554,7 @@ verProductos();
   g.font='bold 12px Arial';g.fillText('DATOS DEL CLIENTE',66,198);
   g.font='12px Arial';g.fillStyle='#333';
   const cli=window.__cli||{};
-  ['Dirección: '+(cli.dir||'_______________________________'),'Teléfono: '+(cli.tel||'_______________________________'),'Mail: '+(cli.mail||'_______________________________'),'NIT / C.C.: '+(cli.nit||'_______________________________')].forEach((t,k)=>g.fillText(t,66,222+k*18));
+  ['Dirección: '+(cli.dir||'_______________________________'),'Teléfono: '+(cli.tel||'_______________________________'),'NIT / C.C.: '+(cli.nit||'_______________________________')].forEach((t,k)=>g.fillText(t,66,222+k*18));
   g.textAlign='right';g.font='13px Arial';g.fillStyle='#111';
   g.fillText(document.getElementById('fac-num').textContent,754,222);
   g.fillText('FECHA: '+(document.getElementById('fac-fecha').textContent||''),754,240);
