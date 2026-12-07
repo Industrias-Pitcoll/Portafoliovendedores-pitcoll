@@ -420,6 +420,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 #menu-factura{background:#fff;color:#111;border-color:#fff}
 #factura-view .fac-enc,#factura-view .fac-datos,#factura-view .fac-tabla,#factura-view .fac-tot,#factura-view .fac-nota{display:none}
 .borrar-todo{width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:8px;padding:8px;font-size:10px;font-weight:700;cursor:pointer;margin-bottom:8px}.borrar-todo:hover{background:#fff;color:#111}
+.cf-del{grid-column:1/-1;display:flex;gap:10px}.cf-del button{flex:1;border:1px solid #111;background:#fff;color:#111;padding:9px;cursor:pointer;font-size:10px;font-weight:700}.cf-del button:hover{background:#111;color:#fff}
 </style></head><body>
 
 <header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
@@ -479,6 +480,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <label>Teléfono<input id='cf-tel' placeholder='Teléfono'></label>
 <label>NIT / C.C.<input id='cf-nit' placeholder='NIT o cédula'></label>
 <button id='cf-generar'>GENERAR FACTURA</button>
+<div class='cf-del'><button id='cf-borrar'>BORRAR COTIZACIÓN SELECCIONADA</button><button id='cf-borrar-todo'>BORRAR TODAS</button></div>
 </div>
 </section>
 <section class='cat-section vista activa'>
@@ -1501,11 +1503,20 @@ verProductos();
  document.getElementById('cot-ver').addEventListener('click',()=>{small.classList.remove('activo');openView();});
  const KEY2='pitcoll_cotizaciones_guardadas';
  const guardadas=()=>{try{return JSON.parse(localStorage.getItem(KEY2)||'[]')}catch(e){return []}};
- function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Cotización '+(i+1)+' · '+q.items.length+' productos · '+money(q.total||0);sel.appendChild(o);});}
+ function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;const n=q.items.reduce((a,x)=>a+(parseInt(x.cant)||1),0);o.textContent='Cotización '+(i+1)+' · '+n+' producto'+(n===1?'':'s')+' · '+money(q.total||0)+' · '+q.items.map(x=>x.nombre).join(', ').slice(0,60);sel.appendChild(o);});}
  document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');});
  document.getElementById('cv-crear-fac').addEventListener('click',()=>{
   const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO')});localStorage.setItem(KEY2,JSON.stringify(g));
-  view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');const sel=document.getElementById('cf-select');sel.value=String(g.length-1);document.getElementById('cf-generar').click();
+  view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');const sel=document.getElementById('cf-select');sel.value=String(g.length-1);
+ });
+ document.getElementById('cf-borrar').addEventListener('click',()=>{
+  const sel=document.getElementById('cf-select'),g=guardadas(),idx=parseInt(sel.value)||0;
+  if(!g.length)return;if(!confirm('¿Borrar la cotización seleccionada?'))return;
+  g.splice(idx,1);localStorage.setItem(KEY2,JSON.stringify(g));poblarSelect();alert('Cotización borrada.');
+ });
+ document.getElementById('cf-borrar-todo').addEventListener('click',()=>{
+  if(!guardadas().length)return;if(!confirm('¿Borrar todas las cotizaciones guardadas?'))return;
+  localStorage.removeItem(KEY2);poblarSelect();alert('Cotizaciones borradas.');
  });
  document.getElementById('cf-generar').addEventListener('click',()=>{
   const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
