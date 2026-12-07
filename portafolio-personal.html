@@ -1211,6 +1211,7 @@ if(logBtn)logBtn.addEventListener('click',()=>{const abierto=logBox.classList.to
 <script>
 
 const BASE='https://pitcoll-asesor-ia.onrender.com';
+ fetch(BASE).catch(()=>{});
 
 const API=BASE+'/ask', SID_KEY='pitcoll_asesor_sid';
 
@@ -1258,7 +1259,7 @@ let tAuto=null;
 
 async function abrirChat(){clearTimeout(tAuto);splash.classList.remove('visible');cpanel.classList.add('abierto');cerrarHist();await asegurarSesion();if(sid&&!historialCargado){await cargarHistorial(sid);historialCargado=true;}setTimeout(()=>cinp.focus(),360);}
 
-cbtn.addEventListener('click',()=>{splash.classList.add('visible');clearTimeout(tAuto);tAuto=setTimeout(abrirChat,1250);});
+cbtn.addEventListener('click',()=>{splash.classList.add('visible');clearTimeout(tAuto);tAuto=setTimeout(abrirChat,650);});
 
 cerrar.addEventListener('click',()=>{cpanel.classList.remove('abierto');});
 
@@ -1404,7 +1405,7 @@ document.getElementById('chat-hist-btn').addEventListener('click',async()=>{
      maquinaActual=d.nombre+(d.ref?(' ('+d.ref+')'):'');
      const pregunta='Quiero información sobre '+maquinaActual+': disponibilidad, funcionamiento, precio y usos por negocio.';
      document.getElementById('chat-btn').click();
-     setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},1900);
+     setTimeout(async()=>{try{await fetch(BASE+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,maquina:maquinaActual})});}catch(e){}const inp=document.getElementById('chat-input');if(inp){inp.value=pregunta;document.getElementById('chat-form').requestSubmit();}},900);
     });
     cuerpo.appendChild(cp);cuerpo.appendChild(h);cuerpo.appendChild(pr);cuerpo.appendChild(btn);
     const cot=document.createElement('div');cot.className='cotiza cotiza-card';
