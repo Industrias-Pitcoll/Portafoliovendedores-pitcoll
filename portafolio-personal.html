@@ -1114,7 +1114,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <button class='cot-cerrar' title='Cerrar'>×</button>
 <div class='cot-ok'>✓ Producto agregado a cotización</div>
 <div class='cot-item'><img id='cot-img' alt=''><div><strong id='cot-nombre'></strong><div class='precio' id='cot-precio'></div></div><div class='cant'><button id='cot-menos'>-</button><span class='cant-val' id='cot-cant'>1</span><button id='cot-mas'>+</button></div></div>
-<div class='cot-total'>Total: $<span id='cot-total'>0</span></div>
+<div class='cot-total'>Total: <span id='cot-total'>0</span></div>
 <div class='cot-actions'><button id='cot-ver'>VER COTIZACIÓN</button><button id='cot-seguir' class='sec'>SEGUIR COTIZANDO</button></div>
 </div></div>
 <div id='cot-view'><div class='cv-box'><button class='cv-cerrar'>×</button>
@@ -1581,12 +1581,11 @@ verProductos();
    g.fillText(nombre,80,y+26);g.textAlign='center';g.fillText(String(it.cant),470,y+26);g.fillText(money(num(it.precio)),575,y+26);g.textAlign='right';g.fillText(money(num(it.precio)*num(it.cant)),740,y+26);g.textAlign='left';y+=40;
   });
   g.beginPath();g.moveTo(66,y+8);g.lineTo(754,y+8);g.strokeStyle='#111';g.lineWidth=2;g.stroke();
-  const total=totales(),base=total/1.19,iva=total-base;
+  const total=totales();
   y+=34;
-  g.fillStyle='#e4e7e9';g.fillRect(430,y-20,324,96);
-  g.fillStyle='#111';g.font='12px Arial';g.textAlign='left';g.fillText('Subtotal sin IVA',446,y);g.textAlign='right';g.fillText(money(base),740,y);y+=24;
-  g.textAlign='left';g.fillText('IVA 19%',446,y);g.textAlign='right';g.fillText(money(iva),740,y);y+=24;
-  g.font='bold 14px Arial';g.textAlign='left';g.fillText('Total',446,y);g.textAlign='right';g.fillText(money(total),740,y);
+  g.fillStyle='#e4e7e9';g.fillRect(430,y-20,324,72);
+  g.fillStyle='#111';g.font='12px Arial';g.textAlign='left';g.fillText('Subtotal',446,y);g.textAlign='right';g.fillText(money(total),740,y);y+=24;
+    g.font='bold 14px Arial';g.textAlign='left';g.fillText('Total',446,y);g.textAlign='right';g.fillText(money(total),740,y);
   g.textAlign='left';
   g.fillStyle='#111';g.font='bold 24px Arial';g.textAlign='center';g.fillText('P I T C O L L',W/2,H-78);
   g.font='12px Arial';g.fillStyle='#666';g.fillText('Equipos industriales para restaurantes · Bogotá, Colombia',W/2,H-56);
