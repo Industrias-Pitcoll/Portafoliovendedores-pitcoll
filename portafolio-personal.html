@@ -1758,7 +1758,12 @@ verProductos();
 <script>
 (function(){
  if(new URLSearchParams(location.search).has('test')){const a=document.getElementById('wa-flotante');if(a)a.href='https://wa.me/573336403814';}
- window.trackPitcoll=function(ev,detail){try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||''}),keepalive:true}).catch(()=>{});}catch(e){}};
+ const TRACK_WEBHOOK='https://webhook.site/dd2b6221-4269-44b5-a28c-a9f252c1900a';
+ window.trackPitcoll=function(ev,detail){
+  const datos=JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||'',ts:new Date().toISOString()});
+  try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:datos,keepalive:true}).catch(()=>{});}catch(e){}
+  try{fetch(TRACK_WEBHOOK,{method:'POST',mode:'no-cors',body:datos,keepalive:true}).catch(()=>{});}catch(e){}
+ };
  if(sessionStorage.getItem('pitcoll_acceso')==='ok'){document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','sesion activa');}
  const ok=()=>{sessionStorage.setItem('pitcoll_acceso','ok');document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','clave correcta');};
  document.getElementById('ac-ok').addEventListener('click',()=>{const v=document.getElementById('ac-pin').value;if(v==='Pit75')ok();else{document.getElementById('ac-err').textContent='Clave incorrecta';trackPitcoll('pin_fallido','clave incorrecta');}});
