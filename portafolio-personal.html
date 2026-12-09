@@ -1151,7 +1151,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <p id='we-maquina'></p>
 <div id='we-lista'></div>
 <label class='we-otra'>Otra pregunta<input id='we-otra' placeholder='Escriba otra pregunta'></label>
-<div class='we-acc'><button id='we-enviar'>ENVIAR POR WHATSAPP</button><button id='we-cancelar'>CANCELAR</button></div>
+<div class='we-acc'><button id='we-enviar'>ENVIAR A KEVIN</button><button id='we-cancelar'>CANCELAR</button></div>
 </div></div>
 <div id='cli-survey'><div class='cs-box'>
 <h3>Datos detectados en el chat</h3>
@@ -1693,7 +1693,7 @@ verProductos();
     const otra=document.getElementById('we-otra').value.trim();
     if(!sel.length&&!otra){alert('Seleccione al menos una pregunta.');return;}
     const nom=document.getElementById('we-maquina').textContent;
-    let t='PITCOLL — PREGUNTAS SOBRE '+nom+'\nViene directo del portafolio privado PITCOLL.\n\n';
+    let t='Kevin, viene directo del portafolio privado PITCOLL.\n\nPreguntas sobre '+nom+'\n\n';
     sel.forEach((q,i)=>{t+=(i+1)+'. '+q+'\n';});
     if(otra)t+='\nOtra pregunta: '+otra+'\n';
     const ven=document.getElementById('cv-vendedor')?.value||'';
