@@ -421,6 +421,16 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 #factura-view .fac-enc,#factura-view .fac-datos,#factura-view .fac-tabla,#factura-view .fac-tot,#factura-view .fac-nota{display:none}
 .borrar-todo{width:100%;border:1px solid #111;background:#111;color:#fff;border-radius:8px;padding:8px;font-size:10px;font-weight:700;cursor:pointer;margin-bottom:8px}.borrar-todo:hover{background:#fff;color:#111}
 .cf-del{grid-column:1/-1;display:flex;gap:10px}.cf-del button{flex:1;border:1px solid #111;background:#fff;color:#111;padding:9px;cursor:pointer;font-size:10px;font-weight:700}.cf-del button:hover{background:#111;color:#fff}
+
+#cli-survey{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9700;align-items:center;justify-content:center;padding:20px}
+#cli-survey.activo{display:flex}
+#cli-survey .cs-box{background:#fff;border:3px solid #000;border-radius:12px;width:min(460px,96vw);padding:18px}
+#cli-survey h3{font-size:14px;margin:0 0 6px;color:#111}
+#cli-survey p{font-size:11px;color:#666;margin:0 0 12px}
+#cli-survey label{display:flex;flex-direction:column;font-size:11px;color:#444;gap:4px;margin-bottom:8px}
+#cli-survey input{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:12px}
+.cs-acc{display:flex;gap:8px;margin-top:10px}.cs-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-size:10px;font-weight:700}
+#cs-confirmar{background:#111;color:#fff}#cs-omitir{background:#fff;color:#111}
 </style></head><body>
 
 <header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
@@ -1110,6 +1120,16 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 </footer>
 
 
+
+<div id='cli-survey'><div class='cs-box'>
+<h3>Datos detectados en el chat</h3>
+<p>Confirme o corrija la información del cliente antes de emitir la factura.</p>
+<label>Nombre<input id='cs-nombre' placeholder='Nombre del cliente'></label>
+<label>Dirección<input id='cs-dir' placeholder='Dirección'></label>
+<label>Teléfono<input id='cs-tel' placeholder='Teléfono'></label>
+<label>NIT / C.C.<input id='cs-nit' placeholder='NIT o cédula'></label>
+<div class='cs-acc'><button id='cs-confirmar'>CONFIRMAR Y GENERAR</button><button id='cs-omitir'>OMITIR</button></div>
+</div></div>
 <div id='cot-modal'><div class='cot-box'>
 <button class='cot-cerrar' title='Cerrar'>×</button>
 <div class='cot-ok'>✓ Producto agregado a cotización</div>
@@ -1507,7 +1527,7 @@ verProductos();
  function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;const n=q.items.reduce((a,x)=>a+(parseInt(x.cant)||1),0);o.textContent='Cotización '+(i+1)+' · '+n+' producto'+(n===1?'':'s')+' · '+money(q.total||0)+' · '+q.items.map(x=>x.nombre).join(', ').slice(0,60);sel.appendChild(o);});}
  document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');});
  document.getElementById('cv-crear-fac').addEventListener('click',()=>{
-  const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO')});localStorage.setItem(KEY2,JSON.stringify(g));
+  const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO'),sid:sid,maquina:maquinaActual});localStorage.setItem(KEY2,JSON.stringify(g));
   view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');const sel=document.getElementById('cf-select');sel.value=String(g.length-1);
  });
  document.getElementById('cf-borrar').addEventListener('click',()=>{
@@ -1519,16 +1539,41 @@ verProductos();
   if(!guardadas().length)return;if(!confirm('¿Borrar todas las cotizaciones guardadas?'))return;
   localStorage.removeItem(KEY2);poblarSelect();alert('Cotizaciones borradas.');
  });
- document.getElementById('cf-generar').addEventListener('click',()=>{
-  const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
-  items=q.items.map(x=>({...x,ref:String(x.ref||'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:\s*PITCOLL-\d+/,'')}));
-  window.__cli={dir:document.getElementById('cf-dir').value,tel:document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value};
-  document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+new Date().toLocaleDateString('es-CO');
-  document.getElementById('fac-fecha').textContent=new Date().toLocaleDateString('es-CO');
-  document.getElementById('fac-ciudad').textContent=q.ciudad||'Bogotá';
-  document.getElementById('cv-ciudad').value=q.ciudad||'Bogotá';
-  const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='display:block;width:100%;max-width:700px;height:auto;border:1px solid #ddd';box.appendChild(im);
-  document.getElementById('factura-view').classList.add('activo');
+ async function detectarCliente(q){
+  if(!q||!q.sid)return null;
+  try{
+   const h=await fetch(BASE+'/history?id='+encodeURIComponent(q.sid)).then(r=>r.json());
+   const txt=(h.messages||[]).filter(m=>m.role==='user').map(m=>m.text).join(' ');
+   const d={};
+   const nom=txt.match(/(?:me llamo|mi nombre es|nombre[:\s]+)([A-Za-zÁÉÍÓÚÑáéíóúñ ]{3,40})/i);if(nom)d.nombre=nom[1].trim();
+   const tel=txt.match(/(3\d{2}[\s-]?\d{3}[\s-]?\d{4}|\d{10})/);if(tel)d.tel=tel[0];
+   const mail=txt.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);if(mail)d.mail=mail[0];
+   const dir=txt.match(/(?:direcci[oó]n|direccion)[:\s]+([^\n,.]{5,60})/i);if(dir)d.dir=dir[1].trim();
+   const nit=txt.match(/(?:nit|c[ée]dula|c\.c\.?)[:\s]*([\d.-]{6,15})/i);if(nit)d.nit=nit[1];
+   return Object.keys(d).length?d:null;
+  }catch(e){return null;}
+ }
+ function encuesta(d){return new Promise(res=>{
+  const m=document.getElementById('cli-survey');
+  const set=(id,v)=>{const e=document.getElementById(id);e.value=v||'';};
+  set('cs-nombre',d.nombre);set('cs-dir',d.dir);set('cs-tel',d.tel);set('cs-nit',d.nit);
+  m.classList.add('activo');
+  const done=v=>{m.classList.remove('activo');res(v);};
+  document.getElementById('cs-confirmar').onclick=()=>done({nombre:document.getElementById('cs-nombre').value,dir:document.getElementById('cs-dir').value,tel:document.getElementById('cs-tel').value,nit:document.getElementById('cs-nit').value,mail:d.mail});
+  document.getElementById('cs-omitir').onclick=()=>done(null);
+ });}
+ document.getElementById('cf-generar').addEventListener('click',async()=>{
+ const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
+ const detectado=await detectarCliente(q);
+ if(detectado){const conf=await encuesta(detectado);if(conf){window.__cli={nombre:conf.nombre,dir:conf.dir,tel:conf.tel,nit:conf.nit,mail:conf.mail};}else window.__cli=null;}else window.__cli=null;
+ if(!window.__cli)window.__cli={dir:document.getElementById('cf-dir').value,tel:document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value};
+ items=q.items.map(x=>({...x,ref:String(x.ref||'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:\s*PITCOLL-\d+/,'')}));
+ document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+new Date().toLocaleDateString('es-CO');
+ document.getElementById('fac-fecha').textContent=new Date().toLocaleDateString('es-CO');
+ document.getElementById('fac-ciudad').textContent=q.ciudad||'Bogotá';
+ document.getElementById('cv-ciudad').value=q.ciudad||'Bogotá';
+ const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='display:block;width:100%;max-width:700px;height:auto;border:1px solid #ddd';box.appendChild(im);
+ document.getElementById('factura-view').classList.add('activo');
  });
  document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
  document.getElementById('cv-copiar').addEventListener('click',()=>{
@@ -1566,7 +1611,7 @@ verProductos();
   g.font='bold 12px Arial';g.fillText('DATOS DEL CLIENTE',66,198);
   g.font='12px Arial';g.fillStyle='#333';
   const cli=window.__cli||{};
-  ['Dirección: '+(cli.dir||'_______________________________'),'Teléfono: '+(cli.tel||'_______________________________'),'NIT / C.C.: '+(cli.nit||'_______________________________')].forEach((t,k)=>g.fillText(t,66,222+k*18));
+  ['Cliente: '+(cli.nombre||'_______________________________'),'Dirección: '+(cli.dir||'_______________________________'),'Teléfono: '+(cli.tel||'_______________________________'),'NIT / C.C.: '+(cli.nit||'_______________________________')].forEach((t,k)=>g.fillText(t,66,222+k*18));
   g.textAlign='right';g.font='13px Arial';g.fillStyle='#111';
   g.fillText(document.getElementById('fac-num').textContent,754,222);
   g.fillText('FECHA: '+(document.getElementById('fac-fecha').textContent||''),754,240);
