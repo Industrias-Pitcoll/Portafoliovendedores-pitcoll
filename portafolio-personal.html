@@ -1758,7 +1758,7 @@ verProductos();
 <script>
 (function(){
  if(new URLSearchParams(location.search).has('test')){const a=document.getElementById('wa-flotante');if(a)a.href='https://wa.me/573336403814';}
- const TRACK_WEBHOOK='https://webhook.site/1aa5f01e-8b07-4578-ab4c-a2ea158c7249';
+ const TRACK_WEBHOOK='https://webhook.site/b7ab863c-bd26-48d9-8971-7899a55deb4a';
  window.trackPitcoll=function(ev,detail){
   const datos=JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||'',ts:new Date().toISOString()});
   try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:datos,keepalive:true}).catch(()=>{});}catch(e){}
