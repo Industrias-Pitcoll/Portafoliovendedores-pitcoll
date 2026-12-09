@@ -430,6 +430,15 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 #cli-survey label{display:flex;flex-direction:column;font-size:11px;color:#444;gap:4px;margin-bottom:8px}
 #cli-survey input{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:12px}
 .cs-acc{display:flex;gap:8px;margin-top:10px}.cs-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-size:10px;font-weight:700}
+#wa-encuesta{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9700;align-items:center;justify-content:center;padding:20px}#wa-encuesta.activo{display:flex}
+#wa-encuesta .we-box{background:#fff;border:3px solid #000;border-radius:12px;width:min(520px,96vw);padding:18px;position:relative;max-height:90vh;overflow:auto}
+#wa-encuesta h3{font-size:14px;margin:0 0 4px}#wa-encuesta #we-maquina{font-size:11px;color:#555;margin:0 0 12px;word-break:break-word}
+.we-cerrar{position:absolute;right:10px;top:8px;border:none;background:none;font-size:20px;cursor:pointer}
+.we-preg{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#222;padding:7px 0;border-bottom:1px solid #eee;cursor:pointer}
+#we-lista small{color:#666;font-size:11px}.we-otra{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#555;margin-top:12px}
+.we-otra input{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:12px}
+.we-acc{display:flex;gap:8px;margin-top:12px}.we-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-weight:700;font-size:10px}
+#we-enviar{background:#128C7E;color:#fff;border-color:#128C7E}#we-cancelar{background:#fff;color:#111}
 #cs-confirmar{background:#111;color:#fff}#cs-omitir{background:#fff;color:#111}
 
 #acceso{position:fixed;inset:0;background:#0a0a0a;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -1136,6 +1145,14 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 
 
 <div id='acceso'><div class='ac-box'><img src='logo-pitcoll.svg' alt='PITCOLL'><h2>Portafolio para vendedores</h2><p>Ingrese la clave de acceso</p><input id='ac-pin' type='password' placeholder='Clave'><button id='ac-ok'>ENTRAR</button><small id='ac-err'></small></div></div>
+<div id='wa-encuesta'><div class='we-box'>
+<button class='we-cerrar' title='Cerrar'>×</button>
+<h3>Preguntas sobre la máquina</h3>
+<p id='we-maquina'></p>
+<div id='we-lista'></div>
+<label class='we-otra'>Otra pregunta<input id='we-otra' placeholder='Escriba otra pregunta'></label>
+<div class='we-acc'><button id='we-enviar'>ENVIAR POR WHATSAPP</button><button id='we-cancelar'>CANCELAR</button></div>
+</div></div>
 <div id='cli-survey'><div class='cs-box'>
 <h3>Datos detectados en el chat</h3>
 <p>Confirme o corrija la información del cliente antes de emitir la factura.</p>
@@ -1629,13 +1646,66 @@ verProductos();
    t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nEnvío por confirmar.\nWhatsApp '+WA_TXT;
    waAbrir(t);
   });
-  document.getElementById('cot-wa').addEventListener('click',()=>{
-   const a=window.__cotArticle,nom=document.getElementById('cot-nombre').textContent,pre=document.getElementById('cot-precio').textContent;
-   let t='PITCOLL INDUSTRIAS — '+nom+'\nPrecio: '+pre+' (negociable)\n';
-   if(a){const car=[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()).filter(x=>!/m[ií]nimo/i.test(x));if(car.length)t+='\n'+car.join('\n')+'\n';}
-   t+='\nFoto: '+(document.getElementById('cot-img').src||'')+'\nWhatsApp '+WA_TXT;
-   waAbrir(t);
-  });
+   function preguntasLocales(a){
+    const nom=String(document.getElementById('cot-nombre').textContent||'').replace(/\s*·\s*[^·]+$/,'');
+    const ref=a?.querySelector('.ref')?.textContent||'';
+    const car=a?[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()):[];
+    const dim=a?.querySelector('.fc-dim')?.textContent.replace(/\s+/g,' ').trim()||'';
+    const min=a?.dataset.min||'';
+    const p=['¿Qué cambios o reparaciones se le hicieron a '+nom+'?','¿Tiene garantía? ¿Por cuánto tiempo y qué cubre?','¿Cuál es el precio mínimo autorizado para '+ref+'?'];
+    if(dim)p.push('¿Confirma las medidas '+dim+' y cuál es el peso para transporte?');
+    else p.push('¿Cuáles son las medidas exactas (frente, fondo y alto) y el peso de '+nom+'?');
+    const volt=car.find(x=>/110|220|volt/i.test(x));
+    p.push(volt?'¿Trabaja en 110 V o 220 V y qué consume?':'¿Qué voltaje y consumo tiene '+nom+'?');
+    if(min)p.push('¿Sigue vigente el mínimo de '+min+' para '+ref+'?');
+    const uso=car.find(x=>/en cero|totalmente nuevo|perfectas condiciones|usad|revisad/i.test(x));
+    if(uso)p.push('¿Está nueva o usada? ¿Cuánto tiempo de uso y en qué condiciones está?');
+    p.push('¿Hay más unidades disponibles o es una sola?');
+    p.push('¿Incluye accesorios, instalación o transporte?');
+    return p.slice(0,6);
+   }
+   async function abrirEncuestaWA(){
+    const a=window.__cotArticle;
+    const nom=String(document.getElementById('cot-nombre').textContent||'');
+    const ref=a?.querySelector('.ref')?.textContent||'';
+    const min=a?.dataset.min||'';
+    const car=a?[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()):[];
+    document.getElementById('we-maquina').textContent=nom+(ref?' · '+ref:'');
+    const lista=document.getElementById('we-lista');
+    lista.innerHTML='<small>Generando preguntas para esta máquina...</small>';
+    document.getElementById('wa-encuesta').classList.add('activo');
+    let preguntas=[];
+    try{
+     const j=await fetch(BASE+'/encuesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({maquina:nom,ref:ref,datos:car.join(' | '),minimo:min})}).then(r=>r.json());
+     preguntas=(j.preguntas||[]).filter(x=>x&&String(x).includes('?'));
+    }catch(e){}
+    if(!preguntas.length)preguntas=preguntasLocales(a);
+    lista.innerHTML='';
+    preguntas.forEach((q,i)=>{
+     const l=document.createElement('label');l.className='we-preg';
+     const cb=document.createElement('input');cb.type='checkbox';cb.checked=i<3;cb.value=q;
+     l.appendChild(cb);l.appendChild(document.createTextNode(' '+q));lista.appendChild(l);
+    });
+   }
+   document.getElementById('cot-wa').addEventListener('click',abrirEncuestaWA);
+   document.getElementById('we-enviar').addEventListener('click',()=>{
+    const sel=[...document.querySelectorAll('#we-lista input:checked')].map(x=>x.value);
+    const otra=document.getElementById('we-otra').value.trim();
+    if(!sel.length&&!otra){alert('Seleccione al menos una pregunta.');return;}
+    const nom=document.getElementById('we-maquina').textContent;
+    let t='PITCOLL — PREGUNTAS SOBRE '+nom+'\nViene directo del portafolio privado PITCOLL.\n\n';
+    sel.forEach((q,i)=>{t+=(i+1)+'. '+q+'\n';});
+    if(otra)t+='\nOtra pregunta: '+otra+'\n';
+    const ven=document.getElementById('cv-vendedor')?.value||'';
+    if(ven)t+='\nVendedor: '+ven;
+    t+='\n\nWhatsApp '+WA_TXT;
+    document.getElementById('wa-encuesta').classList.remove('activo');
+    waAbrir(t);
+    trackPitcoll('wa_encuesta',nom);
+   });
+   const cerrarWE=()=>document.getElementById('wa-encuesta').classList.remove('activo');
+   document.getElementById('we-cancelar').addEventListener('click',cerrarWE);
+   document.querySelector('.we-cerrar').addEventListener('click',cerrarWE);
   document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
  document.getElementById('cv-copiar').addEventListener('click',()=>{
   const sub=totales(),city=document.getElementById('cv-ciudad').value,fecha=new Date().toLocaleDateString('es-CO');
