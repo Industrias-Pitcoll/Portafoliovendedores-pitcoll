@@ -1754,10 +1754,24 @@ verProductos();
 </script>
 <script>
 (function(){
- if(sessionStorage.getItem('pitcoll_acceso')==='ok'){document.getElementById('acceso').classList.add('oculto');return;}
- const ok=()=>{sessionStorage.setItem('pitcoll_acceso','ok');document.getElementById('acceso').classList.add('oculto');};
- document.getElementById('ac-ok').addEventListener('click',()=>{const v=document.getElementById('ac-pin').value;if(v==='Pit75')ok();else document.getElementById('ac-err').textContent='Clave incorrecta';});
+ window.trackPitcoll=function(ev,detail){try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||''}),keepalive:true}).catch(()=>{});}catch(e){}};
+ if(sessionStorage.getItem('pitcoll_acceso')==='ok'){document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','sesion activa');}
+ const ok=()=>{sessionStorage.setItem('pitcoll_acceso','ok');document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','clave correcta');};
+ document.getElementById('ac-ok').addEventListener('click',()=>{const v=document.getElementById('ac-pin').value;if(v==='Pit75')ok();else{document.getElementById('ac-err').textContent='Clave incorrecta';trackPitcoll('pin_fallido','clave incorrecta');}});
  document.getElementById('ac-pin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('ac-ok').click();});
+ document.addEventListener('click',e=>{
+  const m=e.target.closest('[id^="menu-"]');if(m){trackPitcoll('menu',m.id);return;}
+  const mas=e.target.closest('.mas');if(mas){trackPitcoll('ficha',mas.closest('.cotiza')?.dataset.ref||'');return;}
+  const ag=e.target.closest('.agregar-cot');if(ag){trackPitcoll('agregar',ag.closest('.cotiza')?.dataset.ref||'');return;}
+  if(e.target.closest('.ver-cot-link')){trackPitcoll('ver_cotizacion','');return;}
+  if(e.target.closest('#cv-crear-fac')){trackPitcoll('guardar_cotizacion','');return;}
+  if(e.target.closest('#cf-generar')){trackPitcoll('generar_factura','');return;}
+  if(e.target.closest('#cv-wa')){trackPitcoll('whatsapp','cotizacion');return;}
+  if(e.target.closest('#cot-wa')){trackPitcoll('whatsapp','ficha');return;}
+  if(e.target.closest('#cf-borrar')){trackPitcoll('borrar','seleccionada');return;}
+  if(e.target.closest('#cf-borrar-todo')){trackPitcoll('borrar','todas');return;}
+ });
+ const ch=document.getElementById('chat-form');if(ch)ch.addEventListener('submit',()=>trackPitcoll('asesor_pregunta',''));
 })();
 </script>
 </body></html>
