@@ -1623,7 +1623,7 @@ verProductos();
    const sub=items.reduce((a,i)=>a+num(i.precio)*(parseInt(i.cant)||1),0),desc=descuentoActual||0;
    let t='PITCOLL INDUSTRIAS — COTIZACIÓN '+con+'\nCliente: '+cli+'\nCiudad: '+city+'\n\n';
    items.forEach(i=>{t+='• '+nomProd(i)+' · Cant. '+i.cant+' · '+money(num(i.precio))+'\n';});
-   t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nVigencia: 8 días. Envío por confirmar.\nWhatsApp 315 758 5173';
+   t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nEnvío por confirmar.\nWhatsApp 315 758 5173';
    waAbrir(t);
   });
   document.getElementById('cot-wa').addEventListener('click',()=>{
