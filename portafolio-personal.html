@@ -1112,7 +1112,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 
 <a href='https://www.instagram.com/pitcoll_/' target='_blank' rel='noopener' title='Instagram'><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.8'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='1' fill='currentColor' stroke='none'/></svg></a>
 
-<a href='https://wa.me/573336403814' target='_blank' rel='noopener' title='WhatsApp'><svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><path d='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 1.6c-.4 1.5.6 3 2.6 4.1 1.7 1 3 1.2 3.6 1.3.6.1 1.1.1 1.5-.1.5-.2 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z'/></svg></a>
+<a id='wa-flotante' href='https://wa.me/573157585173' target='_blank' rel='noopener' title='WhatsApp'><svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><path d='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 1.6c-.4 1.5.6 3 2.6 4.1 1.7 1 3 1.2 3.6 1.3.6.1 1.1.1 1.5-.1.5-.2 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z'/></svg></a>
 
 </div>
 
@@ -1615,7 +1615,9 @@ verProductos();
  document.getElementById('factura-view').classList.add('activo');
  });
  
-  const WA='https://wa.me/573336403814?text=';
+  const ES_PRUEBA=new URLSearchParams(location.search).has('test');
+  const WA='https://wa.me/'+(ES_PRUEBA?'573336403814':'573157585173')+'?text=';
+  const WA_TXT=ES_PRUEBA?'333 640 3814':'315 758 5173';
   function waAbrir(txt){window.open(WA+encodeURIComponent(txt),'_blank','noopener');}
   document.getElementById('cv-wa').addEventListener('click',()=>{
    const con=document.getElementById('cv-consec').value||consecutivo();
@@ -1624,14 +1626,14 @@ verProductos();
    const sub=items.reduce((a,i)=>a+num(i.precio)*(parseInt(i.cant)||1),0),desc=descuentoActual||0;
    let t='PITCOLL INDUSTRIAS — COTIZACIÓN '+con+'\nCliente: '+cli+'\nCiudad: '+city+'\n\n';
    items.forEach(i=>{t+='• '+nomProd(i)+' · Cant. '+i.cant+' · '+money(num(i.precio))+'\n';});
-   t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nEnvío por confirmar.\nWhatsApp 333 640 3814';
+   t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nEnvío por confirmar.\nWhatsApp '+WA_TXT;
    waAbrir(t);
   });
   document.getElementById('cot-wa').addEventListener('click',()=>{
    const a=window.__cotArticle,nom=document.getElementById('cot-nombre').textContent,pre=document.getElementById('cot-precio').textContent;
    let t='PITCOLL INDUSTRIAS — '+nom+'\nPrecio: '+pre+' (negociable, INCLUIDO IVA)\n';
    if(a){const car=[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()).filter(x=>!/m[ií]nimo/i.test(x));if(car.length)t+='\n'+car.join('\n')+'\n';}
-   t+='\nFoto: '+(document.getElementById('cot-img').src||'')+'\nWhatsApp 333 640 3814';
+   t+='\nFoto: '+(document.getElementById('cot-img').src||'')+'\nWhatsApp '+WA_TXT;
    waAbrir(t);
   });
   document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
@@ -1755,6 +1757,7 @@ verProductos();
 </script>
 <script>
 (function(){
+ if(new URLSearchParams(location.search).has('test')){const a=document.getElementById('wa-flotante');if(a)a.href='https://wa.me/573336403814';}
  window.trackPitcoll=function(ev,detail){try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||''}),keepalive:true}).catch(()=>{});}catch(e){}};
  if(sessionStorage.getItem('pitcoll_acceso')==='ok'){document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','sesion activa');}
  const ok=()=>{sessionStorage.setItem('pitcoll_acceso','ok');document.getElementById('acceso').classList.add('oculto');trackPitcoll('entrada','clave correcta');};
