@@ -1692,13 +1692,8 @@ verProductos();
     const sel=[...document.querySelectorAll('#we-lista input:checked')].map(x=>x.value);
     const otra=document.getElementById('we-otra').value.trim();
     if(!sel.length&&!otra){alert('Seleccione al menos una pregunta.');return;}
-    const nom=document.getElementById('we-maquina').textContent;
-    let t='Kevin, viene directo del portafolio privado PITCOLL.\n\nPreguntas sobre '+nom+'\n\n';
-    sel.forEach((q,i)=>{t+=(i+1)+'. '+q+'\n';});
-    if(otra)t+='\nOtra pregunta: '+otra+'\n';
-    const ven=document.getElementById('cv-vendedor')?.value||'';
-    if(ven)t+='\nVendedor: '+ven;
-    t+='\n\nWhatsApp '+WA_TXT;
+    let t=sel.join('\n');
+    if(otra)t+=(t?'\n':'')+otra;
     document.getElementById('wa-encuesta').classList.remove('activo');
     waAbrir(t);
     trackPitcoll('wa_encuesta',nom);
