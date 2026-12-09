@@ -439,6 +439,14 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 .ac-box input{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;margin-bottom:10px}
 .ac-box button{width:100%;border:1px solid #111;background:#111;color:#fff;padding:11px;cursor:pointer;font-weight:700}
 #ac-err{display:block;color:#a00;font-size:11px;margin-top:8px;min-height:14px}
+
+.cv-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0 16px;padding:12px;border:1px solid #ddd;background:#fafafa}
+.cv-datos label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:#555}
+.cv-datos input,.cv-datos select{padding:7px;border:1px solid #bbb;border-radius:5px;font-size:12px}
+.cv-datos .cv-cons{font-weight:700;color:#111}
+#cv-piso{font-size:10px;color:#a00;min-height:13px;display:block}
+#cv-wa,#cot-wa{border:1px solid #128C7E;background:#128C7E;color:#fff;padding:10px;border-radius:6px;cursor:pointer;font-weight:700;font-size:11px}
+#fac-desc-row{color:#a00}
 </style></head><body>
 
 <header><img class='head-logo' src='logo-pitcoll.svg' alt='PITCOLL INDUSTRIAS'><p>portafolio para vendedores</p></header>
@@ -494,6 +502,8 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <p class='nota'>Elija una cotización guardada y complete los datos del cliente.</p>
 <div class='fac-form'>
 <label>Cotización guardada<select id='cf-select'></select></label>
+<label>Cliente<input id='cf-cliente' placeholder='Nombre del cliente'></label>
+<label>Vendedor<input id='cf-vendedor' placeholder='Nombre del vendedor'></label>
 <label>Dirección<input id='cf-dir' placeholder='Dirección del cliente'></label>
 <label>Teléfono<input id='cf-tel' placeholder='Teléfono'></label>
 <label>NIT / C.C.<input id='cf-nit' placeholder='NIT o cédula'></label>
@@ -1144,22 +1154,30 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <div class='cot-ok'>✓ Producto agregado a cotización</div>
 <div class='cot-item'><img id='cot-img' alt=''><div><strong id='cot-nombre'></strong><div class='precio' id='cot-precio'></div></div><div class='cant'><button id='cot-menos'>-</button><span class='cant-val' id='cot-cant'>1</span><button id='cot-mas'>+</button></div></div>
 <div class='cot-total'>Total: <span id='cot-total'>0</span></div>
-<div class='cot-actions'><button id='cot-ver'>VER COTIZACIÓN</button><button id='cot-seguir' class='sec'>SEGUIR COTIZANDO</button></div>
+<div class='cot-actions'><button id='cot-wa' class='sec'>FICHA POR WHATSAPP</button><button id='cot-ver'>VER COTIZACIÓN</button><button id='cot-seguir' class='sec'>SEGUIR COTIZANDO</button></div>
 </div></div>
 <div id='cot-view'><div class='cv-box'><button class='cv-cerrar'>×</button>
 <div class='cv-enc'><div class='cv-logo'>PITCOLL INDUSTRIAS</div><h2>COTIZACIÓN</h2><p>Equipos industriales para restaurantes · Bogotá<br>WhatsApp 315 758 5173 · pitcoll.industrias@gmail.com</p></div>
-<table class='cv-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANTIDAD</th><th>SUBTOTAL</th></tr></thead><tbody id='cv-items'></tbody></table>
+ <div class='cv-datos'>
+ <label>Consecutivo<input id='cv-consec' class='cv-cons' readonly></label>
+ <label>Cliente<input id='cv-cliente' placeholder='Nombre del cliente'></label>
+ <label>Teléfono<input id='cv-tel' placeholder='Teléfono del cliente'></label>
+ <label>Vendedor<input id='cv-vendedor' placeholder='Nombre del vendedor'></label>
+ <label>Estado<select id='cv-estado'><option>Enviada</option><option>Negociando</option><option>Ganada</option><option>Perdida</option></select></label>
+ </div>
+ <table class='cv-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANTIDAD</th><th>SUBTOTAL</th></tr></thead><tbody id='cv-items'></tbody></table>
 
 <div class='cv-totales'><h3>TOTALES DE LA COTIZACIÓN</h3>
 <div class='fila'><strong>Subtotal</strong><span id='cv-sub'>$0</span></div>
 <div class='fila'><strong>Envío</strong><div>El valor del envío no se calcula automáticamente. Un asesor confirmará el costo de transporte según su ciudad, el equipo solicitado y las condiciones de entrega.<br><label>Enviar a <select id='cv-ciudad'><option value="Bogotá">Bogotá</option><option value="Medellín">Medellín</option><option value="Cali">Cali</option><option value="Barranquilla">Barranquilla</option><option value="Cartagena">Cartagena</option><option value="Cúcuta">Cúcuta</option><option value="Bucaramanga">Bucaramanga</option><option value="Pereira">Pereira</option><option value="Manizales">Manizales</option><option value="Armenia">Armenia</option><option value="Ibagué">Ibagué</option><option value="Pasto">Pasto</option><option value="Neiva">Neiva</option><option value="Villavicencio">Villavicencio</option><option value="Valledupar">Valledupar</option><option value="Montería">Montería</option><option value="Sincelejo">Sincelejo</option><option value="Popayán">Popayán</option><option value="Florencia">Florencia</option><option value="Yopal">Yopal</option><option value="Arauca">Arauca</option><option value="San José del Guaviare">San José del Guaviare</option><option value="Leticia">Leticia</option><option value="Mitú">Mitú</option><option value="Puerto Inírida">Puerto Inírida</option><option value="Puerto Carreño">Puerto Carreño</option><option value="Riohacha">Riohacha</option><option value="Maicao">Maicao</option><option value="Uribia">Uribia</option><option value="Soledad">Soledad</option><option value="Malambo">Malambo</option><option value="Barrancabermeja">Barrancabermeja</option><option value="Piedecuesta">Piedecuesta</option><option value="Floridablanca">Floridablanca</option><option value="Girón">Girón</option><option value="Envigado">Envigado</option><option value="Bello">Bello</option><option value="Itagüí">Itagüí</option><option value="Sabaneta">Sabaneta</option><option value="La Estrella">La Estrella</option><option value="Caldas">Caldas</option><option value="Copacabana">Copacabana</option><option value="Palmira">Palmira</option><option value="Jamundí">Jamundí</option><option value="Tuluá">Tuluá</option><option value="Buga">Buga</option><option value="Cartago">Cartago</option><option value="Dosquebradas">Dosquebradas</option><option value="Santa Rosa de Cabal">Santa Rosa de Cabal</option><option value="Chinchiná">Chinchiná</option><option value="La Virginia">La Virginia</option><option value="Rionegro">Rionegro</option><option value="Marinilla">Marinilla</option><option value="Vélez">Vélez</option><option value="Chiquinquirá">Chiquinquirá</option><option value="Duitama">Duitama</option><option value="Paipa">Paipa</option><option value="Sogamoso">Sogamoso</option><option value="Tunja">Tunja</option><option value="Zipaquirá">Zipaquirá</option><option value="Facatativá">Facatativá</option><option value="Madrid">Madrid</option><option value="Funza">Funza</option><option value="La Calera">La Calera</option><option value="Guasca">Guasca</option><option value="Tabio">Tabio</option><option value="Tenjo">Tenjo</option><option value="Soacha">Soacha</option><option value="Girardot">Girardot</option><option value="Zarzal">Zarzal</option><option value="Pitalito">Pitalito</option><option value="Mocoa">Mocoa</option><option value="Puerto Asís">Puerto Asís</option><option value="San Vicente">San Vicente</option><option value="Caucasia">Caucasia</option><option value="Apartadó">Apartadó</option><option value="Turbo">Turbo</option><option value="Carepa">Carepa</option><option value="Chigorodó">Chigorodó</option><option value="Valdivia">Valdivia</option><option value="Santa Bárbara">Santa Bárbara</option><option value="Andes">Andes</option><option value="Jericó">Jericó</option><option value="Támesis">Támesis</option><option value="Retiro">Retiro</option><option value="Guarne">Guarne</option><option value="Cocorná">Cocorná</option></select></label></div></div>
-<div class='fila'><strong>Total</strong><span id='cv-total'>$0</span></div></div>
-<button id='cv-copiar'>VISTA PREDEFINIDA DE FACTURA</button><button id='cv-crear-fac'>CREAR FACTURA</button></div></div>
+ <div class='fila'><strong>Descuento</strong><div><input id='cv-descuento' type='number' min='0' value='0' style='width:110px;padding:5px;border:1px solid #bbb'><small id='cv-piso'></small></div></div>
+ <div class='fila'><strong>Total</strong><span id='cv-total'>$0</span></div></div>
+<button id='cv-wa'>ENVIAR COTIZACIÓN POR WHATSAPP</button><button id='cv-copiar'>VISTA PREDEFINIDA DE FACTURA</button><button id='cv-crear-fac'>CREAR FACTURA</button></div></div>
 <div id='factura-view'><div class='fac-box'><button class='fac-cerrar'>×</button>
 <div class='fac-enc'><div class='fac-logo'>PITCOLL INDUSTRIAS</div><div><h2>FACTURA DE COTIZACIÓN</h2><p id='fac-num'></p></div></div>
 <div class='fac-datos'><div><b>Emisor</b><br>PITCOLL INDUSTRIAS<br>Cl. 28 Sur #4104, Santa Rita<br>Bogotá, Colombia<br>WhatsApp 315 758 5173<br>pitcoll.industrias@gmail.com</div><div><b>Datos de la cotización</b><br><span id='fac-fecha'></span><br>Ciudad: <span id='fac-ciudad'></span><br>Vigencia: 8 días</div></div>
 <table class='fac-tabla'><thead><tr><th>PRODUCTO</th><th>PRECIO</th><th>CANT.</th><th>SUBTOTAL</th></tr></thead><tbody id='fac-items'></tbody></table>
-<div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div><span>Envío</span><div><b>Por confirmar según ciudad y condiciones de entrega</b><br><label>Enviar a <select id='fac-ciudad-select'></select></label></div></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
+<div class='fac-tot'><div><span>Subtotal</span><b id='fac-sub'></b></div><div id='fac-desc-row'><span>Descuento</span><b id='fac-desc'></b></div><div><span>Envío</span><div><b>Por confirmar según ciudad y condiciones de entrega</b><br><label>Enviar a <select id='fac-ciudad-select'></select></label></div></div><div class='gran'><span>Total</span><b id='fac-total'></b></div></div>
 <div class='fac-nota'>Precios en pesos colombianos. El envío se confirma con el asesor según ciudad, equipo y condiciones de entrega. Vigencia 8 días.</div>
 <div id='fac-preview-box'></div>
 <div class='fac-acc'><button id='fac-copiar'>COPIAR FACTURA</button><button id='fac-imprimir'>IMPRIMIR / GUARDAR PDF</button></div></div></div>
@@ -1512,7 +1530,18 @@ verProductos();
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
  const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
  let items=load().map(x=>({...x,ref:String(x.ref||'').replace(/^REF\s*/,'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:?\s*[A-Za-z0-9-]+/,'')}));
- function totales(){let sub=0;items.forEach(i=>sub+=num(i.precio)*(parseInt(i.cant)||1));document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub);return sub;}
+ function minimoItems(){let m=0;items.forEach(i=>m+=(num(i.min)||0)*(parseInt(i.cant)||1));return m;}
+ let descuentoActual=0;
+ function totales(){
+   let sub=0;items.forEach(i=>sub+=num(i.precio)*(parseInt(i.cant)||1));
+   const inp=document.getElementById('cv-descuento'),msg=document.getElementById('cv-piso');
+   let d=parseInt(inp&&inp.value)||0;const maxd=Math.max(0,sub-minimoItems());
+   if(d>maxd){d=maxd;if(inp)inp.value=String(d);if(msg)msg.textContent='No se puede bajar del precio mínimo autorizado. Descuento ajustado.';}
+   else if(msg)msg.textContent='';
+   descuentoActual=d;
+   document.getElementById('cv-sub').textContent=money(sub);document.getElementById('cv-total').textContent=money(sub-d);
+   return sub-d;
+  }
  function render(){const tb=document.getElementById('cv-items');tb.innerHTML='';
   if(!items.length){tb.innerHTML='<tr><td colspan="4" style="padding:24px">No hay productos en la cotización.</td></tr>';totales();return;}
   items.forEach((it,idx)=>{const tr=document.createElement('tr');
@@ -1520,11 +1549,11 @@ verProductos();
    tr.querySelector('.quitar').addEventListener('click',()=>{items.splice(idx,1);save(items);render();});
    tr.querySelector('.menos').addEventListener('click',()=>{if(items[idx].cant>1){items[idx].cant--;save(items);render();}});
    tr.querySelector('.mas').addEventListener('click',()=>{items[idx].cant++;save(items);render();});tb.appendChild(tr);});totales();}
- function openView(){render();view.classList.add('activo');}
+ function openView(){document.getElementById('cv-consec').value=consecutivo();render();view.classList.add('activo');}
  document.addEventListener('click',e=>{const c=e.target.closest('.cotiza');if(!c)return;
   if(e.target.closest('.menos')){const v=c.querySelector('.cant-val');let n=parseInt(v.textContent);if(n>1)v.textContent=n-1;return;}
   if(e.target.closest('.mas-cant')){const v=c.querySelector('.cant-val');v.textContent=(parseInt(v.textContent)||1)+1;return;}
-  if(e.target.closest('.agregar-cot')){const ref=c.dataset.ref.replace(/^REF\s*/,''),cant=parseInt(c.querySelector('.cant-val').textContent)||1;const f=items.find(i=>i.ref===ref);if(f)f.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:ref,precio:c.dataset.precio,img:c.dataset.img,cant});save(items);render();document.getElementById('cot-nombre').textContent=String(c.dataset.nombre).replace(/REF:?\s*[A-Za-z0-9-]+/,'')+' · '+codigo(ref);document.getElementById('cot-precio').textContent=c.dataset.precio;document.getElementById('cot-img').src=c.dataset.img;let tt=0;items.forEach(i=>tt+=num(i.precio)*num(i.cant));document.getElementById('cot-total').textContent=money(tt);small.classList.add('activo');return;}
+  if(e.target.closest('.agregar-cot')){window.__cotArticle=c.closest('article');const ref=c.dataset.ref.replace(/^REF\s*/,''),cant=parseInt(c.querySelector('.cant-val').textContent)||1;const f=items.find(i=>i.ref===ref);if(f)f.cant+=cant;else items.push({nombre:c.dataset.nombre,ref:ref,precio:c.dataset.precio,img:c.dataset.img,cant,min:c.closest('article')?.dataset.min||''});save(items);window.__cotArticle=c.closest('article');render();document.getElementById('cot-nombre').textContent=String(c.dataset.nombre).replace(/REF:?\s*[A-Za-z0-9-]+/,'')+' · '+codigo(ref);document.getElementById('cot-precio').textContent=c.dataset.precio;document.getElementById('cot-img').src=c.dataset.img;let tt=0;items.forEach(i=>tt+=num(i.precio)*num(i.cant));document.getElementById('cot-total').textContent=money(tt);small.classList.add('activo');return;}
   if(e.target.closest('.ver-cot-link')){openView();return;}});
  document.querySelector('.cot-cerrar').addEventListener('click',()=>small.classList.remove('activo'));
  document.getElementById('cot-seguir').addEventListener('click',()=>small.classList.remove('activo'));
@@ -1532,11 +1561,13 @@ verProductos();
  document.getElementById('cot-mas').addEventListener('click',()=>{const e=document.getElementById('cot-cant');e.textContent=(parseInt(e.textContent)||1)+1;});
  document.getElementById('cot-ver').addEventListener('click',()=>{small.classList.remove('activo');openView();});
  const KEY2='pitcoll_cotizaciones_guardadas';
+ const KEY3='pitcoll_cot_consecutivo';
+ const consecutivo=()=>'C-'+String(parseInt(localStorage.getItem(KEY3)||'1')).padStart(4,'0');
  const guardadas=()=>{try{return JSON.parse(localStorage.getItem(KEY2)||'[]')}catch(e){return []}};
- function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;const n=q.items.reduce((a,x)=>a+(parseInt(x.cant)||1),0);o.textContent='Cotización '+(i+1)+' · '+n+' producto'+(n===1?'':'s')+' · '+money(q.total||0)+' · '+q.items.map(x=>x.nombre).join(', ').slice(0,60);sel.appendChild(o);});}
+ function poblarSelect(){const sel=document.getElementById('cf-select'),g=guardadas();sel.innerHTML='';g.forEach((q,i)=>{const o=document.createElement('option');o.value=i;const n=q.items.reduce((a,x)=>a+(parseInt(x.cant)||1),0);o.textContent=(q.consec||consecutivo())+' · '+n+' producto'+(n===1?'':'s')+' · '+money(q.total||0)+' · '+q.items.map(x=>x.nombre).join(', ').slice(0,60);sel.appendChild(o);});}
  document.getElementById('menu-factura').addEventListener('click',()=>{poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');});
  document.getElementById('cv-crear-fac').addEventListener('click',()=>{
-  const g=guardadas();g.push({items:JSON.parse(JSON.stringify(items)),total:totales(),ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO'),sid:sid,maquina:maquinaActual});localStorage.setItem(KEY2,JSON.stringify(g));
+  const g=guardadas(),con=consecutivo();g.push({consec:con,items:JSON.parse(JSON.stringify(items)),total:totales(),descuento:parseInt(document.getElementById('cv-descuento').value)||0,cliente:document.getElementById('cv-cliente').value,tel:document.getElementById('cv-tel').value,vendedor:document.getElementById('cv-vendedor').value,estado:document.getElementById('cv-estado').value,ciudad:document.getElementById('cv-ciudad').value,fecha:new Date().toLocaleDateString('es-CO'),sid:sid,maquina:maquinaActual});localStorage.setItem(KEY2,JSON.stringify(g));localStorage.setItem(KEY3,String(parseInt(localStorage.getItem(KEY3)||'1')+1));
   view.classList.remove('activo');poblarSelect();document.querySelector('.cat-section').classList.remove('activa');document.querySelector('.prod-section').classList.remove('activa');document.getElementById('ultimas-view').classList.remove('activa');document.getElementById('crear-factura-view').classList.add('activa');const sel=document.getElementById('cf-select');sel.value=String(g.length-1);
  });
  document.getElementById('cf-borrar').addEventListener('click',()=>{
@@ -1545,8 +1576,8 @@ verProductos();
   g.splice(idx,1);localStorage.setItem(KEY2,JSON.stringify(g));poblarSelect();alert('Cotización borrada.');
  });
  document.getElementById('cf-borrar-todo').addEventListener('click',()=>{
-  if(!guardadas().length)return;if(!confirm('¿Borrar todas las cotizaciones guardadas?'))return;
-  localStorage.removeItem(KEY2);poblarSelect();alert('Cotizaciones borradas.');
+  if(!guardadas().length)return;if(!confirm('¿Borrar todas las cotizaciones guardadas? El consecutivo volverá a C-0001.'))return;
+  localStorage.removeItem(KEY2);localStorage.removeItem(KEY3);poblarSelect();alert('Cotizaciones borradas. Consecutivo reiniciado en C-0001.');
  });
  async function detectarCliente(q){
   if(!q||!q.sid)return null;
@@ -1573,21 +1604,45 @@ verProductos();
  });}
  document.getElementById('cf-generar').addEventListener('click',async()=>{
  const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
+ document.getElementById('cv-descuento').value=String(q.descuento||0);descuentoActual=q.descuento||0;
  const detectado=await detectarCliente(q);
  if(detectado){const conf=await encuesta(detectado);if(conf){window.__cli={nombre:conf.nombre,dir:conf.dir,tel:conf.tel,nit:conf.nit,mail:conf.mail};}else window.__cli=null;}else window.__cli=null;
- if(!window.__cli)window.__cli={dir:document.getElementById('cf-dir').value,tel:document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value};
+ if(!window.__cli)window.__cli={nombre:q.cliente||document.getElementById('cf-cliente').value,dir:document.getElementById('cf-dir').value,tel:q.tel||document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value,vendedor:q.vendedor||document.getElementById('cf-vendedor').value};
  items=q.items.map(x=>({...x,ref:String(x.ref||'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:\s*PITCOLL-\d+/,'')}));
- document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+new Date().toLocaleDateString('es-CO');
+ document.getElementById('fac-num').textContent='No. '+(q.consec||consecutivo())+' · '+new Date().toLocaleDateString('es-CO');
+ document.getElementById('fac-desc-row').style.display=(q.descuento||0)?'flex':'none';document.getElementById('fac-desc').textContent=(q.descuento||0)?'-'+money(q.descuento):'';
  document.getElementById('fac-fecha').textContent=new Date().toLocaleDateString('es-CO');
  document.getElementById('fac-ciudad').textContent=q.ciudad||'Bogotá';
  document.getElementById('cv-ciudad').value=q.ciudad||'Bogotá';
  const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='display:block;width:100%;max-width:700px;height:auto;border:1px solid #ddd';box.appendChild(im);
  document.getElementById('factura-view').classList.add('activo');
  });
- document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
+ 
+  const WA='https://wa.me/573157585173?text=';
+  function waAbrir(txt){window.open(WA+encodeURIComponent(txt),'_blank','noopener');}
+  document.getElementById('cv-wa').addEventListener('click',()=>{
+   const con=document.getElementById('cv-consec').value||consecutivo();
+   const cli=document.getElementById('cv-cliente').value||'Cliente';
+   const city=document.getElementById('cv-ciudad').value;
+   const sub=items.reduce((a,i)=>a+num(i.precio)*(parseInt(i.cant)||1),0),desc=descuentoActual||0;
+   let t='PITCOLL INDUSTRIAS — COTIZACIÓN '+con+'\nCliente: '+cli+'\nCiudad: '+city+'\n\n';
+   items.forEach(i=>{t+='• '+nomProd(i)+' · Cant. '+i.cant+' · '+money(num(i.precio))+'\n';});
+   t+='\nSubtotal: '+money(sub)+(desc?'\nDescuento: -'+money(desc):'')+'\nTotal: '+money(sub-desc)+'\n\nVigencia: 8 días. Envío por confirmar.\nWhatsApp 315 758 5173';
+   waAbrir(t);
+  });
+  document.getElementById('cot-wa').addEventListener('click',()=>{
+   const a=window.__cotArticle,nom=document.getElementById('cot-nombre').textContent,pre=document.getElementById('cot-precio').textContent;
+   let t='PITCOLL INDUSTRIAS — '+nom+'\nPrecio: '+pre+' (negociable, INCLUIDO IVA)\n';
+   if(a){const car=[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()).filter(x=>!/m[ií]nimo/i.test(x));if(car.length)t+='\n'+car.join('\n')+'\n';}
+   t+='\nFoto: '+(document.getElementById('cot-img').src||'')+'\nWhatsApp 315 758 5173';
+   waAbrir(t);
+  });
+  document.querySelector('.cv-cerrar').addEventListener('click',()=>view.classList.remove('activo'));
  document.getElementById('cv-copiar').addEventListener('click',()=>{
   const sub=totales(),city=document.getElementById('cv-ciudad').value,fecha=new Date().toLocaleDateString('es-CO');
-  document.getElementById('fac-num').textContent='No. '+String(Date.now()).slice(-6)+' · '+fecha;document.getElementById('fac-fecha').textContent=fecha;document.getElementById('fac-ciudad').textContent=city;
+  window.__cli={nombre:document.getElementById('cv-cliente').value,tel:document.getElementById('cv-tel').value,dir:document.getElementById('cf-dir').value,nit:document.getElementById('cf-nit').value,vendedor:document.getElementById('cv-vendedor').value};
+  document.getElementById('fac-num').textContent='No. '+consecutivo()+' · '+fecha;
+  document.getElementById('fac-desc-row').style.display=descuentoActual?'flex':'none';document.getElementById('fac-desc').textContent=descuentoActual?'-'+money(descuentoActual):'';document.getElementById('fac-fecha').textContent=fecha;document.getElementById('fac-ciudad').textContent=city;
   const fb=document.getElementById('fac-items');fb.innerHTML='';items.forEach(i=>{const tr=document.createElement('tr');tr.innerHTML='<td class="prod">'+nomProd(i)+'</td><td>'+money(num(i.precio))+'</td><td>'+i.cant+'</td><td>'+money(num(i.precio)*num(i.cant))+'</td>';fb.appendChild(tr);});
   document.getElementById('fac-sub').textContent=money(sub);document.getElementById('fac-total').textContent=money(sub);const c=dibujarFactura(),box=document.getElementById('fac-preview-box');box.innerHTML='';const im=document.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='display:block;width:100%;max-width:700px;height:auto;border:1px solid #ddd';box.appendChild(im);fac.classList.add('activo');});
  document.querySelector('.fac-cerrar').addEventListener('click',()=>fac.classList.remove('activo'));
@@ -1638,8 +1693,10 @@ verProductos();
   g.beginPath();g.moveTo(66,y+8);g.lineTo(754,y+8);g.strokeStyle='#111';g.lineWidth=2;g.stroke();
   const total=totales();
   y+=34;
-  g.fillStyle='#e4e7e9';g.fillRect(430,y-20,324,72);
-  g.fillStyle='#111';g.font='12px Arial';g.textAlign='left';g.fillText('Subtotal',446,y);g.textAlign='right';g.fillText(money(total),740,y);y+=24;
+  g.fillStyle='#e4e7e9';g.fillRect(430,y-20,324,descuentoActual?96:72);
+  const sub0=items.reduce((a,i)=>a+num(i.precio)*(parseInt(i.cant)||1),0);
+  g.fillStyle='#111';g.font='12px Arial';g.textAlign='left';g.fillText('Subtotal',446,y);g.textAlign='right';g.fillText(money(sub0),740,y);y+=24;
+  if(descuentoActual>0){g.fillStyle='#a00';g.fillText('Descuento',446,y);g.textAlign='right';g.fillText('-'+money(descuentoActual),740,y);g.textAlign='left';y+=24;g.fillStyle='#111';}
     g.font='bold 14px Arial';g.textAlign='left';g.fillText('Total',446,y);g.textAlign='right';g.fillText(money(total),740,y);
   g.textAlign='left';
   g.fillStyle='#111';g.font='bold 24px Arial';g.textAlign='center';g.fillText('P I T C O L L',W/2,H-78);
