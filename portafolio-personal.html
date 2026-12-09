@@ -430,7 +430,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 #cli-survey label{display:flex;flex-direction:column;font-size:11px;color:#444;gap:4px;margin-bottom:8px}
 #cli-survey input{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:12px}
 .cs-acc{display:flex;gap:8px;margin-top:10px}.cs-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-size:10px;font-weight:700}
-#wa-encuesta{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9700;align-items:center;justify-content:center;padding:20px}#wa-encuesta.activo{display:flex}
+#wa-encuesta{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9990;align-items:center;justify-content:center;padding:20px}#wa-encuesta.activo{display:flex}
 #wa-encuesta .we-box{background:#fff;border:3px solid #000;border-radius:12px;width:min(520px,96vw);padding:18px;position:relative;max-height:90vh;overflow:auto}
 #wa-encuesta h3{font-size:14px;margin:0 0 4px}#wa-encuesta #we-maquina{font-size:11px;color:#555;margin:0 0 12px;word-break:break-word}
 .we-cerrar{position:absolute;right:10px;top:8px;border:none;background:none;font-size:20px;cursor:pointer}
@@ -1665,6 +1665,7 @@ verProductos();
     return p.slice(0,6);
    }
    async function abrirEncuestaWA(){
+    small.classList.remove('activo');view.classList.remove('activo');fac.classList.remove('activo');
     const a=window.__cotArticle;
     const nom=String(document.getElementById('cot-nombre').textContent||'').replace(/\s*·\s*[^·]+$/,'');
     const ref=a?.querySelector('.ref')?.textContent||'';
