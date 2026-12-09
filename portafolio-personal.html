@@ -1546,6 +1546,7 @@ verProductos();
    tr.querySelector('.menos').addEventListener('click',()=>{if(items[idx].cant>1){items[idx].cant--;save(items);render();}});
    tr.querySelector('.mas').addEventListener('click',()=>{items[idx].cant++;save(items);render();});tb.appendChild(tr);});totales();}
  function openView(){document.getElementById('cv-consec').value=consecutivo();render();view.classList.add('activo');}
+ document.getElementById('cv-descuento').addEventListener('input',()=>totales());
  document.addEventListener('click',e=>{const c=e.target.closest('.cotiza');if(!c)return;
   if(e.target.closest('.menos')){const v=c.querySelector('.cant-val');let n=parseInt(v.textContent);if(n>1)v.textContent=n-1;return;}
   if(e.target.closest('.mas-cant')){const v=c.querySelector('.cant-val');v.textContent=(parseInt(v.textContent)||1)+1;return;}
