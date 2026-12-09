@@ -1703,7 +1703,7 @@ verProductos();
 (function(){
  if(sessionStorage.getItem('pitcoll_acceso')==='ok'){document.getElementById('acceso').classList.add('oculto');return;}
  const ok=()=>{sessionStorage.setItem('pitcoll_acceso','ok');document.getElementById('acceso').classList.add('oculto');};
- document.getElementById('ac-ok').addEventListener('click',()=>{const v=document.getElementById('ac-pin').value;if(v==='pitcoll2026')ok();else document.getElementById('ac-err').textContent='Clave incorrecta';});
+ document.getElementById('ac-ok').addEventListener('click',()=>{const v=document.getElementById('ac-pin').value;if(v==='Pit75')ok();else document.getElementById('ac-err').textContent='Clave incorrecta';});
  document.getElementById('ac-pin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('ac-ok').click();});
 })();
 </script>
