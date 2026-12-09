@@ -1666,7 +1666,7 @@ verProductos();
    }
    async function abrirEncuestaWA(){
     const a=window.__cotArticle;
-    const nom=String(document.getElementById('cot-nombre').textContent||'');
+    const nom=String(document.getElementById('cot-nombre').textContent||'').replace(/\s*·\s*[^·]+$/,'');
     const ref=a?.querySelector('.ref')?.textContent||'';
     const min=a?.dataset.min||'';
     const car=a?[...a.querySelectorAll('.fc-car li')].map(x=>x.textContent.trim()):[];
