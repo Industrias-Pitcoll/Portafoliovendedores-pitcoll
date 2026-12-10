@@ -440,6 +440,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 .we-acc{display:flex;gap:8px;margin-top:12px}.we-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-weight:700;font-size:10px}
 #we-enviar{background:#128C7E;color:#fff;border-color:#128C7E}#we-cancelar{background:#fff;color:#111}
 #cs-confirmar{background:#111;color:#fff}#cs-omitir{background:#fff;color:#111}
+#cs-err{display:block;color:#a00;font-size:10px;min-height:13px;margin-top:6px}
 
 #acceso{position:fixed;inset:0;background:#0a0a0a;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
 #acceso.oculto{display:none}
@@ -1157,9 +1158,12 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 <h3>Datos detectados en el chat</h3>
 <p>Confirme o corrija la información del cliente antes de emitir la factura.</p>
 <label>Nombre<input id='cs-nombre' placeholder='Nombre del cliente'></label>
-<label>Dirección<input id='cs-dir' placeholder='Dirección'></label>
+<label>Dirección<input id='cs-dir' placeholder='Calle y número'></label>
+<label>Barrio<input id='cs-barrio' placeholder='Barrio'></label>
+<label>Ciudad / localidad<input id='cs-ciudad' placeholder='Ciudad'></label>
 <label>Teléfono<input id='cs-tel' placeholder='Teléfono'></label>
 <label>NIT / C.C.<input id='cs-nit' placeholder='NIT o cédula'></label>
+<small id='cs-err'></small>
 <div class='cs-acc'><button id='cs-confirmar'>CONFIRMAR Y GENERAR</button><button id='cs-omitir'>OMITIR</button></div>
 </div></div>
 <div id='cot-modal'><div class='cot-box'>
@@ -1607,20 +1611,29 @@ verProductos();
    return Object.keys(d).length?d:null;
   }catch(e){return null;}
  }
- function encuesta(d){return new Promise(res=>{
-  const m=document.getElementById('cli-survey');
-  const set=(id,v)=>{const e=document.getElementById(id);e.value=v||'';};
-  set('cs-nombre',d.nombre);set('cs-dir',d.dir);set('cs-tel',d.tel);set('cs-nit',d.nit);
-  m.classList.add('activo');
-  const done=v=>{m.classList.remove('activo');res(v);};
-  document.getElementById('cs-confirmar').onclick=()=>done({nombre:document.getElementById('cs-nombre').value,dir:document.getElementById('cs-dir').value,tel:document.getElementById('cs-tel').value,nit:document.getElementById('cs-nit').value,mail:d.mail});
-  document.getElementById('cs-omitir').onclick=()=>done(null);
- });}
+  function encuesta(d,q){return new Promise(res=>{
+   const m=document.getElementById('cli-survey');
+   const set=(id,v)=>{const e=document.getElementById(id);e.value=v||'';};
+   set('cs-nombre',d.nombre);set('cs-dir',d.dir);set('cs-tel',d.tel);set('cs-nit',d.nit);
+   set('cs-barrio','');set('cs-ciudad',q?.ciudad||'');
+   document.getElementById('cs-err').textContent='';
+   m.classList.add('activo');
+   const done=v=>{m.classList.remove('activo');res(v);};
+   document.getElementById('cs-confirmar').onclick=()=>{
+    const base=document.getElementById('cs-dir').value.trim();
+    const barrio=document.getElementById('cs-barrio').value.trim();
+    const ciudad=document.getElementById('cs-ciudad').value.trim();
+    if(!base||!barrio||!ciudad){document.getElementById('cs-err').textContent='Complete dirección, barrio y ciudad antes de continuar.';return;}
+    const dir=base+(barrio?', Barrio '+barrio:'')+(ciudad?', '+ciudad:'');
+    done({nombre:document.getElementById('cs-nombre').value.trim(),dir,tel:document.getElementById('cs-tel').value.trim(),nit:document.getElementById('cs-nit').value.trim(),barrio,ciudad,mail:d.mail});
+   };
+   document.getElementById('cs-omitir').onclick=()=>done(null);
+  });}
  document.getElementById('cf-generar').addEventListener('click',async()=>{
  const sel=document.getElementById('cf-select'),g=guardadas(),q=g[parseInt(sel.value)||0];if(!q)return;
  document.getElementById('cv-descuento').value=String(q.descuento||0);descuentoActual=q.descuento||0;
  const detectado=await detectarCliente(q);
- if(detectado){const conf=await encuesta(detectado);if(conf){window.__cli={nombre:conf.nombre,dir:conf.dir,tel:conf.tel,nit:conf.nit,mail:conf.mail};}else window.__cli=null;}else window.__cli=null;
+ if(detectado){const conf=await encuesta(detectado,q);if(conf){window.__cli={nombre:conf.nombre,dir:conf.dir,tel:conf.tel,nit:conf.nit,mail:conf.mail,barrio:conf.barrio,ciudad:conf.ciudad};}else window.__cli=null;}else window.__cli=null;
  if(!window.__cli)window.__cli={nombre:q.cliente||document.getElementById('cf-cliente').value,dir:document.getElementById('cf-dir').value,tel:q.tel||document.getElementById('cf-tel').value,nit:document.getElementById('cf-nit').value,vendedor:q.vendedor||document.getElementById('cf-vendedor').value};
  items=q.items.map(x=>({...x,ref:String(x.ref||'').replace(/^PITCOLL-/,''),nombre:String(x.nombre||'').replace(/REF:\s*PITCOLL-\d+/,'')}));
  document.getElementById('fac-num').textContent='No. '+(q.consec||consecutivo())+' · '+new Date().toLocaleDateString('es-CO');
