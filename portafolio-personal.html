@@ -1602,7 +1602,7 @@ verProductos();
    const nom=txt.match(/(?:me llamo|mi nombre es|nombre[:\s]+)([A-Za-zÁÉÍÓÚÑáéíóúñ ]{3,40})/i);if(nom)d.nombre=nom[1].trim();
    const tel=txt.match(/(3\d{2}[\s-]?\d{3}[\s-]?\d{4}|\d{10})/);if(tel)d.tel=tel[0];
    const mail=txt.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);if(mail)d.mail=mail[0];
-   const dir=txt.match(/(?:direcci[oó]n|direccion)[:\s]+([^\n,.]{5,60})/i);if(dir)d.dir=dir[1].trim();
+   const dir=txt.match(/(?:direcci[oó]n|direccion)[:\s]+(?:es\s+)?([^\n,.]{5,60})/i);if(dir)d.dir=dir[1].trim();
    const nit=txt.match(/(?:nit|c[ée]dula|c\.c\.?)[:\s]*([\d.-]{6,15})/i);if(nit)d.nit=nit[1];
    return Object.keys(d).length?d:null;
   }catch(e){return null;}
