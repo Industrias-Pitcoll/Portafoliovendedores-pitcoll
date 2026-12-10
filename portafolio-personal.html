@@ -437,6 +437,13 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 .we-preg{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#222;padding:7px 0;border-bottom:1px solid #eee;cursor:pointer}
 #we-lista small{color:#666;font-size:11px}.we-otra{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#555;margin-top:12px}
 .we-otra input{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:12px}
+.we-preg input[type=checkbox]{flex:0 0 16px;min-width:16px;width:16px;height:16px;padding:0;margin:2px 0 0;accent-color:#111}
+#auto-fix{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99998;align-items:center;justify-content:center;padding:20px}
+#auto-fix.activo{display:flex}
+.af-box{background:#fff;border:3px solid #000;border-radius:12px;padding:22px;text-align:center;min-width:230px}
+.af-spin{width:34px;height:34px;border:4px solid #ddd;border-top-color:#111;border-radius:50%;margin:0 auto 12px;animation:afgiro .8s linear infinite}
+@keyframes afgiro{to{transform:rotate(360deg)}}
+.af-box p{font-size:13px;font-weight:700;margin:0 0 4px}.af-box small{font-size:11px;color:#666}
 .we-acc{display:flex;gap:8px;margin-top:12px}.we-acc button{flex:1;border:1px solid #111;padding:10px;cursor:pointer;font-weight:700;font-size:10px}
 #we-enviar{background:#128C7E;color:#fff;border-color:#128C7E}#we-cancelar{background:#fff;color:#111}
 #cs-confirmar{background:#111;color:#fff}#cs-omitir{background:#fff;color:#111}
@@ -1145,6 +1152,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 
 
 
+<div id='auto-fix'><div class='af-box'><div class='af-spin'></div><p>Corrigiendo…</p><small id='af-detalle'></small></div></div>
 <div id='acceso'><div class='ac-box'><img src='logo-pitcoll.svg' alt='PITCOLL'><h2>Portafolio para vendedores</h2><p>Ingrese la clave de acceso</p><input id='ac-pin' type='password' placeholder='Clave'><button id='ac-ok'>ENTRAR</button><small id='ac-err'></small></div></div>
 <div id='wa-encuesta'><div class='we-box'>
 <button class='we-cerrar' title='Cerrar'>×</button>
@@ -1860,6 +1868,60 @@ verProductos();
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('acceso').classList.remove('oculto');});
  const ch=document.getElementById('chat-form');if(ch)ch.addEventListener('submit',()=>trackPitcoll('asesor_pregunta',''));
+})();
+</script>
+
+<script>
+(function(){
+ window.__errores=0;
+ window.addEventListener('error',()=>{window.__errores++;});
+ window.addEventListener('unhandledrejection',()=>{window.__errores++;});
+ const fijarCasillas=()=>{[...document.querySelectorAll('#we-lista input[type=checkbox]')].forEach(c=>{
+  c.style.flex='0 0 16px';c.style.minWidth='16px';c.style.width='16px';c.style.height='16px';c.style.padding='0';c.style.margin='2px 0 0';});};
+ const cerrarModales=()=>{['cot-modal','cot-view','factura-view'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('activo');});};
+ const rellenarPreguntas=()=>{const w=document.getElementById('wa-encuesta');if(!w||!w.classList.contains('activo'))return;w.classList.remove('activo');const b=document.getElementById('cot-wa');if(b)b.click();};
+ const recargar=()=>{if(location.search.includes('_fix=1'))return;location.href=location.pathname+'?_fix=1&'+location.search.replace(/^\?/,'');};
+ let ultimo=0;
+ function diagnostico(){
+  const enc=document.getElementById('wa-encuesta');
+  const encActiva=!!enc&&enc.classList.contains('activo');
+  const casillas=[...document.querySelectorAll('#we-lista input[type=checkbox]')];
+  const d={
+   ip:'detectada',
+   checkboxAncho:casillas.some(c=>c.getBoundingClientRect().width>40),
+   modalesConflicto:encActiva&&(['cot-modal','cot-view','factura-view'].some(id=>document.getElementById(id)?.classList.contains('activo'))),
+   preguntasInsuficientes:encActiva&&document.querySelectorAll('#we-lista label').length<2,
+   elementosFaltantes:!document.getElementById('acceso')||!document.getElementById('cot-wa')||!document.getElementById('cli-survey'),
+   erroresJS:window.__errores||0
+  };
+  const hay=d.checkboxAncho||d.modalesConflicto||d.preguntasInsuficientes||d.elementosFaltantes||d.erroresJS>0;
+  if(!hay||Date.now()-ultimo<30000)return;
+  ultimo=Date.now();
+  const caja=document.getElementById('auto-fix');
+  caja.classList.add('activo');document.getElementById('af-detalle').textContent='Revisando el portafolio…';
+  const aplicar=acciones=>{
+   const a=Array.isArray(acciones)?acciones:[];
+   if(d.checkboxAncho)fijarCasillas();
+   if(d.modalesConflicto)cerrarModales();
+   if(d.preguntasInsuficientes)rellenarPreguntas();
+   if(d.elementosFaltantes||d.erroresJS>0||a.includes('recargar')){setTimeout(recargar,600);return;}
+   if(d.checkboxAncho||d.modalesConflicto||d.preguntasInsuficientes||a.includes('checkbox_ancho')||a.includes('cerrar_modales')||a.includes('rellenar_preguntas')){
+    document.getElementById('af-detalle').textContent='Ajuste aplicado';
+   }
+   setTimeout(()=>caja.classList.remove('activo'),700);
+   try{trackPitcoll('auto_fix',JSON.stringify(d).slice(0,120));}catch(e){}
+  };
+  let hecho=false;
+  try{
+   fetch(BASE+'/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(r=>r.json()).then(j=>{hecho=true;aplicar(j.acciones||[]);})
+    .catch(()=>{hecho=true;aplicar([]);});
+  }catch(e){aplicar([]);}
+  setTimeout(()=>{if(!hecho)aplicar([]);},4000);
+ }
+ setTimeout(diagnostico,900);
+ setInterval(()=>{if(!document.hidden)diagnostico();},4000);
+ window.addEventListener('pageshow',e=>{if(e.persisted)setTimeout(diagnostico,700);});
 })();
 </script>
 </body></html>
