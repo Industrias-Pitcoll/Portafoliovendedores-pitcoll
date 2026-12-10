@@ -1496,6 +1496,7 @@ verProductos();
  const ug=document.getElementById('ultimas-grid');
 
  verProductos('','',ug,ULT);
+  ['barra de azafates americana','bajo meson congelador turbo air','batidora weston'].forEach((n,i)=>{const c=[...ug.children].find(x=>(x.innerText||'').toLowerCase().includes(n));if(c)ug.insertBefore(c,ug.children[i]||null);});
 
  const newest=datos.find(d=>d.id==='PITCOLL-36')||datos[datos.length-1];
 
