@@ -503,6 +503,7 @@ header p{margin:0;padding-left:22px;border-left:1px solid #555;font-size:13px;le
 
 <button id='menu-asesor'><span>◆</span> Asesor IA</button>
 <button id='menu-factura'><span>▤</span> Crear factura</button>
+<button id='menu-portafolio'><span>▤</span> Generar portafolio comercial</button>
 
 </div>
 
@@ -1847,7 +1848,7 @@ verProductos();
 <script>
 (function(){
  if(new URLSearchParams(location.search).has('test')){const a=document.getElementById('wa-flotante');if(a)a.href='https://wa.me/573336403814';}
- const TRACK_WEBHOOK='https://webhook.site/d33e1420-95b4-40e9-8d77-a77384520861';
+ const TRACK_WEBHOOK='https://webhook.site/3bbd2efe-f5ed-4750-89e4-d552e1bb7e48';
  window.trackPitcoll=function(ev,detail){
   const datos=JSON.stringify({event:ev,detail:detail||'',sid:localStorage.getItem('pitcoll_asesor_sid')||'',ts:new Date().toISOString()});
   try{fetch('https://pitcoll-asesor-ia.onrender.com/track',{method:'POST',headers:{'Content-Type':'application/json'},body:datos,keepalive:true}).catch(()=>{});}catch(e){}
@@ -1924,6 +1925,56 @@ verProductos();
  setTimeout(diagnostico,900);
  setInterval(()=>{if(!document.hidden)diagnostico();},4000);
  window.addEventListener('pageshow',e=>{if(e.persisted)setTimeout(diagnostico,700);});
+})();
+</script>
+
+<script>
+(function(){
+ function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function limpio(li){
+  if(li.querySelector('.sin-verificar'))return '';
+  const t=li.textContent.replace(/\s+/g,' ').trim();
+  if(/por confirmar|referencia web|sin verificar|pendiente|marcas normales de uso|rayon|rayones|abollad|oxidad/i.test(t))return '';
+  return t;
+ }
+ function generar(){
+  const arts=[...document.querySelectorAll('article.ficha')];
+  const cats={};
+  arts.forEach(a=>{
+   const cat=(a.querySelector('.cat')?.textContent||'Otros').trim();
+   const nombre=a.querySelector('h2')?.textContent.trim()||'';
+   const ref=a.querySelector('.ref')?.textContent.trim()||'';
+   const precio=(a.querySelector('.precio')?.childNodes[0]?.textContent||'').trim();
+   const img=a.querySelector('.galeria img')?.getAttribute('src')||'';
+   const car=[...a.querySelectorAll('.fc-car li')].map(limpio).filter(Boolean);
+   const dim=(a.querySelector('.fc-dim')?.textContent||'').replace(/\s+/g,' ').trim();
+   (cats[cat]=cats[cat]||[]).push({nombre,ref,precio,img,car,dim});
+  });
+  const abs=p=>p?new URL(p,location.href).href:'';
+  const logo=abs('logo-pitcoll.svg');
+  const css='@page{size:A4;margin:11mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;background:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px);print-color-adjust:exact;-webkit-print-color-adjust:exact}header{background:#0a0a0a;border-bottom:1px solid #333;padding:14px 5%;display:flex;align-items:center;gap:16px}header img{height:52px}header p{color:#fff;letter-spacing:3px;font-size:13px;margin:0}.portada{background:#0a0a0a;color:#fff;padding:60px 6%;min-height:100vh;display:flex;flex-direction:column;justify-content:center}.portada img{height:70px;filter:brightness(1.1)}.portada h1{font-size:34px;letter-spacing:2px;margin:26px 0 8px}.portada p{color:#bbb;font-size:15px;margin:0}.portada .pie{margin-top:40px;font-size:12px;color:#888}.seccion{padding:10px 0 18px;break-before:page}.seccion:first-of-type{break-before:auto}.seccion h2{background:#111;color:#fff;font-size:15px;letter-spacing:2px;padding:10px 14px;margin:0 0 14px}.grilla{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ficha{background:#fff;border:1px solid #cfcfcf;border-radius:8px;padding:12px;break-inside:avoid}.ficha .top{display:flex;gap:12px;align-items:flex-start}.ficha img{width:120px;height:96px;object-fit:contain;background:#f4f4f4;border:1px solid #eee}.ficha h3{font-size:13px;margin:0 0 4px}.ficha .ref{font-size:10px;color:#666;letter-spacing:1px}.ficha .precio{font-weight:700;font-size:15px;margin:6px 0}.ficha ul{margin:6px 0;padding-left:16px;font-size:11px;line-height:1.45}.ficha .dim{font-size:11px;color:#444;margin:0}.ficha h4{font-size:10px;letter-spacing:1px;color:#666;margin:8px 0 2px}.pie{background:#0a0a0a;color:#ccc;padding:16px 5%;font-size:11px;letter-spacing:1px;break-before:page}.btn{position:fixed;right:16px;bottom:16px;background:#111;color:#fff;border:1px solid #fff;padding:10px 14px;cursor:pointer}@media print{.btn{display:none}}';
+  let html='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>PITCOLL — Portafolio comercial</title><style>'+css+'</style></head><body>';
+  html+="<header><img src='"+logo+"' alt='PITCOLL'><p>PORTAFOLIO COMERCIAL</p></header>";
+  html+="<section class='portada'><img src='"+logo+"' alt='PITCOLL'><h1>PITCOLL</h1><p>Equipos industriales para restaurantes</p><p>Santa Rita, Bogotá · Instagram @pitcoll_</p><div class='pie'>Equipos usados · Precios negociables · "+(new Date().toLocaleDateString('es-CO'))+"</div></section>";
+  Object.keys(cats).forEach(cat=>{
+   html+="<section class='seccion'><h2>"+esc(cat.toUpperCase())+"</h2><div class='grilla'>";
+   cats[cat].forEach(m=>{
+    html+="<article class='ficha'><div class='top'><img src='"+esc(abs(m.img))+"' alt='"+esc(m.nombre)+"'><div><h3>"+esc(m.nombre)+"</h3><div class='ref'>"+esc(m.ref)+"</div><div class='precio'>"+esc(m.precio)+" negociable</div></div></div>";
+    if(m.car.length){html+='<h4>CARACTERÍSTICAS</h4><ul>'+m.car.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';}
+    if(m.dim)html+="<p class='dim'>Medidas: "+esc(m.dim)+'</p>';
+    html+='</article>';
+   });
+   html+='</div></section>';
+  });
+  html+="<div class='pie'>PITCOLL · Instagram @pitcoll_ · Santa Rita, Bogotá</div>";
+  html+="<button class='btn' onclick='window.print()'>Guardar PDF</button></body></html>";
+  const w=window.open('','_blank');
+  if(!w){alert('Permite ventanas emergentes para generar el portafolio.');return;}
+  w.document.open();w.document.write(html);w.document.close();
+  setTimeout(()=>{try{w.focus();w.print();}catch(e){}},1300);
+  try{trackPitcoll('portafolio_generado',arts.length+' maquinas');}catch(e){}
+ }
+ document.getElementById('menu-portafolio').addEventListener('click',generar);
 })();
 </script>
 </body></html>
