@@ -1963,11 +1963,10 @@ verProductos();
    html+='</section>';
   });
   html+="<div class='pie'>PITCOLL · Instagram @pitcoll_ · Santa Rita, Bogotá</div>";
-  html+="<button class='btn' onclick='window.print()'>Guardar PDF</button></body></html>";
-  const w=window.open('','_blank');
+  html+="<button class='btn' onclick='generarPDF()'>Descargar PDF</button><script src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'><\/script><script src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'><\/script><script>async function generarPDF(){if(!window.jspdf||!window.html2canvas){alert('Faltan librerias PDF');return;}const pdf=new jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const ps=[...document.querySelectorAll('.pagina')];for(let i=0;i<ps.length;i++){const cv=await html2canvas(ps[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});let w=210,h=w*cv.height/cv.width;if(h>297){h=297;w=h*cv.width/cv.height;}if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.86),'JPEG',(210-w)/2,0,w,h);}pdf.save('catalogo-pitcoll.pdf');}window.addEventListener('load',()=>{if(document.querySelectorAll('.pagina').length)setTimeout(generarPDF,900);});<\/script></body></html>";
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  const w=window.open(url,'_blank');
   if(!w){alert('Permite ventanas emergentes para generar el catálogo.');return;}
-  w.document.open();w.document.write(html);w.document.close();
-  setTimeout(()=>{try{w.focus();w.print();}catch(e){}},1400);
   try{trackPitcoll('catalogo_generado',paginas.length+' paginas');}catch(e){}
  }
  document.getElementById('menu-portafolio').addEventListener('click',generar);
