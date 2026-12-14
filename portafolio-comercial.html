@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo — PITCOLL</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a2a3a; background: #f4f6f8; }
+  .pagina { background: #fff; max-width: 900px; margin: 0 auto 24px auto; padding: 34px 40px; box-shadow: 0 1px 6px rgba(0,0,0,.12); page-break-after: always; }
+
+  /* Portada — centrada verticalmente en la hoja */
+  .portada { text-align: center; padding: 0 40px; min-height: 252mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .portada > * { max-width: 680px; }
+  .marca { font-size: 17px; letter-spacing: 4px; color: #7a8a99; text-transform: uppercase; }
+  .titulo { font-size: 52px; font-weight: 700; color: #0f2438; margin: 18px 0 10px; line-height: 1.15; }
+  .subtitulo { font-size: 23px; color: #4a5a6a; }
+  .linea { width: 100px; height: 4px; background: #b8860b; margin: 30px auto; }
+  .propuesta { text-align: left; margin: 28px auto 0; font-size: 18.5px; line-height: 1.75; color: #33424f; }
+  .segnos { display: flex; justify-content: center; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+  .segnos span { background: #eef2f5; border: 1px solid #d6dde3; border-radius: 22px; padding: 10px 20px; font-size: 16px; color: #2c4257; }
+  .pie-portada { margin-top: 44px; font-size: 15px; color: #7a8a99; }
+
+  h2 { font-size: 28px; color: #0f2438; border-bottom: 2px solid #b8860b; padding-bottom: 8px; margin-bottom: 16px; }
+
+  /* Tarjetas de equipo */
+  .equipo { display: flex; gap: 14px; border: 1px solid #dfe5ea; border-radius: 10px; padding: 14px; margin-bottom: 12px; align-items: stretch; page-break-inside: avoid; break-inside: avoid; }
+  .equipo img { width: 190px; height: 190px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+  .pagina.compacta .equipo img { width: 130px; height: 130px; }
+  .pagina.compacta .equipo { padding: 6px; margin-bottom: 5px; gap: 8px; }
+  .pagina.compacta h2 { margin-bottom: 7px; font-size: 24px; }
+  .pagina.compacta .info h3 { font-size: 17px; margin-bottom: 3px; }
+  .pagina.compacta .precio { font-size: 18px; margin-bottom: 4px; }
+  .pagina.compacta .info li { font-size: 13px; margin-bottom: 2px; line-height: 1.25; }
+  .pagina.compacta .ideal { font-size: 13px; }
+  .info { flex: 1; }
+  .info h3 { font-size: 21px; color: #0f2438; margin-bottom: 5px; }
+  .precio { font-size: 24px; font-weight: 700; color: #b8860b; margin-bottom: 8px; }
+  .info ul { list-style: none; margin-bottom: 6px; }
+  .info li { font-size: 15.5px; color: #33424f; padding-left: 18px; position: relative; margin-bottom: 4px; }
+  .info li::before { content: "■"; color: #b8860b; font-size: 10px; position: absolute; left: 0; top: 4px; }
+  .ideal { font-size: 15.5px; color: #6a7a88; font-style: italic; }
+
+  .destacado { background: #f7f4ec; border-left: 4px solid #b8860b; padding: 16px 20px; margin: 18px 0; font-size: 17px; line-height: 1.7; color: #4a4636; page-break-inside: avoid; break-inside: avoid; }
+  h2, .servicio { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Espacios reservados (fotos / contenido por agregar) */
+  .hueco-foto { min-height: 70mm; border: 2px dashed #9fb0bd; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; color: #6a7a88; font-size: 16px; padding: 16px; background: #f6f8fa; page-break-inside: avoid; break-inside: avoid; }
+
+  /* Espacio para otro equipo */
+  .hueco-equipo { display: flex; gap: 14px; border: 2px dashed #9fb0bd; border-radius: 10px; padding: 12px; margin-bottom: 10px; align-items: stretch; background: #f6f8fa; page-break-inside: avoid; break-inside: avoid; }
+  .hueco-equipo .col-foto { width: 190px; min-height: 70px; border: 2px dashed #9fb0bd; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; color: #6a7a88; font-size: 13px; background: #fbfcfd; }
+  .hueco-equipo .col-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .hueco-equipo .col-info .rotulo { font-size: 17px; font-weight: 700; color: #40546a; margin-bottom: 8px; }
+  .hueco-equipo .linea-r { border-bottom: 1.5px solid #9fb0bd; height: 18px; }
+
+  /* Página de cliente */
+  .cliente-foto { min-height: 95mm; }
+  .campo { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+  .campo span { font-size: 18px; color: #55636f; font-weight: 600; white-space: nowrap; }
+  .campo .linea-l { flex: 1; border-bottom: 1.5px solid #8a97a3; height: 28px; }
+  .subrotulo { font-size: 17px; color: #6a7a88; letter-spacing: 1px; text-transform: uppercase; margin: 16px 0 6px; }
+
+  /* Formas de pago */
+  .panel-pagos { min-height: 130mm; border: 1px solid #cdd6dd; border-radius: 12px; background: #fbfcfd; padding: 22px 26px; }
+  .pagos-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .pago-card { width: calc(50% - 7px); border: 1px solid #dfe5ea; border-radius: 10px; padding: 16px 18px; background: #fff; box-sizing: border-box; page-break-inside: avoid; break-inside: avoid; }
+  .pago-card h3 { font-size: 18.5px; color: #0f2438; margin: 0 0 8px; }
+  .pago-card p { font-size: 15.5px; line-height: 1.65; color: #33424f; margin: 0; }
+  .nota-pagos { margin-top: 18px; font-size: 15.5px; line-height: 1.7; color: #4a5a68; border-top: 1px solid #dfe5ea; padding-top: 14px; }
+
+  .condiciones { font-size: 17px; line-height: 1.85; color: #33424f; }
+  .condiciones ul { margin: 10px 0 10px 24px; }
+  .condiciones li { margin-bottom: 8px; }
+
+  .contacto { text-align: center; }
+  .contacto .datos { font-size: 21px; line-height: 2.1; color: #22384c; margin: 22px 0; }
+  .contacto .datos b { color: #0f2438; }
+  .llenar { max-width: 480px; margin: 26px auto 10px; }
+  .contacto .campo { margin-bottom: 22px; text-align: left; }
+  .contacto .campo span { font-size: 17px; }
+
+  @media print {
+    body { background: #fff; }
+    .pagina { box-shadow: none; margin: 0; }
+    .pagina:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1: PORTADA -->
+<div class="pagina portada">
+  <div class="marca">Catálogo de venta</div>
+  <div class="titulo">PITCOLL</div>
+  <div class="subtitulo">Equipos industriales para su negocio — Cocina profesional</div>
+  <div class="linea"></div>
+  <div class="propuesta">
+    Equipos usados seleccionados, revisados y garantizados para negocios que trabajan
+    fuerte todos los días, sin pagar el precio de un equipo nuevo.
+    Cada unidad se entrega probada y en funcionamiento.
+  </div>
+  <div class="segnos">
+    <span>Bogotá — Santa Rita</span>
+    <span>Precio negociable</span>
+  </div>
+  <div class="pie-portada">Noviembre 2026 — Precios sujetos a negociación</div>
+</div>
+
+<!-- PÁGINA 2: REFRIGERACIÓN — BAJO MESÓN Y BARRAS (1) -->
+<div class="pagina">
+  <h2>Cocina profesional — Refrigeración</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261109-WA0025.jpg" alt="Bajo mesón refrigerado Turbo Air">
+    <div class="info">
+      <h3>Bajo mesón refrigerado Turbo Air — 2 puertas</h3>
+      <div class="precio">$4.600.000 — negociable</div>
+      <ul>
+        <li>Medidas: 123 cm ancho × 90 cm alto × 77 cm fondo</li>
+        <li>Función congelación o refrigeración</li>
+        <li>Acero inoxidable, manijas triangulares, uso industrial</li>
+      </ul>
+      <div class="ideal">Para cocinas de preparación y líneas de montaje.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0114.jpg" alt="Barra de azafates Turbo Air">
+    <div class="info">
+      <h3>Barra de azafates Turbo Air — 2 puertas</h3>
+      <div class="precio">$4.600.000 — negociable</div>
+      <ul>
+        <li>Azafates totalmente nuevos, 2 parrillas interiores</li>
+        <li>Top inclinado con riel de azafates</li>
+        <li>Con garantía</li>
+      </ul>
+      <div class="ideal">Para hamburguesas, ensaladas y mesones de armado.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0172.jpg" alt="Barra de azafates 3 puertas">
+    <div class="info">
+      <h3>Barra de azafates — 3 puertas</h3>
+      <div class="precio">$5.200.000 — negociable</div>
+      <ul>
+        <li>Barra refrigerada con tapa deslizante</li>
+        <li>Incluye cubetas de acero inoxidable</li>
+        <li>Manijas hundidas, gran capacidad de preparación</li>
+      </ul>
+      <div class="ideal">Para cocinas de alto volumen y estaciones de armado.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 3: REFRIGERACIÓN — BAJO MESÓN Y BARRAS (2) -->
+<div class="pagina">
+  <h2>Cocina profesional — Refrigeración</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0149.jpg" alt="Barra bajo mesón 2 puertas Turbo Air">
+    <div class="info">
+      <h3>Barra bajo mesón Turbo Air — 2 puertas</h3>
+      <div class="precio">$4.600.000 — negociable</div>
+      <ul>
+        <li>Función refrigeración o congelación</li>
+        <li>Top de acero inoxidable, manijas triangulares negras</li>
+        <li>Sobre ruedas para fácil ubicación</li>
+      </ul>
+      <div class="ideal">Para cocinas que necesitan frío bajo el mesón de trabajo.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0117.jpg" alt="Barra bajo mesón 1 puerta">
+    <div class="info">
+      <h3>Barra bajo mesón — 1 puerta</h3>
+      <div class="precio">$2.800.000 — negociable</div>
+      <ul>
+        <li>Función congelación o refrigeración</li>
+        <li>Formato compacto, acero inoxidable</li>
+      </ul>
+      <div class="ideal">Para cocinas pequeñas y puestos de apoyo.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0110.jpg" alt="Congelador bajo mesón Tornado">
+    <div class="info">
+      <h3>Congelador bajo mesón Tornado</h3>
+      <div class="precio">$4.600.000 — negociable</div>
+      <ul>
+        <li>Función congelación, etiqueta FREEZER</li>
+        <li>Acero inoxidable, sobre ruedas</li>
+      </ul>
+      <div class="ideal">Para congelación de insumos al alcance del mesón.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 4: REFRIGERACIÓN — VERTICALES Y EXHIBIDORAS (1) -->
+<div class="pagina compacta">
+  <h2>Cocina profesional — Refrigeración</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0125.jpg" alt="Nevera vertical True 2 puertas">
+    <div class="info">
+      <h3>Nevera vertical True — 2 puertas</h3>
+      <div class="precio">$6.500.000 — negociable</div>
+      <ul>
+        <li>Marca americana True, importada</li>
+        <li>Usada, revisada y funcionando</li>
+        <li>Control digital de temperatura, 4 parrillas</li>
+      </ul>
+      <div class="ideal">Para restaurantes, carnicerías y minimercados.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261123-WA0049.jpg" alt="Nevera vertical True 2 puertas 1200L">
+    <div class="info">
+      <h3>Nevera vertical True — 2 puertas, 1200 L</h3>
+      <div class="precio">$6.200.000 — negociable</div>
+      <ul>
+        <li>True americana, importada, refrigeración</li>
+        <li>Más de 1.200 L, control digital de temperatura</li>
+        <li>6 parrillas de acero totalmente nuevas, revisada con garantía</li>
+      </ul>
+      <div class="ideal">Para cocinas de alto volumen que requieren gran capacidad.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0121.jpg" alt="Refrigerador vertical Lassele 1 puerta">
+    <div class="info">
+      <h3>Refrigerador vertical Lassele — 1 puerta</h3>
+      <div class="precio">$3.700.000 — negociable</div>
+      <ul>
+        <li>Función refrigeración o congelación</li>
+        <li>Control digital de temperatura</li>
+        <li>Acero inoxidable, importada</li>
+      </ul>
+      <div class="ideal">Para cocinas que necesitan frío vertical confiable.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0164.jpg" alt="Nevera vertical Parisienne">
+    <div class="info">
+      <h3>Nevera vertical Parisienne — 1 puerta</h3>
+      <div class="precio">$3.000.700 — negociable</div>
+      <ul>
+        <li>Función refrigeración o congelación</li>
+        <li>Máquina ecológica</li>
+        <li>Alimentación 220 V o 110 V</li>
+      </ul>
+      <div class="ideal">Para restaurantes y cocinas con insumos frescos diarios.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 5: REFRIGERACIÓN — VERTICALES Y EXHIBIDORAS (2) -->
+<div class="pagina">
+  <h2>Cocina profesional — Refrigeración</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0155.jpg" alt="Nevera exhibidora 3 puertas de vidrio">
+    <div class="info">
+      <h3>Nevera exhibidora de vidrio — 3 puertas</h3>
+      <div class="precio">$6.000.000 — negociable</div>
+      <ul>
+        <li>Función congelación o refrigeración</li>
+        <li>4 parrillas por puerta</li>
+        <li>Manijas totalmente nuevas</li>
+      </ul>
+      <div class="ideal">Para minimercados, tiendas y zonas de bebidas.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0104.jpg" alt="Nevera exhibidora de vidrio 1 puerta">
+    <div class="info">
+      <h3>Nevera exhibidora de vidrio — 1 puerta</h3>
+      <div class="precio">$1.600.000 — negociable</div>
+      <ul>
+        <li>Refrigeración con máquina ecológica</li>
+        <li>4 parrillas interiores, iluminación interna</li>
+        <li>Más unidades disponibles</li>
+      </ul>
+      <div class="ideal">Para bebidas, lácteos y productos de exhibición.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0176.jpg" alt="Exhibidora de vidrio 1 puerta marco negro">
+    <div class="info">
+      <h3>Exhibidora de vidrio — 1 puerta, marco negro</h3>
+      <div class="precio">$1.600.000 — negociable</div>
+      <ul>
+        <li>Interior blanco iluminado, 4 parrillas ajustables</li>
+        <li>Aire forzado superior, motor en la base</li>
+        <li>Sobre ruedas, fácil de reubicar</li>
+      </ul>
+      <div class="ideal">Para carnicerías, minimercados y productos de exhibición.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 6: COCCIÓN — ESTUFAS -->
+<div class="pagina">
+  <h2>Cocina profesional — Estufas</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0163.jpg" alt="Estufa 6 puestos Pallomaro con horno">
+    <div class="info">
+      <h3>Estufa 6 puestos Pallomaro con horno</h3>
+      <div class="precio">$2.900.000 — negociable</div>
+      <ul>
+        <li>6 hornillas de alto rendimiento</li>
+        <li>Horno eléctrico UNOX en la base</li>
+        <li>Importada</li>
+      </ul>
+      <div class="ideal">Para cocinas principales de restaurantes y fondas.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0158.jpg" alt="Estufa doble de alto rendimiento">
+    <div class="info">
+      <h3>Estufa doble de alto rendimiento</h3>
+      <div class="precio">$4.500.000 — negociable</div>
+      <ul>
+        <li>2 fogones empotrados en top de acero</li>
+        <li>Válvula, termostato y termopila</li>
+        <li>Importada</li>
+      </ul>
+      <div class="ideal">Para woks, sazones y cocción de alto fuego.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0148.jpg" alt="Estufa 4 puestos a gas">
+    <div class="info">
+      <h3>Estufa 4 puestos a gas</h3>
+      <div class="precio">$2.000.000 — negociable</div>
+      <ul>
+        <li>Alto rendimiento, americana</li>
+        <li>Quemadores tipo charbroiler</li>
+      </ul>
+      <div class="ideal">Para asados y cocción continua.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 7: COCCIÓN — HORNOS (1) -->
+<div class="pagina">
+  <h2>Cocina profesional — Hornos</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0147.jpg" alt="Horno combi UNOX ChefTop">
+    <div class="info">
+      <h3>Horno combi UNOX ChefTop — Italiano</h3>
+      <div class="precio">$34.000.000 — negociable</div>
+      <ul>
+        <li>En perfectas condiciones</li>
+        <li>Incluye garantía de 6 meses</li>
+        <li>Panel táctil con programas automáticos</li>
+      </ul>
+      <div class="ideal">Para cocinas profesionales de alto nivel.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0105.jpg" alt="Horno combinado Lainox ICON">
+    <div class="info">
+      <h3>Horno combinado Lainox ICON — Italiano</h3>
+      <div class="precio">$19.000.000 — negociable</div>
+      <ul>
+        <li>En perfectas condiciones</li>
+        <li>Incluye garantía de 6 meses</li>
+        <li>Panel de control digital táctil</li>
+      </ul>
+      <div class="ideal">Para hornear, asar y regenerar con precisión.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0177.jpg" alt="Horno pizzero 3 cámaras">
+    <div class="info">
+      <h3>Horno pizzero — 3 cámaras</h3>
+      <div class="precio">$9.000.000 — negociable</div>
+      <ul>
+        <li>3 cámaras independientes</li>
+        <li>Incluye garantía</li>
+        <li>En perfectas condiciones</li>
+      </ul>
+      <div class="ideal">Para pizzerías y panaderías.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 8: COCCIÓN — HORNOS (2) + PANADERÍA -->
+<div class="pagina">
+  <h2>Cocina profesional — Hornos y panadería</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0133.jpg" alt="Horno convector UNOX Lisa">
+    <div class="info">
+      <h3>Horno convector UNOX Lisa</h3>
+      <div class="precio">$2.600.000 — negociable</div>
+      <ul>
+        <li>Modelo Lisa, alimentación 220 V</li>
+        <li>Importado</li>
+      </ul>
+      <div class="ideal">Para panaderías, pasteles y cocinas pequeñas.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0129.jpg" alt="Tajadora de pan Maquipan">
+    <div class="info">
+      <h3>Tajadora de pan Maquipan</h3>
+      <div class="precio">$3.700.000 — negociable</div>
+      <ul>
+        <li>En perfectas condiciones</li>
+        <li>Entrega con cuchillas — las faltantes totalmente nuevas</li>
+      </ul>
+      <div class="ideal">Para panaderías y franjas de pan.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0160.jpg" alt="Microondas industriales">
+    <div class="info">
+      <h3>Microondas industriales</h3>
+      <div class="precio">$890.000 — negociable</div>
+      <ul>
+        <li>Alto rendimiento, importados</li>
+        <li>Más de una unidad disponible</li>
+      </ul>
+      <div class="ideal">Para regenerar y despachar en punto de venta.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 9: COCCIÓN — PLANCHAS, BASES Y PARRILLA -->
+<div class="pagina">
+  <h2>Cocina profesional — Planchas, bases y parrilla</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0154.jpg" alt="Combo plancha con base refrigerada Chef">
+    <div class="info">
+      <h3>Combo plancha con base refrigerada Chef</h3>
+      <div class="precio">$10.000.000 — negociable</div>
+      <ul>
+        <li>Plancha sobre base refrigerada con 2 cajones</li>
+        <li>En perfectas condiciones</li>
+      </ul>
+      <div class="ideal">Para estaciones completas de plancha con frío bajo top.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261112-WA0036.jpg" alt="Combo base Chef con plancha APW Wyott">
+    <div class="info">
+      <h3>Combo base Chef con plancha APW Wyott</h3>
+      <div class="precio">$7.500.000 — negociable</div>
+      <ul>
+        <li>Plancha APW Wyott sobre base refrigerada Chef</li>
+        <li>Incluye azafates completos</li>
+        <li>En perfectas condiciones</li>
+      </ul>
+      <div class="ideal">Para hamburguesas y mesones de preparación fría/caliente.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0169.jpg" alt="Barra de azafates Turbo Air" style="width:240px;height:240px;">
+    <div class="info">
+      <h3>Barra de azafates Turbo Air — 2 puertas</h3>
+      <div class="precio">$4.700.000 — negociable</div>
+      <ul>
+        <li>Barra refrigerada para azafates con tapa deslizante</li>
+        <li>Eficiencia energética, americana</li>
+        <li>En perfectas condiciones</li>
+      </ul>
+      <div class="ideal">Para hamburguesas, ensaladas y mesones de armado.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 10: FRITURA -->
+<div class="pagina">
+  <h2>Cocina profesional — Fritura</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0140.jpg" alt="Freidora Vulcan americana">
+    <div class="info">
+      <h3>Freidora Vulcan americana</h3>
+      <div class="precio">$3.500.000 unitario — negociable</div>
+      <ul>
+        <li>Entrega con canastillas en perfectas condiciones</li>
+        <li>Válvula, termostato y termopila</li>
+      </ul>
+      <div class="ideal">Para pollerías, papas y comida rápida.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0143.jpg" alt="Freidora Frymaster americana">
+    <div class="info">
+      <h3>Freidora Frymaster americana — 20 litros</h3>
+      <div class="precio">$2.800.000 — negociable</div>
+      <ul>
+        <li>Alto rendimiento, capacidad 20 L</li>
+        <li>Válvula, termostato y termopila, con canastillas</li>
+      </ul>
+      <div class="ideal">Para fritura continua con recuperación rápida.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0098.jpg" alt="Freidora de sobreponer Karol">
+    <div class="info">
+      <h3>Freidora de sobreponer Karol</h3>
+      <div class="precio">$1.500.000 — negociable</div>
+      <ul>
+        <li>Alto rendimiento, importada</li>
+        <li>Formato de sobremesa, canasta profunda</li>
+      </ul>
+      <div class="ideal">Para cocinas pequeñas y puntos de fritura.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 11: MESAS DE TRABAJO -->
+<div class="pagina">
+  <h2>Cocina profesional — Mesas de trabajo</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0115.jpg" alt="Mesa de trabajo acero inoxidable 120x90x90">
+    <div class="info">
+      <h3>Mesa de trabajo acero inoxidable — 120 × 90 × 90 cm</h3>
+      <div class="precio">$900.000 — negociable</div>
+      <ul>
+        <li>Acero inoxidable 304, calibre 18, importada</li>
+        <li>Usada, en muy buen estado</li>
+        <li>2 entrepaños inferiores</li>
+      </ul>
+      <div class="ideal">Para preparación general y montaje de cocinas.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/IMG-20261113-WA0109.jpg" alt="Mesa de trabajo acero inoxidable 122x90x65">
+    <div class="info">
+      <h3>Mesa de trabajo acero inoxidable — 122 × 90 × 65 cm</h3>
+      <div class="precio">$700.000 — negociable</div>
+      <ul>
+        <li>Acero inoxidable 304, calibre 18</li>
+        <li>Usada, en muy buen estado</li>
+        <li>Borde levantado trasero y entrepaño inferior</li>
+      </ul>
+      <div class="ideal">Para preparación junto a pared o estufa.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PÁGINA 12: MÁQUINAS ADICIONALES -->
+<div class="pagina compacta">
+  <h2>Cocina profesional — Máquinas adicionales</h2>
+
+  <div class="equipo">
+    <img src="img/nuevas/vulcan-combi.jpg" alt="Horno combi Vulcan">
+    <div class="info">
+      <h3>Horno combi Vulcan — 90 × 80 × 100 cm</h3>
+      <div class="precio">$8.000.000 — negociable</div>
+      <ul>
+        <li>Control digital de temperatura y de tiempo</li>
+        <li>Incluye tarjeta totalmente nueva</li>
+        <li>Entrega con garantía</li>
+      </ul>
+      <div class="ideal">Para cocinas que necesitan horno combi con servicio técnico incluido.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/unox-roberta.jpg" alt="Horno UNOX Roberta">
+    <div class="info">
+      <h3>Horno UNOX Roberta — 50 × 50 × 40 cm</h3>
+      <div class="precio">$1.300.000 — negociable</div>
+      <ul>
+        <li>Importado, italiano, 220 V</li>
+        <li>Se entrega con empaque y bandejas totalmente nuevas</li>
+        <li>Revisión de técnico</li>
+      </ul>
+      <div class="ideal">Para panadería y repostería de producción media.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/starcook-1p.jpg" alt="Nevera vertical Starcook 1 puerta">
+    <div class="info">
+      <h3>Nevera vertical Starcook — 1 puerta, 75 × 80 × 210 cm</h3>
+      <div class="precio">$3.700.000 — negociable</div>
+      <ul>
+        <li>Congelación, importada</li>
+        <li>3 parrillas</li>
+        <li>Revisión de técnico y garantía</li>
+      </ul>
+      <div class="ideal">Para congelación en cocinas, minimercados y carnicerías.</div>
+    </div>
+  </div>
+
+  <div class="equipo">
+    <img src="img/nuevas/nevera-vertical-compacta.jpg" alt="Nevera vertical 1 puerta compacta">
+    <div class="info">
+      <h3>Nevera vertical — 1 puerta compacta, 55 × 50 × 145 cm</h3>
+      <div class="precio">$1.100.000 — negociable</div>
+      <ul>
+        <li>Refrigeración, en perfectas condiciones</li>
+        <li>Máquina ecológica con control digital de temperatura</li>
+        <li>Formato pequeño, para espacios reducidos</li>
+      </ul>
+      <div class="ideal">Para bebidas y producto terminado en barras y cafeterías.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PÁGINA 13: GARANTÍA Y SERVICIO -->
+<div class="pagina">
+  <h2>Garantía y servicio</h2>
+
+  <div class="servicio" style="display:flex; gap:22px; border:1px solid #dfe5ea; border-radius:10px; padding:22px; margin-bottom:20px;">
+    <div class="info">
+      <h3 style="font-size:23px; color:#0f2438; margin-bottom:8px;">Garantía de funcionamiento</h3>
+      <p style="font-size:16.5px; line-height:1.7; color:#33424f;">Todo equipo se entrega probado, funcionando y con garantía escrita.
+      Si algo falla en funcionamiento, lo respondemos: así de simple.
+      Usted lo ve y lo prueba antes de comprar — sin compromiso.</p>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:22px; border:1px solid #dfe5ea; border-radius:10px; padding:22px; margin-bottom:20px;">
+    <div class="info">
+      <h3 style="font-size:23px; color:#0f2438; margin-bottom:8px;">Asesoría directa</h3>
+      <p style="font-size:16.5px; line-height:1.7; color:#33424f;">Atención directa del vendedor: explicamos el historial, el estado real
+      y el mantenimiento de cada unidad, y lo acompañamos después de la compra.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
